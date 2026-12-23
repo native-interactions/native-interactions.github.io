@@ -13,6 +13,12 @@ const lead = 'Most interfaces make people turn what they mean into what the syst
 const door = 'A dark room in black and white dots. A door stands open and light falls across the floor.';
 const ideaCount = related.reduce((n, group) => n + group.entries.length, 0);
 const essayCount = essays.series.reduce((n, series) => n + series.essays.length, 1); // 1: the first essay stands on its own
+/** the entry a name leads to, the same as in the "Builds on" lines */
+const entryOf = (label: string) => {
+  const entry = claims.flatMap((claim) => claim.buildsOn).find(([name]) => name === label)?.[1];
+  if (!entry) throw new Error(`No entry for ${label}`);
+  return entry;
+};
 const counts = [
   [claims.length, 'claims', 'theory'],
   [ideaCount, 'related ideas', 'related-work'],
@@ -170,9 +176,13 @@ const counts = [
         <p class="body">Ideas by other people that this builds on, differs from or sits near.</p>
       </header>
       <div>
-        <div class="wrap idea"><strong>Hutchins, Hollan and Norman <span>(1985)</span></strong> <span>The distance between what you mean and what a system accepts, and the effort it costs to cross. The root of translation load.</span></div>
-        <div class="wrap idea"><strong>Bellotti and Edwards <span>(2001)</span></strong> <span>A system that acts on what it senses has to show people what it understood. A root of the claim about correcting guesses.</span></div>
-        <div class="wrap idea"><strong>Buxton <span>(1990)</span></strong> <span>A way of interacting is natural only for those who already speak it. A root of the claim that native is always native for someone.</span></div>
+        {[
+          ['Hutchins, Hollan and Norman', '(1985)', 'The distance between what you mean and what a system accepts, and the effort it costs to cross. The root of translation load.'],
+          ['Bellotti and Edwards', '(2001)', 'A system that acts on what it senses has to show people what it understood. A root of the claim about correcting guesses.'],
+          ['Buxton', '(1990)', 'A way of interacting is natural only for those who already speak it. A root of the claim that native is always native for someone.'],
+        ].map(([name, year, text]) => (
+          <a class="wrap row idea" href={`/related-work/#${entryOf(`${name} ${year}`)}`}><strong class="t">{name} <span>{year}</span></strong> <span>{text}</span></a>
+        ))}
         <div class="last"><a class="more" href="/related-work/">All {ideaCount} related ideas<span aria-hidden="true"> →</span></a></div>
       </div>
     </section>

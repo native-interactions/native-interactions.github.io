@@ -85,6 +85,7 @@ Results after round 1: build and type check pass, every check of `npm run check`
 - **1. Related work, the whole row is the link.** The title's link stretches over its row; the author links sit above it and keep their own addresses. The ring goes around the row. "Counting repair" has no row link. Check: real clicks on tag, title, sentence, both edges and every author link of all 54 rows, at 1280 and 390; no link inside a link; title before names in the tab order.
   - The row leads where the first author link leads, as decided in round 1; this differs from the first source in the data file for the same two entries.
   - The text under the stretched link cannot be selected by dragging; the pattern does not allow it.
+- **2. Front page, the three rows under "Related work".** Each row is one link to its entry, in the same tab, with the pointer and focus behaviour of the other rows. The addresses come from the same list as the "Builds on" names, and the build stops if a name is missing there. Check: each row and its "Builds on" name have the same address.
 
 ## For Felix, by hand
 

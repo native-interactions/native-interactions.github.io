@@ -231,6 +231,13 @@ check('no switch with scripts off', (await Promise.all(PAGES.map(async (p) => {
   const page = await context.newPage(); await page.goto(origin + p); const shown = await page.locator('button').isVisible(); await page.close(); return shown ? [p] : [];
 }))).flat());
 
+const front = await context.newPage();
+await front.goto(origin);
+check('the three rows under Related work lead where the same name under "Builds on" leads', await front.evaluate(() => {
+  const own = [...document.querySelectorAll('.idea')].map((a) => [a.querySelector('strong').textContent, a.getAttribute('href')]);
+  const same = ([name, href]) => { const twins = [...document.querySelectorAll('.builds a')].filter((a) => a.textContent === name); return twins.length > 0 && twins.every((a) => a.getAttribute('href') === href); };
+  return own.length === 3 ? own.filter((o) => !same(o)).map(String) : [`${own.length} rows`];
+}));
 const titles = await context.newPage();
 await titles.goto(`${origin}/related-work/`);
 const linked = await titles.evaluate(() => [...document.querySelectorAll('.entry')].map((e) => ({ id: e.id, title: e.querySelector('h3 a')?.getAttribute('href'), author: e.querySelector('.who a')?.getAttribute('href') })));
