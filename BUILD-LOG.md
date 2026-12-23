@@ -1,11 +1,80 @@
 # Build log
 
-Built from the handoff in `research-base/site/build-handoff/` (2026-12-23), in one pass without questions.
+Built on 2026-12-23 from the handoff in the research folder (`site/build-handoff/`), in one pass without questions.
 
-## Steps
+Commands: `npm install`, `npm run build`, `npm run preview`, `npm run check` (needs Google Chrome).
 
-- Trial commit: `git status` was clean, a git name and email are set. This file is the trial.
-- Setup: Astro 7 with TypeScript, tokens, states, three self-hosted font files, pictures lifted from the boards, one layout. `npm run build` passes.
-- Front page: opening, strip, theory with five claims, related work, essays, Lab. Built, opened at 1280, 800, 390 and 320 wide, light and dark, and compared with the boards side by side.
-- Related work (54 entries, 7 groups) and Essays (24 essays, 4 series) from the data files. Built, opened at 1280 and 390, compared with the boards.
-- Imprint, footer links, favicon, share picture, page titles and descriptions. Built, opened at 1280 and 360, compared with the board.
+## Steps, one commit each
+
+1. Trial commit: `git status` was clean, a git name and email are set, the commit went through.
+2. Setup: Astro 7 with TypeScript, tokens, states, self-hosted fonts, pictures lifted from the boards, one shared layout.
+3. Front page.
+4. Related work (54 entries, 7 groups) and Essays (24 essays, 4 series) from the data files.
+5. Imprint, footer links, icons, share picture, titles and descriptions.
+6. Self-review: every page next to its board, light and dark, wide and phone; four broken source links fixed; check script added.
+7. This log.
+
+## Choices the handoff left open
+
+- **Several sources for one name.** Six "who" lines name people with more than one source (Weiser & Brown, Nielsen 2023, Blackler, Prensky's critics, Card et al., Schwarz et al.). The name links to the first source and the years of the others follow as links, for example "Schwarz et al. 2010, 2011, 2015". The years come from the data file. This is the only text on the page that is not word for word in `page-copy.md`, the data or the boards.
+- **No arrow after the linked names.** The copy marks them with an outward arrow, the board shows them underlined without one, and the kit says underlined links have none. Followed the board and the kit.
+- **"Builds on" links.** The boards point to addresses such as `#buxton-1990` that do not exist. They go to the entry ids in the data file. The three names under claim 4 share one entry.
+- **Ids.** Claims use the ids from the data file's `claims` field; single essays use the last part of their Substack address.
+- **Titles and descriptions.** No text was given, so descriptions are the lead or intro of each page and titles are the page name with "Native Interactions".
+- **Opening picture.** Uses the board's 400 by 300 drawing of the door. `kit/cover-door.svg` is the same scene in a wide format.
+- **Between phone and desktop.** The boards show 390 and 1280. The phone layout starts below 720 pixels; the three game panels stack below 1041, before their arrows would wrap.
+- **Fonts.** DM Sans 400 and 600, Pixelify Sans 400, from the Fontsource packages 5.3.1. Both are under the SIL Open Font License 1.1; the licence texts are in `public/fonts/`.
+
+## Differences from the boards
+
+- Those named in the handoff: last sentence of claim 2, no "How to read this page", counts 54 and 19, the key for the adventure games series, no grey fill in the count strip, the real imprint text.
+- The front page headline is the `h1`; the parts are `h2` and the claims `h3` (one level lower on the board).
+- "An editor, mid-cut." and "A first visit." have a full stop, and so do Express, Steer and Correct on the phone, as in the copy.
+- Imprint labels are in DM Sans, not pixel type: they are long, and "§ 5" was not readable in pixel type.
+- Dark version: the text strip in the first two game panels stays black. The board turns it light, but the written rule says pictures are not redrawn. The key for the steps keeps a white edge for the same reason.
+- The three tiles and the big question mark cover stop at their drawn size (340 and 520 wide), a few pixels narrower than on the board, so their dots stay whole.
+- Not whole-number scaled, as on the boards: the two pictures of claim 3, the game panels, the small question mark cover on Essays, and most pictures on a phone. Their edges are hard, but the dots can look slightly uneven.
+- Top row: each label keeps room for its bold form, so nothing moves when the current part changes. The gaps are a few pixels wider.
+- Phone: footer, jump row and back links are taller, about 44 pixels, as the states board asks. The text strips in the game panels grow with their text; on the board the last line was cut close.
+
+## Checks
+
+| Check | Result |
+|---|---|
+| Build and type check | Pass |
+| Text against `page-copy.md` and the data, string by string | Pass, except the added years above |
+| Internal links and anchors | Pass |
+| Outside links (121) | 63 opened. 55 answered with a bot check or refusal (mostly ACM, IEEE and other publishers; the DOIs do resolve). 3 did not answer in three tries, see below |
+| No request to another server on load | Pass |
+| No review marks or working labels in the output | Pass |
+| Counts 5, 54, 24, 1 against data and pages | Pass |
+| One `h1`, heading levels, ids | Pass |
+| Text alternatives | Pass |
+| Contrast at least 4.5 to 1, light and dark | Pass |
+| No sideways scrolling at 1280, 360 and 320 | Pass |
+| Tap targets at least 24 by 24 (links inside imprint sentences left out) | Pass |
+| Scripts switched off | Pass |
+| Keyboard: every link reached in order with a visible ring | Pass |
+| Hover, pressed and focus values for 11 kinds of link, light and dark | Pass |
+
+The check script was tested with planted faults and reported them.
+
+**Fixed on the way.** Four source links in the handoff's data file were cut off at a bracket and led to a 404: Blackler, Popovic & Mahar (2003), Moran (1981), Howes & Payne (1990), Hart & Staveland (1988). The full DOIs were confirmed with Crossref and the research folder. The repo's copy is fixed, the handoff's file is not.
+
+**Did not answer:** `openlibrary.org/works/OL8321158W`, `openlibrary.org/works/OL9153869W` (other Open Library pages opened, so probably a block after many requests) and `eprints.qut.edu.au/19116/`.
+
+**Not tested:** Safari, Firefox, a real phone, a screen reader.
+
+**Known and left:** `npm audit` reports weaknesses in packages Astro uses while building (svgo and what it needs). The site does not use them and nothing of them is in the output.
+
+## For Felix, by hand
+
+1. Read the four pages in the browser, light and dark, and once on a phone.
+2. Decide about `test.txt` (from your commit "test"). It holds a link to your Substack settings and will be public with the repo, also in the history.
+3. Push to GitHub.
+4. Make the repo public. Your address and email are in the imprint, as the copy says.
+5. Switch GitHub Pages on, with "GitHub Actions" as the source and GitHub's Astro workflow. No workflow file is in the repo, because it would deploy on push.
+6. Open the three links that did not answer.
+7. Correct the four cut-off DOIs in the handoff's `related-work.json`, or the next copy brings them back.
+8. Settle the open source checks named in the handoff (Do What I Mean, twice; Player intent languages; Bull and Pain 1995; the Dimitrova link).
+9. Have the imprint text checked if you want legal certainty. It is used as given.

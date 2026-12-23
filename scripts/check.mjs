@@ -1,0 +1,123 @@
+// Checks the built site in dist/ in a real browser. Needs Google Chrome. Run: npm run build && npm run check
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { preview } from 'astro';
+import { chromium } from 'playwright-core';
+
+const PAGES = ['/', '/related-work/', '/essays/', '/imprint/'];
+const fails = [];
+const check = (name, bad) => {
+  console.log(`${bad.length ? 'FAIL' : 'ok  '} ${name}`);
+  for (const line of bad.slice(0, 20)) console.log(`       ${line}`);
+  if (bad.length) fails.push(name);
+};
+
+const server = await preview({ root: '.', server: { port: 4399 }, logLevel: 'error' });
+const origin = `http://localhost:${server.port}`;
+const browser = await chromium.launch({ channel: 'chrome' });
+
+const html = Object.fromEntries(PAGES.map((p) => [p, readFileSync(`dist${p}index.html`, 'utf8')]));
+const outputs = readdirSync('dist', { recursive: true }).filter((f) => /\.(html|css|js)$/.test(f));
+check('no review marks or working labels in the output', outputs.flatMap((f) =>
+  (readFileSync(`dist/${f}`, 'utf8').match(/[✓☑◇○]|\[proposal\]|research-base|page-copy|build-handoff/gi) ?? []).map((m) => `${f}: ${m}`)));
+
+const requests = [], structure = [], links = [], reflow = [], contrast = [], targets = [], focus = [], alts = [];
+const ids = {};
+
+await Promise.all(PAGES.map(async (path) => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  page.on('request', (r) => { if (!r.url().startsWith(origin) && !r.url().startsWith('data:')) requests.push(`${path}: ${r.url()}`); });
+  page.on('response', (r) => { if (r.status() >= 400) requests.push(`${path}: ${r.status()} ${r.url()}`); });
+  page.on('pageerror', (e) => requests.push(`${path}: ${e.message}`));
+  await page.goto(origin + path, { waitUntil: 'networkidle' });
+
+  const facts = await page.evaluate(() => ({
+    ids: [...document.querySelectorAll('[id]')].map((e) => e.id),
+    levels: [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].map((h) => +h.tagName[1]),
+    noId: [...document.querySelectorAll('section, article, .essay')].filter((e) => !e.id).length,
+    hrefs: [...document.querySelectorAll('a')].map((a) => a.getAttribute('href')),
+    noAlt: [...document.images].filter((i) => !i.hasAttribute('alt') || !i.complete || !i.naturalWidth).map((i) => i.src),
+    title: document.title, description: document.querySelector('meta[name=description]')?.getAttribute('content'),
+  }));
+  ids[path] = facts.ids;
+  links.push(...facts.hrefs.map((href) => [path, href]));
+  alts.push(...facts.noAlt.map((src) => `${path}: ${src}`));
+  if (facts.levels.filter((l) => l === 1).length !== 1 || facts.levels[0] !== 1) structure.push(`${path}: not exactly one h1, first`);
+  facts.levels.forEach((l, i) => { if (i && l > facts.levels[i - 1] + 1) structure.push(`${path}: h${facts.levels[i - 1]} is followed by h${l}`); });
+  if (new Set(facts.ids).size !== facts.ids.length) structure.push(`${path}: an id is used twice`);
+  if (facts.noId) structure.push(`${path}: ${facts.noId} parts or entries without an id`);
+  if (!facts.title || !facts.description) structure.push(`${path}: title or description missing`);
+
+  for (const colorScheme of ['light', 'dark']) {
+    await page.emulateMedia({ colorScheme });
+    contrast.push(...(await page.evaluate(() => {
+      const rgb = (c) => c.match(/[\d.]+/g).map(Number);
+      const lum = (c) => rgb(c).slice(0, 3).map((v) => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
+      const bad = new Set(), walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      while (walk.nextNode()) {
+        const el = walk.currentNode.parentElement;
+        if (!walk.currentNode.data.trim() || el.closest('script,style')) continue;
+        let back = el;
+        while (back && rgb(getComputedStyle(back).backgroundColor)[3] === 0) back = back.parentElement;
+        const [a, b] = [lum(getComputedStyle(el).color), lum(getComputedStyle(back ?? document.body).backgroundColor)].sort((x, y) => y - x);
+        const ratio = (a + 0.05) / (b + 0.05);
+        if (ratio < 4.5) bad.add(`${ratio.toFixed(2)} "${walk.currentNode.data.trim().slice(0, 40)}"`);
+      }
+      return [...bad];
+    })).map((t) => `${path} ${colorScheme}: ${t}`));
+  }
+  await page.emulateMedia({ colorScheme: 'light' });
+
+  // keyboard: every link can be reached and shows a 2px ring
+  await page.evaluate(() => scrollTo(0, 0));
+  for (let i = 0; i < facts.hrefs.length; i++) {
+    await page.keyboard.press('Tab');
+    const seen = await page.evaluate(() => {
+      const a = document.activeElement, s = getComputedStyle(a), r = a.getBoundingClientRect();
+      const top = document.querySelector('.top').getBoundingClientRect().bottom;
+      return { index: [...document.querySelectorAll('a')].indexOf(a), ring: `${s.outlineStyle} ${s.outlineWidth}`, hidden: !a.closest('.top') && r.bottom <= top, text: a.textContent.trim() };
+    });
+    if (seen.index !== i || seen.ring !== 'solid 2px' || seen.hidden) focus.push(`${path}: ${JSON.stringify(seen)}, expected link ${i}`);
+  }
+
+  for (const width of [1280, 360, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    const seen = await page.evaluate(() => ({
+      wide: document.documentElement.scrollWidth,
+      out: [...document.querySelectorAll('main *, header *, footer *')].filter((e) => !e.closest('svg, .name') && e.getBoundingClientRect().right > innerWidth + 0.5).map((e) => `${e.tagName}.${e.className}`),
+      small: [...document.querySelectorAll('a')].filter((a) => !a.closest('.facts')).map((a) => [a.textContent.trim(), a.getBoundingClientRect()]).filter(([, r]) => r.width < 24 || r.height < 24).map(([t, r]) => `${t} ${r.width.toFixed()}x${r.height.toFixed(1)}`),
+    }));
+    if (seen.wide > width || seen.out.length) reflow.push(`${path} at ${width}: page is ${seen.wide} wide ${seen.out.slice(0, 5)}`);
+    targets.push(...seen.small.map((t) => `${path} at ${width}: ${t}`));
+  }
+  await page.close();
+}));
+
+check('no request to another server, no failed file, no script error', requests);
+check('one h1 per page, heading levels, ids, titles', structure);
+check('every picture loads and has a text alternative or is marked decorative', alts);
+check('internal links and anchors resolve', links.filter(([, href]) => !/^(https?:|mailto:)/.test(href)).flatMap(([from, href]) => {
+  const url = new URL(href, origin + from), anchor = decodeURIComponent(url.hash.slice(1));
+  return !existsSync(`dist${url.pathname}index.html`) || (anchor && !ids[url.pathname]?.includes(anchor)) ? [`${from}: ${href}`] : [];
+}));
+check('contrast is at least 4.5 to 1, light and dark', contrast);
+check('keyboard reaches every link in order, with a visible ring', focus);
+check('no sideways scrolling at 1280, 360 and 320', reflow);
+check('tap targets are at least 24 by 24', targets);
+
+// counts, read without scripts so this also proves the pages stand without them
+const context = await browser.newContext({ javaScriptEnabled: false });
+const plain = async (path, selector) => { const p = await context.newPage(); await p.goto(origin + path); const t = await p.locator(selector).allTextContents(); await p.close(); return t; };
+const related = JSON.parse(readFileSync('src/data/related-work.json', 'utf8')), essays = JSON.parse(readFileSync('src/data/essays.json', 'utf8'));
+const want = [(await plain('/', '.claim')).length, related.flatMap((g) => g.entries).length, essays.series.flatMap((s) => s.essays).length + 1, (await plain('/', '.unbuilt')).length];
+const strip = (await plain('/', '.dp b')).map(Number);
+const shown = [strip[0], (await plain('/related-work/', '.entry')).length, (await plain('/essays/', '.essay, .start')).length, strip[3]];
+console.log(`     strip ${strip}, data ${want}, on the pages ${shown}`);
+check('counts on the strip match the data and the pages', `${strip}` === `${want}` && `${shown}` === `${want}` ? [] : ['see the line above']);
+check('text is all there with scripts off', (await Promise.all(PAGES.map(async (p) => {
+  const [text] = await plain(p, 'main'); return html[p].includes('<main') && text.length > 500 ? [] : [p];
+}))).flat());
+
+await browser.close();
+await server.stop();
+console.log(fails.length ? `\n${fails.length} failed` : '\nAll checks passed');
+process.exit(fails.length ? 1 : 0);
