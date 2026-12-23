@@ -58,13 +58,17 @@ Commands: `npm install`, `npm run build`, `npm run preview`, `npm run check` (ne
 
 The check script was tested with planted faults and reported them.
 
-**Fixed on the way.** Four source links in the handoff's data file were cut off at a bracket and led to a 404: Blackler, Popovic & Mahar (2003), Moran (1981), Howes & Payne (1990), Hart & Staveland (1988). The full DOIs were confirmed with Crossref and the research folder. The repo's copy is fixed, the handoff's file is not.
+**Fixed on the way.** Four source links in the handoff's data file were cut off at a bracket and led to a 404: Blackler, Popovic & Mahar (2003), Moran (1981), Howes & Payne (1990), Hart & Staveland (1988). The full DOIs were confirmed with Crossref and the research folder. Both the repo's copy and the handoff's file are fixed now.
 
 **Did not answer:** `openlibrary.org/works/OL8321158W`, `openlibrary.org/works/OL9153869W` (other Open Library pages opened, so probably a block after many requests) and `eprints.qut.edu.au/19116/`.
 
 **Not tested:** Safari, Firefox, a real phone, a screen reader.
 
 **Known and left:** `npm audit` reports weaknesses in packages Astro uses while building (svgo and what it needs). The site does not use them and nothing of them is in the output.
+
+## Changes, round 1 (`changes-01.md`)
+
+- **0. Two sentences.** "N1" is now "the first essay" in two entries of Related work. The data file is identical to the handoff's again.
 
 ## For Felix, by hand
 
@@ -74,6 +78,5 @@ The check script was tested with planted faults and reported them.
 4. Make the repo public. Your address and email are in the imprint, as the copy says.
 5. Switch GitHub Pages on, with "GitHub Actions" as the source and GitHub's Astro workflow. No workflow file is in the repo, because it would deploy on push.
 6. Open the three links that did not answer.
-7. Correct the four cut-off DOIs in the handoff's `related-work.json`, or the next copy brings them back.
-8. Settle the open source checks named in the handoff (Do What I Mean, twice; Player intent languages; Bull and Pain 1995; the Dimitrova link).
-9. Have the imprint text checked if you want legal certainty. It is used as given.
+7. Settle the open source checks named in the handoff (Do What I Mean, twice; Player intent languages; Bull and Pain 1995; the Dimitrova link).
+8. Have the imprint text checked if you want legal certainty. It is used as given.
