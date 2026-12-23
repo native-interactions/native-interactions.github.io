@@ -92,10 +92,16 @@ Results after round 1: build and type check pass, every check of `npm run check`
 
 - Felix pushed, made the repo public and added GitHub's Astro workflow on 2026-12-23. From then on every push to `main` publishes the site. The first two runs failed while building: the workflow used Node 20, Astro needs 22.23.4 or newer. It now uses Node 24. Check: the workflow's install and build commands in a fresh copy give the same files as the checked build.
 
+## Sources, after going live (2026-12-23)
+
+- **Three links removed for now,** on Felix's word, since neither he nor the check could open them: Suchman (1987) and Kaptelinin & Nardi (2006) at Open Library, Blackler & Hurtienne (2007) at QUT. The names stay; "Activity theory" has no link left and keeps a plain title. The handoff's data file still has the three.
+- **Open Library was down as a whole that evening** (its home page too). Nine more links point there and were left in.
+- **The five open source checks.** Teitelman (1972) describes DWIM under its own heading. Steele & Gabriel (1993) describe it in section 2.3 and report the joke "Do What Teitelman Means". Kreminski et al. (2020) use "player intent language" in section 4.2 and cite Martens & Hammer for it. Bull & Pain (1995): abstract read in an archived Edinburgh record, full text not online. Dimitrova (2003): the record exists, its HAL page still blocks automated readers. No wording changed.
+
 ## For Felix, by hand
 
 1. Read the four pages in the browser, light and dark, and once on a phone.
-2. Push the Node fix, then see that the deploy goes through and the site opens.
-3. Open the three links that did not answer.
-4. Settle the open source checks named in the handoff (Do What I Mean, twice; Player intent languages; Bull and Pain 1995; the Dimitrova link).
+2. Push the three removed links; the push publishes them.
+3. Open the Dimitrova link once by hand: https://hal.science/hal-00197312
+4. Try the Open Library links again in a day or two, then put the two back or choose other addresses.
 5. Have the imprint text checked if you want legal certainty. It is used as given.

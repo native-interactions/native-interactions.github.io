@@ -164,10 +164,6 @@
     "sentence": "The counterweight. A system does not share our situation, so its translation has to stay visible and open to correction.",
     "sources": [
      {
-      "label": "Suchman (1987)",
-      "url": "https://openlibrary.org/works/OL8321158W"
-     },
-     {
       "label": "Winograd & Flores (1986)",
       "url": "https://dl.acm.org/doi/10.5555/5245"
      }
@@ -346,10 +342,6 @@
      {
       "label": "Blackler, Popovic & Mahar (2003)",
       "url": "https://doi.org/10.1016/S0142-694X(03)00038-3"
-     },
-     {
-      "label": "Blackler & Hurtienne (2007)",
-      "url": "https://eprints.qut.edu.au/19116/"
      },
      {
       "label": "Blackler et al. (2018)",
@@ -539,12 +531,7 @@
     "who": "Kaptelinin & Nardi",
     "tag": "Nearby",
     "sentence": "Explains how fluency grows with long use.",
-    "sources": [
-     {
-      "label": "Kaptelinin & Nardi (2006)",
-      "url": "https://openlibrary.org/works/OL9153869W"
-     }
-    ],
+    "sources": [],
     "claims": [],
     "long_name": "Activity theory: internalisation and mediation"
    },
