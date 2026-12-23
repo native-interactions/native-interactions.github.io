@@ -11,8 +11,7 @@ Commands: `npm install`, `npm run build`, `npm run preview`, `npm run check` (ne
 3. Front page.
 4. Related work (54 entries, 7 groups) and Essays (24 essays, 4 series) from the data files.
 5. Imprint, footer links, icons, share picture, titles and descriptions.
-6. Self-review: every page next to its board, light and dark, wide and phone; four broken source links fixed; check script added.
-7. This log.
+6. Self-review and checks: every page next to its board, light and dark, wide and phone; four broken source links fixed; check script and this log added.
 
 ## Choices the handoff left open
 
