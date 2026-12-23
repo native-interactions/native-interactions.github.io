@@ -522,6 +522,21 @@
     ],
     "claims": [],
     "long_name": "Vernacular interaction design"
+   },
+   {
+    "id": "wireframes-as-designers-native-language",
+    "name": "Wireframes as designers' native language",
+    "who": "Yuan et al.",
+    "tag": "Nearby",
+    "sentence": "Designers in an interview study called wireframes their native language for telling an AI tool what they want. Novices, the authors note, need a different one.",
+    "sources": [
+     {
+      "label": "Yuan et al. (2024)",
+      "url": "https://arxiv.org/abs/2412.20071"
+     }
+    ],
+    "claims": [],
+    "long_name": "Wireframes as designers' native language for telling an AI tool what they want"
    }
   ]
  },

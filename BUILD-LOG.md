@@ -98,9 +98,14 @@ Results after round 1: build and type check pass, every check of `npm run check`
 - **Open Library was down as a whole that evening** (its home page too). Nine more links point there and were left in.
 - **The five open source checks.** Teitelman (1972) describes DWIM under its own heading. Steele & Gabriel (1993) describe it in section 2.3 and report the joke "Do What Teitelman Means". Kreminski et al. (2020) use "player intent language" in section 4.2 and cite Martens & Hammer for it. Bull & Pain (1995): abstract read in an archived Edinburgh record, full text not online. Dimitrova (2003): the record exists, its HAL page blocks automated readers, but opens for Felix. No wording changed.
 
+## Changes, round 3 (`changes-03.md`)
+
+- **1. New entry on Related work.** "Wireframes as designers' native language" (Yuan et al., 2024) is the last entry of the group `"Native" itself`, worded as given. Check: its source link opens; its address `/related-work/#wireframes-as-designers-native-language` leads to it at 1280, 390 and 320; both halves of the sentence are in the paper's full text.
+- **2. Counts.** 55 on the strip and on the button, 32 "Nearby" in the legend, 6 in the group. All follow from the data, in the check script too, so nothing was changed by hand. Every check of `npm run check` passes.
+
 ## For Felix, by hand
 
 1. Read the four pages in the browser, light and dark, and once on a phone.
-2. Push the changed source links; the push publishes them.
+2. Push the new entry (round 3); the push publishes it.
 3. Try the Open Library links again in a day or two, then put the two back or choose other addresses.
 4. Have the imprint text checked if you want legal certainty. It is used as given.
