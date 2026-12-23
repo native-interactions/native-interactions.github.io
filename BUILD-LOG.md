@@ -94,14 +94,13 @@ Results after round 1: build and type check pass, every check of `npm run check`
 
 ## Sources, after going live (2026-12-23)
 
-- **Three links removed for now,** on Felix's word, since neither he nor the check could open them: Suchman (1987) and Kaptelinin & Nardi (2006) at Open Library, Blackler & Hurtienne (2007) at QUT. The names stay; "Activity theory" has no link left and keeps a plain title. The handoff's data file still has the three.
+- **Three links removed for now,** on Felix's word, since neither he nor the check could open them: Suchman (1987) and Kaptelinin & Nardi (2006) at Open Library, Blackler & Hurtienne (2007) at QUT. The names stay; "Activity theory" has no link left and keeps a plain title. The handoff's data file still has the three. Later the same evening Blackler & Hurtienne came back with the address of the German Informatics Society's library, which Felix opened.
 - **Open Library was down as a whole that evening** (its home page too). Nine more links point there and were left in.
-- **The five open source checks.** Teitelman (1972) describes DWIM under its own heading. Steele & Gabriel (1993) describe it in section 2.3 and report the joke "Do What Teitelman Means". Kreminski et al. (2020) use "player intent language" in section 4.2 and cite Martens & Hammer for it. Bull & Pain (1995): abstract read in an archived Edinburgh record, full text not online. Dimitrova (2003): the record exists, its HAL page still blocks automated readers. No wording changed.
+- **The five open source checks.** Teitelman (1972) describes DWIM under its own heading. Steele & Gabriel (1993) describe it in section 2.3 and report the joke "Do What Teitelman Means". Kreminski et al. (2020) use "player intent language" in section 4.2 and cite Martens & Hammer for it. Bull & Pain (1995): abstract read in an archived Edinburgh record, full text not online. Dimitrova (2003): the record exists, its HAL page blocks automated readers, but opens for Felix. No wording changed.
 
 ## For Felix, by hand
 
 1. Read the four pages in the browser, light and dark, and once on a phone.
-2. Push the three removed links; the push publishes them.
-3. Open the Dimitrova link once by hand: https://hal.science/hal-00197312
-4. Try the Open Library links again in a day or two, then put the two back or choose other addresses.
-5. Have the imprint text checked if you want legal certainty. It is used as given.
+2. Push the changed source links; the push publishes them.
+3. Try the Open Library links again in a day or two, then put the two back or choose other addresses.
+4. Have the imprint text checked if you want legal certainty. It is used as given.
