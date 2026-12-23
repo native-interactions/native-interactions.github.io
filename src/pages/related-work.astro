@@ -30,18 +30,22 @@ const count = (tag: string) => groups.flatMap((group) => group.entries).filter((
       {groups.map((group) => (
         <section id={group.id}>
           <h2>{group.group} <span>{group.entries.length}</span></h2>
-          {group.entries.map((entry) => (
+          {group.entries.map((entry) => {
+            const names = linkNames(entry.id, entry.who, entry.sources);
+            const first = names.flatMap((name) => name.links)[0]; // the title leads where the first author link leads
+            return (
             <article class="wrap entry" id={entry.id}>
               <div><Tag open={entry.tag === 'Nearby'}>{entry.tag}</Tag></div>
               <div>
-                <h3>{entry.name}</h3>
-                <p class="note who">{linkNames(entry.id, entry.who, entry.sources).map((name) =>
+                <h3>{first ? <Out href={first.url}>{entry.name}</Out> : entry.name}</h3>
+                <p class="note who">{names.map((name) =>
                   name.links.length ? name.links.map((link, i) => <>{i > 0 && ', '}<Out class="tx" href={link.url}>{link.text}</Out></>) : name.text
                 )}</p>
               </div>
               <p class="small">{entry.sentence}</p>
             </article>
-          ))}
+            );
+          })}
         </section>
       ))}
     </div>

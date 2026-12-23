@@ -16,6 +16,9 @@ footer a:focus-visible { outline-color: var(--ni-paper-fixed, #fff); }   /* the 
 /* link in a sentence: always underlined, thicker under the pointer */
 .tx { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
+/* title of an entry: plain at rest */
+.entry h3 a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+
 /* row with a picture: one link */
 .row:focus-visible { outline-offset: 6px; }
 
@@ -25,7 +28,7 @@ footer a:focus-visible { outline-color: var(--ni-paper-fixed, #fff); }   /* the 
   .more:hover { background: var(--ni-ink); color: var(--ni-paper); }
   .nv:hover { color: var(--ni-ink); }
   .tx:hover { text-decoration-thickness: 3px; }
-  .dp:hover .l, .row:hover .t, .back:hover, .jump a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .dp:hover .l, .row:hover .t, .entry h3 a:hover, .back:hover, .jump a:hover { text-decoration: underline; text-underline-offset: 4px; }
   .back:hover { color: var(--ni-ink); }
   .foot a:hover { color: #fff; text-decoration: underline; }
 }

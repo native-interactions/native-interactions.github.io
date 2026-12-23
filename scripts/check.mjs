@@ -231,6 +231,13 @@ check('no switch with scripts off', (await Promise.all(PAGES.map(async (p) => {
   const page = await context.newPage(); await page.goto(origin + p); const shown = await page.locator('button').isVisible(); await page.close(); return shown ? [p] : [];
 }))).flat());
 
+const titles = await context.newPage();
+await titles.goto(`${origin}/related-work/`);
+const linked = await titles.evaluate(() => [...document.querySelectorAll('.entry')].map((e) => ({ id: e.id, title: e.querySelector('h3 a')?.getAttribute('href'), author: e.querySelector('.who a')?.getAttribute('href') })));
+const sources = Object.fromEntries(related.flatMap((g) => g.entries).map((e) => [e.id, e.sources.map((s) => s.url)]));
+console.log(`     ${linked.filter((e) => e.title).length} linked titles, plain: ${linked.filter((e) => !e.title).map((e) => e.id)}`);
+check('titles on Related work lead where the first author link leads; no source, no link', linked.filter((e) => e.title !== e.author || (sources[e.id].length ? !sources[e.id].includes(e.title) : e.title)).map((e) => JSON.stringify(e)));
+
 await browser.close();
 await server.stop();
 console.log(fails.length ? `\n${fails.length} failed` : '\nAll checks passed');
