@@ -86,6 +86,7 @@ Results after round 1: build and type check pass, every check of `npm run check`
   - The row leads where the first author link leads, as decided in round 1; this differs from the first source in the data file for the same two entries.
   - The text under the stretched link cannot be selected by dragging; the pattern does not allow it.
 - **2. Front page, the three rows under "Related work".** Each row is one link to its entry, in the same tab, with the pointer and focus behaviour of the other rows. The addresses come from the same list as the "Builds on" names, and the build stops if a name is missing there. Check: each row and its "Builds on" name have the same address.
+- **3. Arriving at an entry.** Entries and group headings stop 12 pixels further below the top row than before. The page already kept anchors clear of the top row (`scroll-padding-top`), so `scroll-margin-top` only adds the air; the full height would have counted twice. The entry jumped to has a 3px ink line, 14 pixels left of its text, so the text does not move. Check: the three rows of the front page opened at 1280, 390 and 320; each entry is fully visible and is the only one with the line.
 
 ## For Felix, by hand
 

@@ -238,6 +238,23 @@ check('the three rows under Related work lead where the same name under "Builds 
   const same = ([name, href]) => { const twins = [...document.querySelectorAll('.builds a')].filter((a) => a.textContent === name); return twins.length > 0 && twins.every((a) => a.getAttribute('href') === href); };
   return own.length === 3 ? own.filter((o) => !same(o)).map(String) : [`${own.length} rows`];
 }));
+// arriving from the front page: the entry is clear of the top row and carries the line, alone
+const arrive = [];
+await Promise.all([1280, 390, 320].flatMap((width) => [0, 1, 2].map(async (i) => {
+  const page = await browser.newPage({ viewport: { width, height: 900 } });
+  await page.goto(origin);
+  await page.locator('.idea').nth(i).click();
+  await page.waitForURL('**/related-work/#*');
+  await page.waitForLoadState('networkidle');
+  const got = await page.evaluate(() => {
+    const entry = document.querySelector('.entry:target'), r = entry.getBoundingClientRect();
+    const lines = [...document.querySelectorAll('.entry')].filter((e) => getComputedStyle(e, '::before').borderLeftWidth === '3px' && getComputedStyle(e, '::before').content !== 'none');
+    return { hash: location.hash === `#${entry.id}`, air: r.top - document.querySelector('.top').getBoundingClientRect().bottom, below: r.bottom <= innerHeight, line: lines.length === 1 && lines[0] === entry };
+  });
+  if (!got.hash || got.air < 8 || got.air > 60 || !got.below || !got.line) arrive.push(`${width}, row ${i + 1}: ${JSON.stringify(got)}`);
+  await page.close();
+})));
+check('arriving at an entry: clear of the top row and marked with the line', arrive);
 const titles = await context.newPage();
 await titles.goto(`${origin}/related-work/`);
 const linked = await titles.evaluate(() => [...document.querySelectorAll('.entry')].map((e) => ({ id: e.id, title: e.querySelector('h3 a')?.getAttribute('href'), author: e.querySelector('.who a')?.getAttribute('href') })));

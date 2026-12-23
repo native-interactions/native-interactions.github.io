@@ -148,6 +148,9 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
 .entry > :nth-child(3) { flex: 2 1 320px; min-width: 0; color: var(--ni-quiet); }
 .entry h3 { font-size: 18px; line-height: 1.35; font-weight: 600; }
 .entry h3 a { display: inline-block; text-decoration: none; }
+/* arriving at an entry: scroll-padding on html clears the top row, this adds air; a line marks the entry */
+.entry, .groups section { scroll-margin-top: 12px; }
+.entry:target::before { content: ""; position: absolute; inset: 0 auto 0 -14px; border-left: var(--ni-rule); }
 /* the title's link covers the whole row; the author links sit above it */
 .entry h3 a::after { content: ""; position: absolute; inset: 0; }
 .entry .who a { position: relative; z-index: 1; }
