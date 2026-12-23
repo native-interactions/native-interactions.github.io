@@ -69,6 +69,7 @@ The check script was tested with planted faults and reported them.
 ## Changes, round 1 (`changes-01.md`)
 
 - **0. Two sentences.** "N1" is now "the first essay" in two entries of Related work. The data file is identical to the handoff's again.
+- **1. Outside links in a new tab.** All links that leave the site carry `target="_blank"`, `rel="noopener noreferrer"` and the hidden words "(opens in a new tab)". They share one component, `src/components/Out.astro`. Check: the script now tests both directions, outside with and inside without; the pages look the same as before.
 
 ## For Felix, by hand
 

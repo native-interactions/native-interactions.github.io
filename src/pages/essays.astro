@@ -1,5 +1,6 @@
 ---
 import Page from '../layouts/Page.astro';
+import Out from '../components/Out.astro';
 import essays from '../data/essays.json';
 
 const { start_here: start, series } = essays;
@@ -18,14 +19,14 @@ const split = (title: string, i: number) => {
       <h1>Essays</h1>
       <p class="body">{intro}</p>
     </header>
-    <a class="row start" id="start-here" href={start.url}>
+    <Out class="row start" id="start-here" href={start.url}>
       <span class="frame"><img src="/pictures/cover-question.svg" width="520" height="270" alt="A question mark on a dotted field." /></span>
       <div>
         <span class="px">Start here. December 2026</span>
         <h2 class="t24 t">{start.title}&nbsp;<span aria-hidden="true">↗</span></h2>
         <span class="body">{start.line}</span>
       </div>
-    </a>
+    </Out>
     <p class="body" style="font-size: 16px">The {earlier} earlier essays are the exploration that led there. They use an older name, Native UI, and some terms have changed since.</p>
     {series.map((s) => (
       <section class="wrap group" id={s.id}>
@@ -39,14 +40,14 @@ const split = (title: string, i: number) => {
           {s.essays.map((essay, i) => {
             const [part, title] = split(essay.title, i);
             return (
-              <a class="row essay" id={new URL(essay.url).pathname.split('/').pop()} href={essay.url}>
+              <Out class="row essay" id={new URL(essay.url).pathname.split('/').pop()} href={essay.url}>
                 <span>{part}</span>
                 <div>
                   <h3 class="t">{title}&nbsp;<span aria-hidden="true">↗</span></h3>
                   <span class="small quiet">{essay.line}</span>
                   <span class="note">{essay.date}</span>
                 </div>
-              </a>
+              </Out>
             );
           })}
         </div>

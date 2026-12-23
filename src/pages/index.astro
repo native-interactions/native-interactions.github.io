@@ -1,5 +1,6 @@
 ---
 import Page from '../layouts/Page.astro';
+import Out from '../components/Out.astro';
 import Claim from '../components/Claim.astro';
 import Tag from '../components/Tag.astro';
 import Bar from '../components/Bar.astro';
@@ -26,7 +27,7 @@ const counts = [
         <h1>The system should do the translating, not the person.</h1>
         <p class="lead">{lead}</p>
         <div class="wrap">
-          <a class="btn" href={essays.start_here.url}>Read the first essay <span aria-hidden="true">↗</span></a>
+          <Out class="btn" href={essays.start_here.url}>Read the first essay <span aria-hidden="true">↗</span></Out>
           <span class="small quiet">Exploratory research, not yet tested with people.</span>
         </div>
       </div>
@@ -183,14 +184,14 @@ const counts = [
         <p class="body">The essays live on Substack. If you read one, read the first.</p>
       </header>
       <div class="wrap library">
-        <a class="row first" href={essays.start_here.url}>
+        <Out class="row first" href={essays.start_here.url}>
           <span class="frame"><img src="/pictures/cover-question.svg" width="520" height="270" alt="A question mark on a dotted field." /></span>
           <div>
             <span class="px">Start here. December 2026</span>
             <h3 class="t24"><span class="t">{essays.start_here.title}</span>&nbsp;<span aria-hidden="true">↗</span></h3>
             <span class="body">The essay that sets out the idea as it stands: what native means, why the whole loop counts, and why a system that guesses has to let you correct it.</span>
           </div>
-        </a>
+        </Out>
         <div>
           <p class="px" style="margin-bottom: 8px">Earlier series</p>
           {essays.series.map((series) => (

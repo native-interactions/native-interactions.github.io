@@ -1,5 +1,6 @@
 ---
 import Page from '../layouts/Page.astro';
+import Out from '../components/Out.astro';
 import Tag from '../components/Tag.astro';
 import groups from '../data/related-work.json';
 import { linkNames } from '../lib/who';
@@ -35,7 +36,7 @@ const count = (tag: string) => groups.flatMap((group) => group.entries).filter((
               <div>
                 <h3>{entry.name}</h3>
                 <p class="note who">{linkNames(entry.id, entry.who, entry.sources).map((name) =>
-                  name.links.length ? name.links.map((link, i) => <>{i > 0 && ', '}<a class="tx" href={link.url}>{link.text}</a></>) : name.text
+                  name.links.length ? name.links.map((link, i) => <>{i > 0 && ', '}<Out class="tx" href={link.url}>{link.text}</Out></>) : name.text
                 )}</p>
               </div>
               <p class="small">{entry.sentence}</p>

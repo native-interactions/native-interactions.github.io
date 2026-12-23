@@ -11,6 +11,8 @@ strong { font-weight: 600; }
 .small { font: var(--ni-text-small); }
 .body { font: var(--ni-text-body); color: var(--ni-quiet); max-width: var(--ni-measure); }
 .px { font: var(--ni-text-label); color: var(--ni-quiet); }
+/* for screen readers only */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .stack { display: flex; flex-direction: column; }
 .wrap { display: flex; flex-wrap: wrap; }
 
@@ -117,7 +119,7 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
 .library > * { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; }
 .first { gap: 16px; }
 .first .frame { max-width: 520px; }
-.first > :last-child { display: flex; flex-direction: column; gap: 8px; }
+.first > :nth-child(2) { display: flex; flex-direction: column; gap: 8px; }
 .series { display: flex; align-items: flex-start; gap: 20px; padding: 16px 0; border-top: var(--ni-hairline); }
 .series > :last-child { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .series h3 { font-size: 18px; line-height: 1.35; font-weight: 600; }
@@ -146,13 +148,13 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
 .entry h3 { font-size: 18px; line-height: 1.35; font-weight: 600; }
 .start { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; padding: 24px; border: var(--ni-rule); }
 .start .frame { flex: 0 1 280px; min-width: 0; }
-.start > :last-child { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.start > :nth-child(2) { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
 .group { gap: 20px 56px; padding-top: 32px; border-top: var(--ni-rule); }
 .group > :first-child { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
 .group > :last-child { flex: 2 1 480px; min-width: 0; display: flex; flex-direction: column; }
 .essay { display: flex; gap: 16px; padding: 12px 0; border-top: var(--ni-hairline); }
 .essay > :first-child { flex: 0 0 72px; font: 400 14px/27px var(--ni-font-label); color: var(--ni-quiet); }
-.essay > :last-child { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.essay > :nth-child(2) { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .essay h3 { font-size: 18px; line-height: 1.5; font-weight: 400; }
 .facts { max-width: 800px; }
 .facts section { gap: 4px 24px; padding: 16px 0; border-top: var(--ni-hairline); }

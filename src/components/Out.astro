@@ -1,0 +1,6 @@
+---
+// A link that leaves the site: opens in a new tab and says so to screen readers.
+import type { HTMLAttributes } from 'astro/types';
+type Props = HTMLAttributes<'a'>;
+---
+<a {...Astro.props} target="_blank" rel="noopener noreferrer"><slot /><span class="sr"> (opens in a new tab)</span></a>

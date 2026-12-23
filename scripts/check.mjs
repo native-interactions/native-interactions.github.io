@@ -20,7 +20,7 @@ const outputs = readdirSync('dist', { recursive: true }).filter((f) => /\.(html|
 check('no review marks or working labels in the output', outputs.flatMap((f) =>
   (readFileSync(`dist/${f}`, 'utf8').match(/[✓☑◇○]|\[proposal\]|research-base|page-copy|build-handoff/gi) ?? []).map((m) => `${f}: ${m}`)));
 
-const requests = [], structure = [], links = [], reflow = [], contrast = [], targets = [], focus = [], alts = [];
+const requests = [], structure = [], links = [], reflow = [], contrast = [], targets = [], focus = [], alts = [], tabs = [];
 const ids = {};
 
 await Promise.all(PAGES.map(async (path) => {
@@ -35,11 +35,17 @@ await Promise.all(PAGES.map(async (path) => {
     levels: [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].map((h) => +h.tagName[1]),
     noId: [...document.querySelectorAll('section, article, .essay')].filter((e) => !e.id).length,
     hrefs: [...document.querySelectorAll('a')].map((a) => a.getAttribute('href')),
+    tabs: [...document.querySelectorAll('a')].filter((a) => {
+      const out = /^https?:$/.test(a.protocol) && a.origin !== location.origin;
+      const says = a.textContent.endsWith(' (opens in a new tab)');
+      return out ? !(a.target === '_blank' && a.rel === 'noopener noreferrer' && says) : a.hasAttribute('target') || a.hasAttribute('rel') || says;
+    }).map((a) => a.getAttribute('href')),
     noAlt: [...document.images].filter((i) => !i.hasAttribute('alt') || !i.complete || !i.naturalWidth).map((i) => i.src),
     title: document.title, description: document.querySelector('meta[name=description]')?.getAttribute('content'),
   }));
   ids[path] = facts.ids;
   links.push(...facts.hrefs.map((href) => [path, href]));
+  tabs.push(...facts.tabs.map((href) => `${path}: ${href}`));
   alts.push(...facts.noAlt.map((src) => `${path}: ${src}`));
   if (facts.levels.filter((l) => l === 1).length !== 1 || facts.levels[0] !== 1) structure.push(`${path}: not exactly one h1, first`);
   facts.levels.forEach((l, i) => { if (i && l > facts.levels[i - 1] + 1) structure.push(`${path}: h${facts.levels[i - 1]} is followed by h${l}`); });
@@ -83,7 +89,7 @@ await Promise.all(PAGES.map(async (path) => {
     await page.setViewportSize({ width, height: 900 });
     const seen = await page.evaluate(() => ({
       wide: document.documentElement.scrollWidth,
-      out: [...document.querySelectorAll('main *, header *, footer *')].filter((e) => !e.closest('svg, .name') && e.getBoundingClientRect().right > innerWidth + 0.5).map((e) => `${e.tagName}.${e.className}`),
+      out: [...document.querySelectorAll('main *, header *, footer *')].filter((e) => !e.closest('svg, .name, .sr') && e.getBoundingClientRect().right > innerWidth + 0.5).map((e) => `${e.tagName}.${e.className}`),
       small: [...document.querySelectorAll('a')].filter((a) => !a.closest('.facts')).map((a) => [a.textContent.trim(), a.getBoundingClientRect()]).filter(([, r]) => r.width < 24 || r.height < 24).map(([t, r]) => `${t} ${r.width.toFixed()}x${r.height.toFixed(1)}`),
     }));
     if (seen.wide > width || seen.out.length) reflow.push(`${path} at ${width}: page is ${seen.wide} wide ${seen.out.slice(0, 5)}`);
@@ -99,6 +105,7 @@ check('internal links and anchors resolve', links.filter(([, href]) => !/^(https
   const url = new URL(href, origin + from), anchor = decodeURIComponent(url.hash.slice(1));
   return !existsSync(`dist${url.pathname}index.html`) || (anchor && !ids[url.pathname]?.includes(anchor)) ? [`${from}: ${href}`] : [];
 }));
+check('outside links, and only those, open in a new tab and say so', tabs);
 check('contrast is at least 4.5 to 1, light and dark', contrast);
 check('keyboard reaches every link in order, with a visible ring', focus);
 check('no sideways scrolling at 1280, 360 and 320', reflow);

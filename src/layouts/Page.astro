@@ -4,6 +4,7 @@ import '../styles/tokens.css';
 import '../styles/site.css';
 import '../styles/states.css';
 import Icon from '../components/Icon.astro';
+import Out from '../components/Out.astro';
 
 interface Props {
   title: string;
@@ -61,8 +62,8 @@ const parts = [['theory', 'Theory'], ['related-work', 'Related work'], ['essays'
         </div>
         <div>
           <span class="px">Elsewhere</span>
-          <a href="https://nativeui.substack.com">Substack&nbsp;<span aria-hidden="true">↗</span></a>
-          <a href="https://github.com/native-interactions">GitHub&nbsp;<span aria-hidden="true">↗</span></a>
+          <Out href="https://nativeui.substack.com">Substack&nbsp;<span aria-hidden="true">↗</span></Out>
+          <Out href="https://github.com/native-interactions">GitHub&nbsp;<span aria-hidden="true">↗</span></Out>
         </div>
         <div>
           <span class="px">About</span>

@@ -1,5 +1,6 @@
 ---
 import Page from '../layouts/Page.astro';
+import Out from '../components/Out.astro';
 const intro = 'Who is responsible for this site, and what it does with your data.';
 ---
 <Page title="Imprint. Native Interactions" description={intro}>
@@ -31,7 +32,7 @@ const intro = 'Who is responsible for this site, and what it does with your data
       </section>
       <section class="wrap" id="your-data">
         <h2>Your data</h2>
-        <div><p>This site is hosted on GitHub Pages, a service of GitHub, Inc. (USA). When you open a page, GitHub's servers receive your IP address and may log it. <a class="tx" href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a> says how it handles that data. The site itself sets no cookies and counts no visits. Fonts and pictures come from this site itself. Links to Substack lead to its servers, where its own rules apply.</p></div>
+        <div><p>This site is hosted on GitHub Pages, a service of GitHub, Inc. (USA). When you open a page, GitHub's servers receive your IP address and may log it. <Out class="tx" href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</Out> says how it handles that data. The site itself sets no cookies and counts no visits. Fonts and pictures come from this site itself. Links to Substack lead to its servers, where its own rules apply.</p></div>
       </section>
     </div>
   </main>
