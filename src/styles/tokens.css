@@ -34,15 +34,11 @@
 }
 
 /* Dark version. Accepted by Felix 2026-12-23 (boards "The dark version" and "The whole page, dark").
-   It follows the device setting; the page has no switch. Paper and ink trade places.
+   It follows the device setting until the switch in the top row sets data-theme on html. Paper and ink trade places.
    Pictures, covers and the share picture are NOT redrawn: give every picture its own light paper
    (background #fff, its black line kept light by --ni-ink) and leave its dots black on white.
    The footer is black in both versions; in dark the dotted band alone sets it apart. */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --ni-ink: #EDEDED;
-    --ni-paper: #111111;
-    --ni-quiet: #A3A3A3;
-    --ni-line: #333333;
-  }
+  :root:not([data-theme="light"]) { --ni-ink: #EDEDED; --ni-paper: #111111; --ni-quiet: #A3A3A3; --ni-line: #333333; }
 }
+:root[data-theme="dark"] { --ni-ink: #EDEDED; --ni-paper: #111111; --ni-quiet: #A3A3A3; --ni-line: #333333; } /* the same four values */

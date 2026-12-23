@@ -53,8 +53,11 @@ await Promise.all(PAGES.map(async (path) => {
   if (facts.noId) structure.push(`${path}: ${facts.noId} parts or entries without an id`);
   if (!facts.title || !facts.description) structure.push(`${path}: title or description missing`);
 
-  for (const colorScheme of ['light', 'dark']) {
+  // the version by device setting, then by the switch against the device setting
+  for (const [colorScheme, theme] of [['light'], ['dark'], ['light', 'dark'], ['dark', 'light']]) {
     await page.emulateMedia({ colorScheme });
+    await page.evaluate((t) => { if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; }, theme);
+    await page.waitForTimeout(200); // the buttons fade for 150ms
     contrast.push(...(await page.evaluate(() => {
       const rgb = (c) => c.match(/[\d.]+/g).map(Number);
       const lum = (c) => rgb(c).slice(0, 3).map((v) => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
@@ -69,28 +72,29 @@ await Promise.all(PAGES.map(async (path) => {
         if (ratio < 4.5) bad.add(`${ratio.toFixed(2)} "${walk.currentNode.data.trim().slice(0, 40)}"`);
       }
       return [...bad];
-    })).map((t) => `${path} ${colorScheme}: ${t}`));
+    })).map((t) => `${path} device ${colorScheme}, switch ${theme}: ${t}`));
   }
   await page.emulateMedia({ colorScheme: 'light' });
+  await page.evaluate(() => { delete document.documentElement.dataset.theme; });
 
-  // keyboard: every link can be reached and shows a 2px ring
+  // keyboard: every link and the switch can be reached and shows a 2px ring
   await page.evaluate(() => scrollTo(0, 0));
-  for (let i = 0; i < facts.hrefs.length; i++) {
+  for (let i = 0; i < facts.hrefs.length + 1; i++) {
     await page.keyboard.press('Tab');
     const seen = await page.evaluate(() => {
       const a = document.activeElement, s = getComputedStyle(a), r = a.getBoundingClientRect();
       const top = document.querySelector('.top').getBoundingClientRect().bottom;
-      return { index: [...document.querySelectorAll('a')].indexOf(a), ring: `${s.outlineStyle} ${s.outlineWidth}`, hidden: !a.closest('.top') && r.bottom <= top, text: a.textContent.trim() };
+      return { index: [...document.querySelectorAll('a, button')].indexOf(a), ring: `${s.outlineStyle} ${s.outlineWidth}`, hidden: !a.closest('.top') && r.bottom <= top, text: a.textContent.trim() };
     });
-    if (seen.index !== i || seen.ring !== 'solid 2px' || seen.hidden) focus.push(`${path}: ${JSON.stringify(seen)}, expected link ${i}`);
+    if (seen.index !== i || seen.ring !== 'solid 2px' || seen.hidden) focus.push(`${path}: ${JSON.stringify(seen)}, expected number ${i}`);
   }
 
-  for (const width of [1280, 360, 320]) {
+  for (const width of [1280, 390, 360, 320]) {
     await page.setViewportSize({ width, height: 900 });
     const seen = await page.evaluate(() => ({
       wide: document.documentElement.scrollWidth,
       out: [...document.querySelectorAll('main *, header *, footer *')].filter((e) => !e.closest('svg, .name, .sr') && e.getBoundingClientRect().right > innerWidth + 0.5).map((e) => `${e.tagName}.${e.className}`),
-      small: [...document.querySelectorAll('a')].filter((a) => !a.closest('.facts')).map((a) => [a.textContent.trim(), a.getBoundingClientRect()]).filter(([, r]) => r.width < 24 || r.height < 24).map(([t, r]) => `${t} ${r.width.toFixed()}x${r.height.toFixed(1)}`),
+      small: [...document.querySelectorAll('a, button')].filter((a) => !a.closest('.facts')).map((a) => [a.textContent.trim(), a.getBoundingClientRect()]).filter(([, r]) => r.width < 24 || r.height < 24).map(([t, r]) => `${t} ${r.width.toFixed()}x${r.height.toFixed(1)}`),
     }));
     if (seen.wide > width || seen.out.length) reflow.push(`${path} at ${width}: page is ${seen.wide} wide ${seen.out.slice(0, 5)}`);
     targets.push(...seen.small.map((t) => `${path} at ${width}: ${t}`));
@@ -107,8 +111,8 @@ check('internal links and anchors resolve', links.filter(([, href]) => !/^(https
 }));
 check('outside links, and only those, open in a new tab and say so', tabs);
 check('contrast is at least 4.5 to 1, light and dark', contrast);
-check('keyboard reaches every link in order, with a visible ring', focus);
-check('no sideways scrolling at 1280, 360 and 320', reflow);
+check('keyboard reaches every link and the switch in order, with a visible ring', focus);
+check('no sideways scrolling at 1280, 390, 360 and 320', reflow);
 check('tap targets are at least 24 by 24', targets);
 
 // top row: after a click, a tap or Enter exactly one label is marked, and stays marked when the scroll ends
@@ -171,6 +175,41 @@ const loose = await (async () => {
 })();
 check('pointer rules apply only to a real pointer', loose);
 
+// the switch: a first visit follows the device; a choice holds after a reload, on every page and from the first frame
+const theme = [];
+await Promise.all(['light', 'dark'].flatMap((device) => PAGES.map(async (path) => {
+  const chosen = device === 'dark' ? 'light' : 'dark';
+  const paper = { light: 'rgb(255, 255, 255)', dark: 'rgb(17, 17, 17)' };
+  const context = await browser.newContext({ colorScheme: device });
+  await context.addInitScript(() => {
+    window.seen = [];
+    const look = () => { if (document.body) seen.push(getComputedStyle(document.body).backgroundColor); if (seen.length < 10) requestAnimationFrame(look); };
+    requestAnimationFrame(look);
+  });
+  const page = await context.newPage();
+  const see = async (when, version, keys = 'ni-theme') => {
+    await page.waitForFunction(() => seen.length >= 10);
+    const got = await page.evaluate(() => {
+      const button = document.querySelector('.theme');
+      return { now: getComputedStyle(document.body).backgroundColor, frames: [...new Set(seen)].join(), text: button.textContent, name: button.ariaLabel, hidden: button.hidden, cookies: document.cookie, keys: Object.keys(localStorage).join() };
+    });
+    const other = version === 'dark' ? 'light' : 'dark';
+    const want = { now: paper[version], frames: when.startsWith('switched') ? got.frames : paper[version], text: other === 'dark' ? 'Dark' : 'Light', name: `Switch to the ${other} version`, hidden: false, cookies: '', keys };
+    if (JSON.stringify(got) !== JSON.stringify(want)) theme.push(`device ${device}, ${path} ${when}: ${JSON.stringify(got)}`);
+  };
+  await page.goto(origin + path);
+  await see('first visit', device, '');
+  await page.locator('.theme').click();
+  await see('switched', chosen);
+  await page.reload();
+  await see('reloaded', chosen);
+  for (const next of PAGES) { await page.goto(origin + next); await see(`then ${next}`, chosen); }
+  await page.locator('.theme').click();
+  await see('switched back', device);
+  await context.close();
+})));
+check('switch between light and dark: all pages, reload, page change, no flash', theme);
+
 // counts, read without scripts so this also proves the pages stand without them
 const context = await browser.newContext({ javaScriptEnabled: false });
 const plain = async (path, selector) => { const p = await context.newPage(); await p.goto(origin + path); const t = await p.locator(selector).allTextContents(); await p.close(); return t; };
@@ -182,6 +221,10 @@ console.log(`     strip ${strip}, data ${want}, on the pages ${shown}`);
 check('counts on the strip match the data and the pages', `${strip}` === `${want}` && `${shown}` === `${want}` ? [] : ['see the line above']);
 check('text is all there with scripts off', (await Promise.all(PAGES.map(async (p) => {
   const [text] = await plain(p, 'main'); return html[p].includes('<main') && text.length > 500 ? [] : [p];
+}))).flat());
+
+check('no switch with scripts off', (await Promise.all(PAGES.map(async (p) => {
+  const page = await context.newPage(); await page.goto(origin + p); const shown = await page.locator('button').isVisible(); await page.close(); return shown ? [p] : [];
 }))).flat());
 
 await browser.close();

@@ -1,5 +1,7 @@
 /* Layout of the four pages. Values come from the boards; colours, lines and dots from tokens.css. */
 :root { color-scheme: light dark; --pad: var(--ni-page-pad); --part-pad: 48px 56px 64px; }
+[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }
 html { scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--ni-paper); color: var(--ni-ink); font: 400 16px/1.5 var(--ni-font); -webkit-font-smoothing: antialiased; overflow-wrap: break-word; }
 h1, h2, h3, p, blockquote, address { margin: 0; font-style: normal; }
@@ -39,9 +41,10 @@ strong { font-weight: 600; }
 /* top row */
 .top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 0 32px; padding: 16px var(--pad); background: var(--ni-paper); border-bottom: var(--ni-hairline); }
 .home { display: flex; align-items: center; gap: 8px; padding: 10px 0; font-weight: 600; text-decoration: none; }
-.top nav { display: flex; flex-wrap: wrap; gap: 0 28px; }
+.top nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 0 28px; }
 .nv { padding: 12px 0; }
 .nv::after { content: attr(data-label); display: block; height: 0; overflow: hidden; visibility: hidden; font-weight: 600; } /* holds the bold width, so nothing moves */
+.theme { flex: none; margin: 0; padding: 12px 0 12px 28px; border: 0; border-radius: 0; background: linear-gradient(var(--ni-line), var(--ni-line)) 0 50% / 1px 24px no-repeat; font: inherit; text-align: left; cursor: pointer; }
 
 /* opening */
 .opening { display: flex; flex-wrap: wrap; align-items: center; gap: 48px 64px; padding: 64px var(--pad); }
@@ -189,6 +192,7 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
   .top { padding: 4px var(--pad); gap: 0 12px; }
   .top .name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .top nav { gap: 0 16px; }
+  .theme { padding-left: 12px; }
   .opening { padding: 40px 20px 48px; }
   .opening h1 { font-size: 40px; line-height: 1.05; }
   .strip { flex-wrap: wrap; }
@@ -219,6 +223,14 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
   .facts h2 { flex-basis: 100%; }
   .foot a { padding: 10px 0; }
 }
+/* the switch needs room: smaller labels, and on the narrowest screens the parts get a line of their own */
+@media (max-width: 429px) {
+  .top { gap: 0 10px; font-size: 14px; }
+  .top nav { gap: 0 clamp(8px, (100vw - 332px) / 4, 14px); }
+  .theme { padding-left: 10px; }
+}
 @media (max-width: 359px) {
-  .top nav { gap: 0 10px; font-size: 14px; }
+  html { scroll-padding-top: 116px; }
+  .top { flex-wrap: wrap; }
+  .top nav { order: 1; flex-basis: 100%; justify-content: space-between; }
 }

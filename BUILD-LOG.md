@@ -71,11 +71,15 @@ The check script was tested with planted faults and reported them.
 - **0. Two sentences.** "N1" is now "the first essay" in two entries of Related work. The data file is identical to the handoff's again.
 - **1. Outside links in a new tab.** All links that leave the site carry `target="_blank"`, `rel="noopener noreferrer"` and the hidden words "(opens in a new tab)". They share one component, `src/components/Out.astro`. Check: the script now tests both directions, outside with and inside without; the pages look the same as before.
 - **2. Top row, one mark at a time.** The thick bar is the only line under a label; the pointer only turns the text to ink. All pointer rules sit in one block for real pointers. A part someone chooses, by a label, the count strip, the footer or an address such as `/#essays`, keeps the bar until they scroll on. Before, a short part near the end of the page lost it to its neighbour in a tall window. Check: mouse at 1280, keyboard, touch emulation at 390, each also in a tall window except the keyboard; the same test on the old code reports the fault. After Enter on a label the browser moves the focus on to the part, so the ring leaves the label.
+- **3. Switch between light and dark.** A button after "Lab", set apart by a thin line. The choice is kept in `localStorage` under `ni-theme`, read by a short script in the `head` before the first paint. The imprint has the new sentence. Check: all four pages, from a light and from a dark device: first visit, switch, reload, change of page, switch back; the paper colour is right from the first frame; no cookie; contrast in both versions; focus ring; target size; no button with scripts off. The switched version looks the same as the one from the device setting.
+  - **Room on a phone (my choice).** Mark, four parts and the switch do not fit in one line at 16px. Below 430 pixels the top row is 14px, one line down to 360. Below 360 the four parts get a line of their own under the mark and the switch.
+
+Results after round 1: build and type check pass, every check of `npm run check` passes. Still not tested: Safari, Firefox, a real phone, a screen reader. The outside links were not opened again; their addresses did not change.
 
 ## For Felix, by hand
 
 1. Read the four pages in the browser, light and dark, and once on a phone.
-2. Decide about `test.txt` (from your commit "test"). It holds a link to your Substack settings and will be public with the repo, also in the history.
+2. Decide about `test.txt` (from your commit "test"). It holds a link to your Substack settings. It is deleted in the folder, but the deletion is not committed, and the file stays in the history that becomes public with the repo.
 3. Push to GitHub.
 4. Make the repo public. Your address and email are in the imprint, as the copy says.
 5. Switch GitHub Pages on, with "GitHub Actions" as the source and GitHub's Astro workflow. No workflow file is in the repo, because it would deploy on push.

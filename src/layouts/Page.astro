@@ -25,6 +25,19 @@ const parts = [['theory', 'Theory'], ['related-work', 'Related work'], ['essays'
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <script is:inline>
+      // The version chosen earlier, set before the first paint; again when the page comes back from the back button.
+      (() => {
+        const keep = () => {
+          try {
+            const kept = localStorage.getItem('ni-theme');
+            if (kept === 'dark' || kept === 'light') document.documentElement.dataset.theme = kept;
+          } catch {} // storage switched off: the page follows the device
+        };
+        keep();
+        addEventListener('pageshow', (event) => { if (event.persisted) keep(); });
+      })();
+    </script>
     <link rel="canonical" href={url} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
@@ -48,6 +61,27 @@ const parts = [['theory', 'Theory'], ['related-work', 'Related work'], ['essays'
       <nav aria-label="On this page">
         {parts.map(([id, label]) => <a class="nv" href={`${base}#${id}`} data-label={label} aria-current={current === id ? 'true' : undefined}>{label}</a>)}
       </nav>
+      <button class="nv theme" type="button" data-label="Light" hidden>Dark</button>
+      <script is:inline>
+        (() => {
+          const button = document.querySelector('.theme'), root = document.documentElement;
+          const device = matchMedia('(prefers-color-scheme: dark)');
+          const other = () => ((root.dataset.theme ?? (device.matches ? 'dark' : 'light')) === 'dark' ? 'light' : 'dark');
+          const name = () => {
+            button.textContent = other() === 'dark' ? 'Dark' : 'Light';
+            button.setAttribute('aria-label', `Switch to the ${other()} version`);
+          };
+          button.addEventListener('click', () => {
+            root.dataset.theme = other();
+            name();
+            try { localStorage.setItem('ni-theme', root.dataset.theme); } catch {} // not kept, but switched
+          });
+          device.addEventListener('change', name);
+          addEventListener('pageshow', name);
+          name();
+          button.hidden = false;
+        })();
+      </script>
     </header>
     <slot />
     <footer class="foot">
