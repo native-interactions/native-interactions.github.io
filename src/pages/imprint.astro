@@ -1,0 +1,38 @@
+---
+import Page from '../layouts/Page.astro';
+const intro = 'Who is responsible for this site, and what it does with your data.';
+---
+<Page title="Imprint. Native Interactions" description={intro}>
+  <main class="page">
+    <header>
+      <a class="px back" href="/"><span aria-hidden="true">←&nbsp;</span>Front page</a>
+      <h1>Imprint</h1>
+      <p class="body">{intro}</p>
+    </header>
+    <div class="facts">
+      <section class="wrap" id="information">
+        <h2>Information according to § 5 DDG (German Digital Services Act)</h2>
+        <div>
+          <address>Felix Kalkuhl<br />Lange Zeile 35<br />90419 Nuremberg, Germany</address>
+          <p style="margin-top: 16px">Email: <a class="tx" href="mailto:felix@kalkuhl.net">felix@kalkuhl.net</a></p>
+        </div>
+      </section>
+      <section class="wrap" id="responsible">
+        <h2>Responsible for the content of this site</h2>
+        <div><p>Felix Kalkuhl, address as above</p></div>
+      </section>
+      <section class="wrap" id="liability-for-links">
+        <h2>Liability for links</h2>
+        <div><p>This site links to external websites. I have no influence on their content, and their operators are responsible for it. I checked the linked pages when I added the links and found nothing unlawful. If you notice a problem with a link, please let me know and I will remove it.</p></div>
+      </section>
+      <section class="wrap" id="copyright">
+        <h2>Copyright</h2>
+        <div><p>The texts and pictures on this site are protected by copyright. Please ask before reusing anything.</p></div>
+      </section>
+      <section class="wrap" id="your-data">
+        <h2>Your data</h2>
+        <div><p>This site is hosted on GitHub Pages, a service of GitHub, Inc. (USA). When you open a page, GitHub's servers receive your IP address and may log it. <a class="tx" href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a> says how it handles that data. The site itself sets no cookies and counts no visits. Fonts and pictures come from this site itself. Links to Substack lead to its servers, where its own rules apply.</p></div>
+      </section>
+    </div>
+  </main>
+</Page>

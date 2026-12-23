@@ -54,7 +54,7 @@ strong { font-weight: 600; }
 .dp { flex: 1 1 200px; min-width: 0; display: flex; align-items: baseline; gap: 10px; padding: 20px 24px; text-decoration: none; }
 .dp:first-child { padding-left: var(--pad); }
 .dp + .dp { border-left: var(--ni-hairline); }
-.dp:focus-visible { outline-offset: -5px; }
+.dp:focus-visible { outline-offset: -3px; }
 .dp b { font-size: 36px; line-height: 1; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .dp .l { min-width: 0; line-height: 1.4; color: var(--ni-quiet); }
 .dp .l span { color: var(--ni-ink); }
@@ -156,7 +156,7 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
 .essay h3 { font-size: 18px; line-height: 1.5; font-weight: 400; }
 .facts { max-width: 800px; }
 .facts section { gap: 4px 24px; padding: 16px 0; border-top: var(--ni-hairline); }
-.facts h2 { flex: 0 0 200px; line-height: 1.6; }
+.facts h2 { flex: 0 0 200px; font: 600 16px/1.6 var(--ni-font); }
 .facts section > div { flex: 1 1 280px; min-width: 0; font: var(--ni-text-body); }
 
 /* footer: black in both versions */
@@ -217,6 +217,7 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
   .entry > :nth-child(1) { flex: 0 0 100%; }
   .start { padding: 16px; }
   .group { gap: 20px; }
+  .facts h2 { flex-basis: 100%; }
   .foot a { padding: 10px 0; }
 }
 @media (max-width: 359px) {
