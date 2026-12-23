@@ -76,16 +76,16 @@ The check script was tested with planted faults and reported them.
 - **4. Footer, copyright line.** The last line reads "© 2026 Felix Kalkuhl. ..." on every page, with the name linked to the portfolio as an outside link. This is the one place where the portfolio is linked. Check: exactly one such link per page, in that line.
 - **5. Related work, linked titles.** 53 titles are links, plain at rest, underlined under the pointer and on focus; "Counting repair" has no source and keeps a plain title. Entry addresses such as `/related-work/#do-what-i-mean` still work. Check: every title leads to the same address as the first author link of its entry.
   - **Two entries where rule and check disagree (my choice).** In "Situated action and breakdown" and "Mediating ambiguous input" the first source in the data file is not the first author named. Their titles follow the first author (Winograd & Flores; Mankoff, Hudson & Abowd), as the check asks. The data file is unchanged.
+- **`test.txt` removed.** Dropped from the local history with its commit "test", on Felix's word; the other commits keep their content and messages. That commit had already been pushed, so the next push has to be `git push --force-with-lease origin main`.
 
 Results after round 1: build and type check pass, every check of `npm run check` passes. Still not tested: Safari, Firefox, a real phone, a screen reader. The outside links were not opened again; their addresses did not change.
 
 ## For Felix, by hand
 
 1. Read the four pages in the browser, light and dark, and once on a phone.
-2. Decide about `test.txt` (from your commit "test"). It holds a link to your Substack settings. It is deleted in the folder, but the deletion is not committed, and the file stays in the history that becomes public with the repo.
-3. Push to GitHub.
-4. Make the repo public. Your address and email are in the imprint, as the copy says.
-5. Switch GitHub Pages on, with "GitHub Actions" as the source and GitHub's Astro workflow. No workflow file is in the repo, because it would deploy on push.
-6. Open the three links that did not answer.
-7. Settle the open source checks named in the handoff (Do What I Mean, twice; Player intent languages; Bull and Pain 1995; the Dimitrova link).
-8. Have the imprint text checked if you want legal certainty. It is used as given.
+2. Push to GitHub.
+3. Make the repo public. Your address and email are in the imprint, as the copy says.
+4. Switch GitHub Pages on, with "GitHub Actions" as the source and GitHub's Astro workflow. No workflow file is in the repo, because it would deploy on push.
+5. Open the three links that did not answer.
+6. Settle the open source checks named in the handoff (Do What I Mean, twice; Player intent languages; Bull and Pain 1995; the Dimitrova link).
+7. Have the imprint text checked if you want legal certainty. It is used as given.
