@@ -82,7 +82,7 @@ await Promise.all(PAGES.map(async (path) => {
   for (let i = 0; i < facts.hrefs.length + 1; i++) {
     await page.keyboard.press('Tab');
     const seen = await page.evaluate(() => {
-      const a = document.activeElement, s = getComputedStyle(a), r = a.getBoundingClientRect();
+      const a = document.activeElement, s = getComputedStyle(a, a.matches('.entry h3 a') ? '::after' : null), r = a.getBoundingClientRect();
       const top = document.querySelector('.top').getBoundingClientRect().bottom;
       return { index: [...document.querySelectorAll('a, button')].indexOf(a), ring: `${s.outlineStyle} ${s.outlineWidth}`, hidden: !a.closest('.top') && r.bottom <= top, text: a.textContent.trim() };
     });
@@ -237,6 +237,40 @@ const linked = await titles.evaluate(() => [...document.querySelectorAll('.entry
 const sources = Object.fromEntries(related.flatMap((g) => g.entries).map((e) => [e.id, e.sources.map((s) => s.url)]));
 console.log(`     ${linked.filter((e) => e.title).length} linked titles, plain: ${linked.filter((e) => !e.title).map((e) => e.id)}`);
 check('titles on Related work lead where the first author link leads; no source, no link', linked.filter((e) => e.title !== e.author || (sources[e.id].length ? !sources[e.id].includes(e.title) : e.title)).map((e) => JSON.stringify(e)));
+
+// rows on Related work: real clicks all over each row, with the new tab held back and its address noted
+const rows = [];
+await Promise.all([1280, 390].map(async (width) => {
+  const page = await browser.newPage({ viewport: { width, height: 900 } });
+  await page.goto(`${origin}/related-work/`, { waitUntil: 'networkidle' });
+  await page.evaluate(() => addEventListener('click', (e) => { e.preventDefault(); window.went = e.target.closest('a')?.href ?? null; }));
+  for (const { id, title } of linked) {
+    const spots = await page.evaluate((id) => {
+      const row = document.getElementById(id), box = (e) => e.getBoundingClientRect();
+      row.scrollIntoView({ block: 'center', behavior: 'instant' });
+      const r = box(row), mid = (e) => [box(e).left + 5, box(e).top + box(e).height / 2];
+      return [
+        ...[['tag', row.querySelector('.tag')], ['title', row.querySelector('h3')], ['sentence', row.querySelector('.small')]].map(([name, e]) => [name, ...mid(e)]),
+        ['right edge', r.right - 3, r.top + r.height / 2], ['bottom edge', r.left + 3, r.bottom - 3],
+        ...[...row.querySelectorAll('.who a')].map((a) => [`author ${a.textContent}`, ...mid(a), a.href]),
+      ];
+    }, id);
+    for (const [spot, x, y, own] of spots) {
+      await page.mouse.click(x, y);
+      const got = await page.evaluate(() => {
+        const lines = (q) => [...document.querySelectorAll(q)].filter((a) => a.matches(':hover'));
+        const t = lines('.entry h3 a')[0], w = lines('.who a')[0];
+        return { went: window.went, underlined: !!t && getComputedStyle(t).textDecorationLine === 'underline', author: w ? getComputedStyle(w).textDecorationThickness : null };
+      });
+      const want = { went: own ?? (title ? new URL(title).href : null), underlined: !own && !!title, author: own ? '3px' : null };
+      if (JSON.stringify(got) !== JSON.stringify(want)) rows.push(`${width}, ${id}, ${spot}: ${JSON.stringify(got)}`);
+    }
+  }
+  await page.close();
+}));
+check('a click anywhere in a row opens its source, an author link its own', rows);
+check('no link inside a link', PAGES.filter((p) => /<a\b(?:(?!<\/a>)[\s\S])*<a\b/.test(html[p])));
+check('in a row the title comes before the names', await titles.evaluate(() => [...document.querySelectorAll('.entry')].filter((e) => e.querySelector('h3 a') && e.querySelector('a') !== e.querySelector('h3 a')).map((e) => e.id)));
 
 await browser.close();
 await server.stop();

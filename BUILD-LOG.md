@@ -76,9 +76,15 @@ The check script was tested with planted faults and reported them.
 - **4. Footer, copyright line.** The last line reads "© 2026 Felix Kalkuhl. ..." on every page, with the name linked to the portfolio as an outside link. This is the one place where the portfolio is linked. Check: exactly one such link per page, in that line.
 - **5. Related work, linked titles.** 53 titles are links, plain at rest, underlined under the pointer and on focus; "Counting repair" has no source and keeps a plain title. Entry addresses such as `/related-work/#do-what-i-mean` still work. Check: every title leads to the same address as the first author link of its entry.
   - **Two entries where rule and check disagree (my choice).** In "Situated action and breakdown" and "Mediating ambiguous input" the first source in the data file is not the first author named. Their titles follow the first author (Winograd & Flores; Mankoff, Hudson & Abowd), as the check asks. The data file is unchanged.
-- **`test.txt` removed.** Dropped from the local history with its commit "test", on Felix's word; the other commits keep their content and messages. That commit had already been pushed, so the next push has to be `git push --force-with-lease origin main`.
+- **`test.txt` removed.** Dropped from the local history with its commit "test", on Felix's word; the other commits keep their content and messages. That commit had already been pushed; Felix force-pushed the new history on 2026-12-23.
 
 Results after round 1: build and type check pass, every check of `npm run check` passes. Still not tested: Safari, Firefox, a real phone, a screen reader. The outside links were not opened again; their addresses did not change.
+
+## Changes, round 2 (`changes-02.md`)
+
+- **1. Related work, the whole row is the link.** The title's link stretches over its row; the author links sit above it and keep their own addresses. The ring goes around the row. "Counting repair" has no row link. Check: real clicks on tag, title, sentence, both edges and every author link of all 54 rows, at 1280 and 390; no link inside a link; title before names in the tab order.
+  - The row leads where the first author link leads, as decided in round 1; this differs from the first source in the data file for the same two entries.
+  - The text under the stretched link cannot be selected by dragging; the pattern does not allow it.
 
 ## For Felix, by hand
 

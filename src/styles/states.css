@@ -16,8 +16,9 @@ footer a:focus-visible { outline-color: var(--ni-paper-fixed, #fff); }   /* the 
 /* link in a sentence: always underlined, thicker under the pointer */
 .tx { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
-/* title of an entry: plain at rest */
-.entry h3 a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+/* title of an entry: its link covers the row, so the ring goes around the row */
+.entry h3 a:focus-visible { outline: none; text-decoration: underline; text-underline-offset: 4px; }
+.entry h3 a:focus-visible::after { outline: 2px solid var(--ni-ink); outline-offset: 6px; }
 
 /* row with a picture: one link */
 .row:focus-visible { outline-offset: 6px; }
