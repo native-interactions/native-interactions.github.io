@@ -30,6 +30,10 @@ strong { font-weight: 600; }
 .btn { padding: 13px 22px; }
 .more { padding: 11px 20px; }
 
+/* names under a claim or an entry: at least 24px high to tap */
+.builds a, .who a { display: inline-block; padding: 2px 0; }
+.who { margin: -2px 0; }
+
 /* top row */
 .top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 0 32px; padding: 16px var(--pad); background: var(--ni-paper); border-bottom: var(--ni-hairline); }
 .home { display: flex; align-items: center; gap: 8px; padding: 10px 0; font-weight: 600; text-decoration: none; }
@@ -108,7 +112,7 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
 
 /* essays */
 .row { text-decoration: none; }
-.cover { flex: 0 0 132px; width: 132px; }
+.cover { flex: 0 0 auto; width: 132px; }
 .library { gap: 32px 64px; }
 .library > * { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; }
 .first { gap: 16px; }
@@ -197,7 +201,8 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
   blockquote { font-size: 20px; }
   .claim { gap: 12px; }
   .num { flex-basis: 32px; height: 32px; }
-  .builds a, .who a { display: inline-block; padding: 6px 0; }
+  .builds a, .who a { padding: 6px 0; }
+  .who { margin: -6px 0; }
   .tiles { flex-direction: column; gap: 16px; }
   .tiles > div { flex: none; flex-direction: row; align-items: center; gap: 16px; }
   .tiles .frame { flex: 0 0 112px; }

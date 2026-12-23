@@ -1,0 +1,48 @@
+---
+import Page from '../layouts/Page.astro';
+import Tag from '../components/Tag.astro';
+import groups from '../data/related-work.json';
+import { linkNames } from '../lib/who';
+
+const intro = 'Everything here came before this programme. I use these ideas and credit them, and I never present them as new. Each entry says how it relates.';
+const legend = [
+  ['Builds on', 'The page rests on it, and an essay says how.'],
+  ['Differs from', 'The page separates itself from it.'],
+  ['Nearby', 'Related work that no essay has taken up yet.'],
+] as const;
+const count = (tag: string) => groups.flatMap((group) => group.entries).filter((entry) => entry.tag === tag).length;
+---
+<Page title="Related work. Native Interactions" description={intro} current="related-work">
+  <main class="page">
+    <header>
+      <a class="px back" href="/"><span aria-hidden="true">←&nbsp;</span>Front page</a>
+      <h1>Related work</h1>
+      <p class="body">{intro}</p>
+    </header>
+    <div class="tags">
+      {legend.map(([tag, text]) => <span><Tag open={tag === 'Nearby'}>{tag}</Tag>{text} {count(tag)}</span>)}
+    </div>
+    <nav class="wrap jump" aria-label="Groups on this page">
+      {groups.map((group) => <a href={`#${group.id}`}>{group.group} <span>{group.entries.length}</span>&nbsp;<span aria-hidden="true">↓</span></a>)}
+    </nav>
+    <div class="groups">
+      {groups.map((group) => (
+        <section id={group.id}>
+          <h2>{group.group} <span>{group.entries.length}</span></h2>
+          {group.entries.map((entry) => (
+            <article class="wrap entry" id={entry.id}>
+              <div><Tag open={entry.tag === 'Nearby'}>{entry.tag}</Tag></div>
+              <div>
+                <h3>{entry.name}</h3>
+                <p class="note who">{linkNames(entry.id, entry.who, entry.sources).map((name) =>
+                  name.links.length ? name.links.map((link, i) => <>{i > 0 && ', '}<a class="tx" href={link.url}>{link.text}</a></>) : name.text
+                )}</p>
+              </div>
+              <p class="small">{entry.sentence}</p>
+            </article>
+          ))}
+        </section>
+      ))}
+    </div>
+  </main>
+</Page>
