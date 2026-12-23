@@ -1,0 +1,34 @@
+/* Native Interactions, states. Accepted by Felix 2026-12-23 (board "States", brand canvas, Round 13).
+   Class names are those of the design boards; rename freely, keep the behaviour. */
+a:focus-visible, button:focus-visible { outline: 2px solid var(--ni-ink); outline-offset: 3px; } /* never removed */
+footer a:focus-visible { outline-color: var(--ni-paper-fixed, #fff); }   /* the footer is black in both versions */
+
+/* main action: solid; second action: outlined. Pointer over it swaps the two colours */
+.btn  { background: var(--ni-ink); color: var(--ni-paper); border: 3px solid var(--ni-ink); }
+.more { background: var(--ni-paper); color: var(--ni-ink); border: 3px solid var(--ni-ink); }
+.btn:hover  { background: var(--ni-paper); color: var(--ni-ink); }
+.more:hover { background: var(--ni-ink); color: var(--ni-paper); }
+.btn, .more { transition: background-color .15s, color .15s; }
+.btn:active, .more:active { transform: translateY(2px); }               /* pressed: the pointer state, 2px lower */
+
+/* part in the top row */
+.nv { color: var(--ni-quiet); text-decoration: none; }
+.nv:hover, .nv:active { color: var(--ni-ink); text-decoration: underline; text-underline-offset: 6px; }
+.nv[aria-current] { color: var(--ni-ink); font-weight: 600; box-shadow: inset 0 -3px 0 var(--ni-ink); }
+
+/* link in a sentence: always underlined, thicker under the pointer */
+.tx { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.tx:hover { text-decoration-thickness: 3px; }
+
+/* count in the strip: the label is underlined. No grey fill (changed from H6) */
+.dp:hover { background: none; }
+.dp:hover .l { text-decoration: underline; text-underline-offset: 4px; }
+
+/* row with a picture: one link, the title is underlined */
+.row:hover .t { text-decoration: underline; text-underline-offset: 4px; }
+.row:focus-visible { outline-offset: 6px; }
+.pic:hover, .pic:focus-visible { outline: 3px solid var(--ni-ink); outline-offset: 4px; }
+
+::selection { background: var(--ni-ink); color: var(--ni-paper); }
+/* visited links are not marked. Dashed things are not links. Targets are at least 44px high on a phone. */
+@media (prefers-reduced-motion: reduce) { .btn, .more { transition: none; } .btn:active, .more:active { transform: none; } }

@@ -1,0 +1,185 @@
+{
+ "start_here": {
+  "title": "Who Does the Translating?",
+  "date": "December 20, 2026",
+  "line": "The essay that sets out the idea as it stands.",
+  "url": "https://nativeui.substack.com/p/who-does-the-translating",
+  "cover": "cover-essay-question.svg"
+ },
+ "series": [
+  {
+   "series": "Foundations",
+   "essays": [
+    {
+     "title": "Native UI: The Pitch of an Idea",
+     "date": "July 27, 2025",
+     "line": "The first sketch of the idea: say what you want and leave the how to the system. Games are the starting point.",
+     "url": "https://nativeui.substack.com/p/native-ui-the-pitch-of-an-idea"
+    },
+    {
+     "title": "What Makes an Interface Native?",
+     "date": "August 4, 2025",
+     "line": "Four dimensions of nativeness and a first working definition.",
+     "url": "https://nativeui.substack.com/p/what-makes-an-interface-native"
+    },
+    {
+     "title": "A Brief History of Intention-Based Specifications",
+     "date": "August 8, 2025",
+     "line": "Saying what and leaving the how to the machine has a long history, from formal specifications to networks and contracts.",
+     "url": "https://nativeui.substack.com/p/a-brief-history-of-intention-based"
+    },
+    {
+     "title": "Deep Dive: Why (Adventure) Games Are Interesting",
+     "date": "August 21, 2025",
+     "line": "Why games work as a laboratory for interaction, and adventure games most of all.",
+     "url": "https://nativeui.substack.com/p/deep-dive-why-adventure-games-are"
+    }
+   ],
+   "id": "foundations",
+   "line": "Where the idea started: the first pitch, and what could make an interface native.",
+   "count": "4 essays, 2025",
+   "cover": "cover-series-foundations.svg"
+  },
+  {
+   "series": "The Evolution of HCI in Adventure Games",
+   "essays": [
+    {
+     "title": "Part I: Text-Based Interfaces",
+     "date": "August 23, 2025",
+     "line": "Text parsers promised an unlimited vocabulary and delivered guess-the-verb. Text interfaces to language models risk the same.",
+     "url": "https://nativeui.substack.com/p/the-evolution-of-hci-in-adventure"
+    },
+    {
+     "title": "Part II: Graphic-Based Interfaces",
+     "date": "August 27, 2025",
+     "line": "Verb lists and icons made the possible actions visible and took some freedom away.",
+     "url": "https://nativeui.substack.com/p/graphic-based-interfaces"
+    },
+    {
+     "title": "Part III: Why Graphic Adventures Failed to Achieve Mass Market Appeal",
+     "date": "September 18, 2025",
+     "line": "Why graphic adventures stayed small: they clashed with how players think, overloaded them and lost their trust.",
+     "url": "https://nativeui.substack.com/p/why-graphic-adventures-failed-to"
+    },
+    {
+     "title": "Part IV: Case Study: Myst (1993)",
+     "date": "September 19, 2025",
+     "line": "Myst worked with the limits of its medium and kept the interface inside the world.",
+     "url": "https://nativeui.substack.com/p/case-study-myst-1993"
+    },
+    {
+     "title": "Part V: The Quest for Invisible Interactions",
+     "date": "November 10, 2025",
+     "line": "Removing the interface was the wrong fix. Clarity and feedback are what immersion rests on.",
+     "url": "https://nativeui.substack.com/p/the-quest-for-invisible-interactions"
+    },
+    {
+     "title": "Part VI: Diegetic Interfaces",
+     "date": "November 13, 2025",
+     "line": "Interfaces placed inside the game world, and what they cost in usability.",
+     "url": "https://nativeui.substack.com/p/diegetic-interfaces"
+    },
+    {
+     "title": "Part VII: Modern Interface Conventions",
+     "date": "January 4, 2026",
+     "line": "Adventure games now combine four kinds of interface into one grammar of interaction.",
+     "url": "https://nativeui.substack.com/p/modern-interface-conventions"
+    }
+   ],
+   "id": "adventure-games",
+   "line": "How one genre kept changing the way players say what they want.",
+   "count": "7 parts, 2025 to 2026",
+   "cover": "cover-series-adventure-games.svg"
+  },
+  {
+   "series": "A Deep Dive Into Other Genres",
+   "essays": [
+    {
+     "title": "Part I: Strategy Games",
+     "date": "February 27, 2026",
+     "line": "From moving every unit, to stating intent, to indirect control, and what each costs in translation.",
+     "url": "https://nativeui.substack.com/p/a-deep-dive-into-other-genres"
+    },
+    {
+     "title": "Part II: Shooter: Intent Under Pressure",
+     "date": "March 5, 2026",
+     "line": "Aim assist interprets what you probably meant. Tuned well, the shot still feels like yours.",
+     "url": "https://nativeui.substack.com/p/shooter-intent-under-pressure"
+    },
+    {
+     "title": "Part III: RPG: Intent Over Time",
+     "date": "March 10, 2026",
+     "line": "Intent that stretches over many hours, and how skill trees make future choices visible.",
+     "url": "https://nativeui.substack.com/p/rpg-intent-over-time"
+    },
+    {
+     "title": "Part IV: Construction and Management Sims",
+     "date": "March 13, 2026",
+     "line": "Handing work to the system: how much of it you can still see, and where delegation ends.",
+     "url": "https://nativeui.substack.com/p/construction-and-management-sims"
+    },
+    {
+     "title": "Part V: Automation Sims",
+     "date": "April 1, 2026",
+     "line": "Every rule is fixed and visible, so the interpreting moves to the player and flexibility drops.",
+     "url": "https://nativeui.substack.com/p/automation-sims-encoding-intent-into"
+    },
+    {
+     "title": "Part VI: Puzzle Games",
+     "date": "April 2, 2026",
+     "line": "Puzzles work when you can read the rules from the world.",
+     "url": "https://nativeui.substack.com/p/puzzle-games-mechanics-of-reasoning"
+    },
+    {
+     "title": "Part VII: Multiplayer Games",
+     "date": "April 10, 2026",
+     "line": "Typing is too slow in play, so a ping carries the message from where you are looking.",
+     "url": "https://nativeui.substack.com/p/multiplayer-games-negotiating-shared"
+    },
+    {
+     "title": "Part VIII: Immersive Sims",
+     "date": "April 20, 2026",
+     "line": "The world as the interface, often beside quests and story. It holds only while you can predict what will happen.",
+     "url": "https://nativeui.substack.com/p/immersive-sims-intent-vs-the-game"
+    }
+   ],
+   "id": "other-genres",
+   "line": "One genre each, from strategy games to immersive sims.",
+   "count": "8 parts, 2026",
+   "cover": "cover-series-other-genres.svg"
+  },
+  {
+   "series": "Ludic Logics",
+   "essays": [
+    {
+     "title": "Part I: Flow Theory",
+     "date": "April 21, 2026",
+     "line": "Why an empty prompt field breaks the conditions for flow.",
+     "url": "https://nativeui.substack.com/p/flow-theory-the-psychology-of-frictionless"
+    },
+    {
+     "title": "Part II: Teaching Without Telling",
+     "date": "April 24, 2026",
+     "line": "How games teach without a manual: a safe place to try, one thing at a time, failure you learn from.",
+     "url": "https://nativeui.substack.com/p/teaching-without-telling-the-architecture"
+    },
+    {
+     "title": "Part III: Game Theory",
+     "date": "April 28, 2026",
+     "line": "Trust as a rational choice: it depends on incentives, on what you can see and on what failure costs.",
+     "url": "https://nativeui.substack.com/p/game-theory-the-architecture-of-trust"
+    },
+    {
+     "title": "Part IV: Embodiment and Juice",
+     "date": "April 30, 2026",
+     "line": "How games make an action feel finished, and what the body has to do with it.",
+     "url": "https://nativeui.substack.com/p/embodiment-and-juice-the-sensory"
+    }
+   ],
+   "id": "ludic-logics",
+   "line": "What game design knows about people.",
+   "count": "4 parts, 2026",
+   "cover": "cover-series-ludic-logics.svg"
+  }
+ ]
+}

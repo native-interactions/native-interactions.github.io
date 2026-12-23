@@ -1,0 +1,5 @@
+---
+// How much stands behind a claim: 1 thin or disputed, 2 well supported, 3 established research.
+interface Props { level: 1 | 2 | 3 }
+---
+<span class="bar" aria-hidden="true">{[1, 2, 3].map((n) => <i class:list={{ on: n <= Astro.props.level }} />)}</span>

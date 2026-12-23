@@ -1,0 +1,1069 @@
+[
+ {
+  "group": "Say what you mean, and the system translates",
+  "id": "say-what-you-mean-and-the-system-translates",
+  "entries": [
+   {
+    "id": "do-what-i-mean",
+    "name": "Do What I Mean",
+    "who": "Teitelman; Steele & Gabriel",
+    "tag": "Nearby",
+    "sentence": "The earliest version of the system carrying the translation. Its lesson: a guess is judged by whose meaning it encodes.",
+    "sources": [
+     {
+      "label": "Teitelman (1972)",
+      "url": "https://doi.org/10.1145/1480083.1480119"
+     },
+     {
+      "label": "Steele & Gabriel (1993)",
+      "url": "https://doi.org/10.1145/154766.155373"
+     }
+    ],
+    "claims": [],
+    "long_name": "\"Do What I Mean\" (DWIM): the system corrects what you typed into what you meant"
+   },
+   {
+    "id": "speak-the-users-language",
+    "name": "Speak the users' language",
+    "who": "Nielsen & Molich; Nielsen 1994",
+    "tag": "Nearby",
+    "sentence": "The closest ancestor in usability practice. I extend it from vocabulary to the whole act of expressing intent.",
+    "sources": [
+     {
+      "label": "Nielsen & Molich (1990)",
+      "url": "https://doi.org/10.1145/97243.97281"
+     },
+     {
+      "label": "Nielsen (1994)",
+      "url": "https://doi.org/10.1145/191666.191729"
+     }
+    ],
+    "claims": [],
+    "long_name": "Speak the users' language; match between system and the real world"
+   },
+   {
+    "id": "direct-manipulation",
+    "name": "Direct manipulation",
+    "who": "Shneiderman 1983",
+    "tag": "Builds on",
+    "sentence": "The precursor and the contrast: you act on the thing itself instead of describing it.",
+    "sources": [
+     {
+      "label": "Shneiderman (1983)",
+      "url": "https://doi.org/10.1109/MC.1983.1654471"
+     }
+    ],
+    "claims": [
+     "three-places"
+    ],
+    "long_name": "Direct manipulation"
+   },
+   {
+    "id": "directness-and-the-gulfs",
+    "name": "Directness and the gulfs",
+    "who": "Hutchins, Hollan & Norman; Norman 1986",
+    "tag": "Builds on",
+    "sentence": "The backbone of translation load. They already speak of interfaces as languages.",
+    "sources": [
+     {
+      "label": "Hutchins, Hollan & Norman (1985)",
+      "url": "https://doi.org/10.1207/s15327051hci0104_2"
+     },
+     {
+      "label": "Norman (1986)",
+      "url": "https://doi.org/10.1201/9780367807320-3"
+     }
+    ],
+    "claims": [
+     "three-places",
+     "translation-load"
+    ],
+    "long_name": "Directness: semantic and articulatory distance, the gulfs of execution and evaluation"
+   },
+   {
+    "id": "the-invisible-computer",
+    "name": "The invisible computer",
+    "who": "Weiser; Norman 1998",
+    "tag": "Nearby",
+    "sentence": "Weiser's tools you use without thinking are close to what people mean by \"I don't have to think about it\".",
+    "sources": [
+     {
+      "label": "Weiser (1991)",
+      "url": "https://doi.org/10.1038/scientificamerican0991-94"
+     },
+     {
+      "label": "Norman (1998)",
+      "url": "https://openlibrary.org/works/OL1879170W"
+     }
+    ],
+    "claims": [],
+    "long_name": "The invisible computer; ubiquitous computing"
+   },
+   {
+    "id": "calm-technology",
+    "name": "Calm technology",
+    "who": "Weiser & Brown; Case",
+    "tag": "Nearby",
+    "sentence": "A neighbour: it is about attention, not about expressing intent.",
+    "sources": [
+     {
+      "label": "Weiser & Brown (1997)",
+      "url": "https://doi.org/10.1007/978-1-4612-0685-9_6"
+     },
+     {
+      "label": "Weiser & Brown (1995)",
+      "url": "https://calmtech.com/papers/designing-calm-technology"
+     },
+     {
+      "label": "Case (2015)",
+      "url": "https://openlibrary.org/works/OL20488472W"
+     }
+    ],
+    "claims": [],
+    "long_name": "Calm technology"
+   },
+   {
+    "id": "zero-ui-no-ui",
+    "name": "Zero UI, No UI",
+    "who": "Goodman; Krishna",
+    "tag": "Nearby",
+    "sentence": "A warning: a name built on absence is easy to turn into hype.",
+    "sources": [
+     {
+      "label": "Goodman, via Brownlee (2015)",
+      "url": "https://www.fastcompany.com/3048139/what-is-zero-ui-and-why-is-it-crucial-to-the-future-of-design"
+     },
+     {
+      "label": "Krishna (2015)",
+      "url": "https://www.peachpit.com/store/best-interface-is-no-interface-the-simple-path-to-brilliant-9780133890334"
+     }
+    ],
+    "claims": [],
+    "long_name": "Zero UI, No UI"
+   },
+   {
+    "id": "agents-versus-direct-manipulation",
+    "name": "Agents versus direct manipulation",
+    "who": "Shneiderman & Maes",
+    "tag": "Nearby",
+    "sentence": "This programme takes from both sides.",
+    "sources": [
+     {
+      "label": "Shneiderman & Maes (1997)",
+      "url": "https://doi.org/10.1145/267505.267514"
+     }
+    ],
+    "claims": [],
+    "long_name": "Interface agents versus direct manipulation"
+   },
+   {
+    "id": "situated-action-and-breakdown",
+    "name": "Situated action and breakdown",
+    "who": "Winograd & Flores; Suchman",
+    "tag": "Builds on",
+    "sentence": "The counterweight. A system does not share our situation, so its translation has to stay visible and open to correction.",
+    "sources": [
+     {
+      "label": "Suchman (1987)",
+      "url": "https://openlibrary.org/works/OL8321158W"
+     },
+     {
+      "label": "Winograd & Flores (1986)",
+      "url": "https://dl.acm.org/doi/10.5555/5245"
+     }
+    ],
+    "claims": [
+     "correct-the-guess"
+    ],
+    "long_name": "Situated action; breakdown; the limits of \"conversation\" with machines"
+   },
+   {
+    "id": "intent-based-outcome-specification-the-articulation-barrier",
+    "name": "Intent-based outcome specification, the articulation barrier",
+    "who": "Nielsen 2023",
+    "tag": "Builds on",
+    "sentence": "A direct precursor. It also shows that natural language is not the same as native expression.",
+    "sources": [
+     {
+      "label": "Nielsen (2023a)",
+      "url": "https://www.nngroup.com/articles/ai-paradigm/"
+     },
+     {
+      "label": "Nielsen (2023b)",
+      "url": "https://jakobnielsenphd.substack.com/p/prompt-driven-ai-ux-hurts-usability"
+     }
+    ],
+    "claims": [
+     "translation-load"
+    ],
+    "long_name": "Intent-based outcome specification; the articulation barrier"
+   },
+   {
+    "id": "the-gulf-of-envisioning",
+    "name": "The gulf of envisioning",
+    "who": "Subramonyam et al.",
+    "tag": "Builds on",
+    "sentence": "The expression side, before you can even ask: knowing what to ask for.",
+    "sources": [
+     {
+      "label": "Subramonyam et al. (2024)",
+      "url": "https://doi.org/10.1145/3613904.3642754"
+     }
+    ],
+    "claims": [
+     "translation-load"
+    ],
+    "long_name": "The gulf of envisioning"
+   }
+  ]
+ },
+ {
+  "group": "Natural and intuitive",
+  "id": "natural-and-intuitive",
+  "entries": [
+   {
+    "id": "natural-user-interfaces",
+    "name": "Natural user interfaces",
+    "who": "Wigdor & Wixon",
+    "tag": "Builds on",
+    "sentence": "A precursor: \"natural\" sits in the person's experience, not in the device.",
+    "sources": [
+     {
+      "label": "Wigdor & Wixon (2011)",
+      "url": "https://shop.elsevier.com/books/brave-nui-world/wigdor/978-0-12-382231-4"
+     }
+    ],
+    "claims": [
+     "for-someone"
+    ],
+    "long_name": "Natural user interfaces"
+   },
+   {
+    "id": "natural-language-of-interaction-graded-by-task",
+    "name": "Natural language of interaction, graded by task",
+    "who": "Buxton 1990",
+    "tag": "Builds on",
+    "sentence": "A language is natural for a task when the person is its native speaker. \"Native\" as graded and relative starts here.",
+    "sources": [
+     {
+      "label": "Buxton (1990)",
+      "url": "https://www.dgp.toronto.edu/OTP/papers/bill.buxton/natural.html"
+     }
+    ],
+    "claims": [
+     "for-someone"
+    ],
+    "long_name": "Natural language of interaction, graded by task"
+   },
+   {
+    "id": "the-critique-of-natural",
+    "name": "The critique of \"natural\"",
+    "who": "Norman 2010; Norman & Nielsen, Malizia & Bellucci",
+    "tag": "Differs from",
+    "sentence": "The objection any claim about \"native\" has to answer. I accept it.",
+    "sources": [
+     {
+      "label": "Norman (2010)",
+      "url": "https://doi.org/10.1145/1744161.1744163"
+     },
+     {
+      "label": "Norman & Nielsen (2010)",
+      "url": "https://doi.org/10.1145/1836216.1836228"
+     },
+     {
+      "label": "Malizia & Bellucci (2012)",
+      "url": "https://doi.org/10.1145/2093548.2093563"
+     }
+    ],
+    "claims": [
+     "for-someone"
+    ],
+    "long_name": "The critique of \"natural\""
+   },
+   {
+    "id": "intuitive-means-familiar",
+    "name": "Intuitive means familiar",
+    "who": "Raskin",
+    "tag": "Builds on",
+    "sentence": "Grounds the learned side of nativeness.",
+    "sources": [
+     {
+      "label": "Raskin (1994)",
+      "url": "https://doi.org/10.1145/182987.584629"
+     }
+    ],
+    "claims": [
+     "for-someone",
+     "three-places"
+    ],
+    "long_name": "Intuitive means familiar"
+   },
+   {
+    "id": "reality-based-interaction",
+    "name": "Reality-based interaction",
+    "who": "Jacob et al.",
+    "tag": "Builds on",
+    "sentence": "The bodily, environmental and social sides, and its trade-off between realism and power.",
+    "sources": [
+     {
+      "label": "Jacob et al. (2008)",
+      "url": "https://doi.org/10.1145/1357054.1357089"
+     }
+    ],
+    "claims": [
+     "for-someone"
+    ],
+    "long_name": "Reality-based interaction"
+   },
+   {
+    "id": "the-continuum-of-knowledge-behind-intuitive-use",
+    "name": "The continuum of knowledge behind intuitive use",
+    "who": "Naumann, Hurtienne et al.; Hurtienne & Blessing",
+    "tag": "Builds on",
+    "sentence": "Where fluency comes from. The dimensions I use are a reading of this continuum.",
+    "sources": [
+     {
+      "label": "Naumann, Hurtienne et al. (2007)",
+      "url": "https://doi.org/10.1007/978-3-540-73331-7_14"
+     },
+     {
+      "label": "Hurtienne & Blessing (2007)",
+      "url": "https://iced.designsociety.org/publication/25742/design_for_intuitive_use_-_testing_image_schema_theory_for_user_interface_design"
+     }
+    ],
+    "claims": [
+     "for-someone"
+    ],
+    "long_name": "The continuum of knowledge behind intuitive use (innate, sensorimotor, cultural, expert)"
+   },
+   {
+    "id": "intuitive-use-as-transfer-of-prior-knowledge",
+    "name": "Intuitive use as transfer of prior knowledge",
+    "who": "Blackler and colleagues",
+    "tag": "Builds on",
+    "sentence": "The same question from the Australian and German traditions.",
+    "sources": [
+     {
+      "label": "Blackler, Popovic & Mahar (2003)",
+      "url": "https://doi.org/10.1016/S0142-694X(03"
+     },
+     {
+      "label": "Blackler & Hurtienne (2007)",
+      "url": "https://eprints.qut.edu.au/19116/"
+     },
+     {
+      "label": "Blackler et al. (2018)",
+      "url": "https://doi.org/10.1201/b22191-2"
+     }
+    ],
+    "claims": [
+     "for-someone"
+    ],
+    "long_name": "Intuitive use as transfer of prior knowledge"
+   },
+   {
+    "id": "image-schemas",
+    "name": "Image schemas",
+    "who": "Hurtienne & Israel; Lakoff & Johnson",
+    "tag": "Nearby",
+    "sentence": "Mappings like up-is-more and the container.",
+    "sources": [
+     {
+      "label": "Hurtienne & Israel (2007)",
+      "url": "https://doi.org/10.1145/1226969.1226996"
+     },
+     {
+      "label": "Lakoff & Johnson (1980)",
+      "url": "https://openlibrary.org/works/OL1952983W"
+     }
+    ],
+    "claims": [],
+    "long_name": "Image schemas"
+   },
+   {
+    "id": "learned-idioms",
+    "name": "Learned idioms",
+    "who": "Cooper",
+    "tag": "Builds on",
+    "sentence": "Most of what feels obvious on a screen was learned.",
+    "sources": [
+     {
+      "label": "Cooper (1995)",
+      "url": "https://mralancooper.medium.com/the-myth-of-metaphor-de16bfa1cbbe"
+     }
+    ],
+    "claims": [
+     "for-someone"
+    ],
+    "long_name": "Learned idioms"
+   },
+   {
+    "id": "embodied-interaction",
+    "name": "Embodied interaction",
+    "who": "Dourish",
+    "tag": "Builds on",
+    "sentence": "The embodied side of nativeness.",
+    "sources": [
+     {
+      "label": "Dourish (2001)",
+      "url": "https://mitpress.mit.edu/9780262541787/where-the-action-is/"
+     }
+    ],
+    "claims": [
+     "for-someone"
+    ],
+    "long_name": "Embodied interaction"
+   }
+  ]
+ },
+ {
+  "group": "\"Native\" itself",
+  "id": "native-itself",
+  "entries": [
+   {
+    "id": "native-for-platforms-agents-and-products",
+    "name": "\"Native\" for platforms, agents and products",
+    "who": "Qin et al.; Cao et al.; Johnson",
+    "tag": "Differs from",
+    "sentence": "The contrast. In these uses \"native\" describes the model or the product. Here it describes how an interaction fits a person.",
+    "sources": [
+     {
+      "label": "Qin et al. (2025)",
+      "url": "https://arxiv.org/abs/2501.12326"
+     },
+     {
+      "label": "Cao et al. (2025)",
+      "url": "https://arxiv.org/abs/2509.13144"
+     },
+     {
+      "label": "Johnson (2025)",
+      "url": "https://www.basedash.com/blog/what-is-an-ai-native-product"
+     }
+    ],
+    "claims": [
+     "for-someone"
+    ],
+    "long_name": "\"Native\" for platforms, agents and products"
+   },
+   {
+    "id": "ink-native-interaction",
+    "name": "Ink-native interaction",
+    "who": "Payandeh, Vogel & Zhao",
+    "tag": "Differs from",
+    "sentence": "A sibling sense: native to a medium.",
+    "sources": [
+     {
+      "label": "Payandeh, Vogel & Zhao (2026)",
+      "url": "https://arxiv.org/abs/2607.21468"
+     }
+    ],
+    "claims": [
+     "for-someone"
+    ],
+    "long_name": "Ink-native interaction"
+   },
+   {
+    "id": "the-critique-of-the-native-speaker",
+    "name": "The critique of the native speaker",
+    "who": "Paikeday, Holliday; Davies",
+    "tag": "Builds on",
+    "sentence": "Why \"native\" here describes a way of expressing yourself and never a kind of person.",
+    "sources": [
+     {
+      "label": "Paikeday (1985)",
+      "url": "https://openlibrary.org/books/OL2753794M/The_native_speaker_is_dead!"
+     },
+     {
+      "label": "Davies (2003)",
+      "url": "https://doi.org/10.21832/9781853596247"
+     },
+     {
+      "label": "Holliday (2006)",
+      "url": "https://doi.org/10.1093/elt/ccl030"
+     }
+    ],
+    "claims": [
+     "for-someone"
+    ],
+    "long_name": "The critique of the native speaker"
+   },
+   {
+    "id": "the-digital-natives-myth",
+    "name": "The digital-natives myth",
+    "who": "Prensky and its critics",
+    "tag": "Differs from",
+    "sentence": "The same warning from education: generation is not fluency.",
+    "sources": [
+     {
+      "label": "Prensky (2001)",
+      "url": "https://doi.org/10.1108/10748120110424816"
+     },
+     {
+      "label": "Bennett, Maton & Kervin (2008)",
+      "url": "https://doi.org/10.1111/j.1467-8535.2007.00793.x"
+     },
+     {
+      "label": "Kirschner & De Bruyckere (2017)",
+      "url": "https://doi.org/10.1016/j.tate.2017.06.001"
+     }
+    ],
+    "claims": [
+     "for-someone"
+    ],
+    "long_name": "The digital-natives myth"
+   },
+   {
+    "id": "vernacular-interaction-design",
+    "name": "Vernacular interaction design",
+    "who": "van Amstel",
+    "tag": "Nearby",
+    "sentence": "Related vocabulary, with a lingua franca as its contrast.",
+    "sources": [
+     {
+      "label": "van Amstel (2012)",
+      "url": "https://ixda.org/video/vernacular-interaction-design/"
+     }
+    ],
+    "claims": [],
+    "long_name": "Vernacular interaction design"
+   }
+  ]
+ },
+ {
+  "group": "Activity and tools",
+  "id": "activity-and-tools",
+  "entries": [
+   {
+    "id": "activity-theory",
+    "name": "Activity theory",
+    "who": "Kaptelinin & Nardi",
+    "tag": "Nearby",
+    "sentence": "Explains how fluency grows with long use.",
+    "sources": [
+     {
+      "label": "Kaptelinin & Nardi (2006)",
+      "url": "https://openlibrary.org/works/OL9153869W"
+     }
+    ],
+    "claims": [],
+    "long_name": "Activity theory: internalisation and mediation"
+   },
+   {
+    "id": "instrumental-interaction",
+    "name": "Instrumental interaction",
+    "who": "Beaudouin-Lafon",
+    "tag": "Nearby",
+    "sentence": "Instruments that act on the things in a task.",
+    "sources": [
+     {
+      "label": "Beaudouin-Lafon (2000)",
+      "url": "https://doi.org/10.1145/332040.332473"
+     }
+    ],
+    "claims": [],
+    "long_name": "Instrumental interaction"
+   },
+   {
+    "id": "ecological-interface-design",
+    "name": "Ecological interface design",
+    "who": "Vicente & Rasmussen",
+    "tag": "Nearby",
+    "sentence": "Makes the activity side something you can analyse.",
+    "sources": [
+     {
+      "label": "Vicente & Rasmussen (1992)",
+      "url": "https://doi.org/10.1109/21.156574"
+     }
+    ],
+    "claims": [],
+    "long_name": "Ecological interface design"
+   },
+   {
+    "id": "ready-to-hand-and-breakdown",
+    "name": "Ready-to-hand and breakdown",
+    "who": "Winograd & Flores, after Heidegger",
+    "tag": "Builds on",
+    "sentence": "Tools disappear in practice and reappear when they break. With systems that guess, breakdown is routine.",
+    "sources": [
+     {
+      "label": "Winograd & Flores (1986)",
+      "url": "https://dl.acm.org/doi/10.5555/5245"
+     }
+    ],
+    "claims": [
+     "correct-the-guess"
+    ],
+    "long_name": "Ready-to-hand and breakdown"
+   }
+  ]
+ },
+ {
+  "group": "Grammars and intent languages",
+  "id": "grammars-and-intent-languages",
+  "entries": [
+   {
+    "id": "action-grammars-command-language-grammar",
+    "name": "Action grammars, Command Language Grammar",
+    "who": "Reisner; Moran; Shneiderman 1982",
+    "tag": "Nearby",
+    "sentence": "The lineage of \"interaction grammar\".",
+    "sources": [
+     {
+      "label": "Reisner (1981)",
+      "url": "https://doi.org/10.1109/TSE.1981.234520"
+     },
+     {
+      "label": "Moran (1981)",
+      "url": "https://doi.org/10.1016/S0020-7373(81"
+     },
+     {
+      "label": "Shneiderman (1982)",
+      "url": "https://doi.org/10.1109/TSMC.1982.4308798"
+     }
+    ],
+    "claims": [],
+    "long_name": "Action grammars; Command Language Grammar"
+   },
+   {
+    "id": "levels-of-an-interface-language",
+    "name": "Levels of an interface language",
+    "who": "Foley & van Dam; Buxton 1983",
+    "tag": "Nearby",
+    "sentence": "Where the split into lexicon, syntax and pragmatics comes from.",
+    "sources": [
+     {
+      "label": "Foley & van Dam (1982)",
+      "url": "https://openlibrary.org/works/OL3920937W"
+     },
+     {
+      "label": "Buxton (1983)",
+      "url": "https://doi.org/10.1145/988584.988586"
+     }
+    ],
+    "claims": [],
+    "long_name": "Conceptual, semantic, syntactic and lexical levels; lexical and pragmatic input"
+   },
+   {
+    "id": "task-action-grammar",
+    "name": "Task-Action Grammar",
+    "who": "Payne & Green; Howes & Payne",
+    "tag": "Nearby",
+    "sentence": "The reason I do not coin an \"intent-action grammar\".",
+    "sources": [
+     {
+      "label": "Payne & Green (1986)",
+      "url": "https://doi.org/10.1207/s15327051hci0202_1"
+     },
+     {
+      "label": "Howes & Payne (1990)",
+      "url": "https://doi.org/10.1016/S0020-7373(05"
+     }
+    ],
+    "claims": [],
+    "long_name": "Task-Action Grammar"
+   },
+   {
+    "id": "goms-and-the-keystroke-level-model",
+    "name": "GOMS and the keystroke-level model",
+    "who": "Card, Moran & Newell",
+    "tag": "Nearby",
+    "sentence": "The classic way to count effort, and a baseline for translation load.",
+    "sources": [
+     {
+      "label": "Card, Moran & Newell (1980)",
+      "url": "https://doi.org/10.1145/358886.358895"
+     },
+     {
+      "label": "their 1983 book",
+      "url": "https://openlibrary.org/works/OL5911100W"
+     }
+    ],
+    "claims": [],
+    "long_name": "GOMS and the keystroke-level model"
+   },
+   {
+    "id": "pattern-languages",
+    "name": "Pattern languages",
+    "who": "Alexander et al.; Borchers; Tidwell",
+    "tag": "Nearby",
+    "sentence": "The fallback if \"grammar\" turns out to claim too much.",
+    "sources": [
+     {
+      "label": "Alexander, Ishikawa & Silverstein (1977)",
+      "url": "https://openlibrary.org/works/OL43028195W"
+     },
+     {
+      "label": "Borchers (2001)",
+      "url": "https://openlibrary.org/works/OL8230784W"
+     },
+     {
+      "label": "Tidwell (2005)",
+      "url": "https://openlibrary.org/works/OL8167456W"
+     }
+    ],
+    "claims": [],
+    "long_name": "Pattern languages"
+   },
+   {
+    "id": "player-intent-languages",
+    "name": "Player intent languages",
+    "who": "Martens & Hammer; Kreminski et al.",
+    "tag": "Nearby",
+    "sentence": "Direct prior work in games. I extend it to systems that estimate what you meant.",
+    "sources": [
+     {
+      "label": "Martens & Hammer (2017)",
+      "url": "https://doi.org/10.1145/3102071.3102096"
+     },
+     {
+      "label": "Kreminski et al. (2020)",
+      "url": "https://doi.org/10.1145/3402942.3402953"
+     }
+    ],
+    "claims": [],
+    "long_name": "Player intent languages"
+   },
+   {
+    "id": "a-grammar-of-gameplay",
+    "name": "A grammar of gameplay",
+    "who": "Koster",
+    "tag": "Nearby",
+    "sentence": "The same idea from design practice.",
+    "sources": [
+     {
+      "label": "Koster (2005)",
+      "url": "https://www.raphkoster.com/games/presentations/a-grammar-of-gameplay/"
+     }
+    ],
+    "claims": [],
+    "long_name": "A grammar of gameplay; game verbs"
+   },
+   {
+    "id": "adventure-game-interfaces-as-levels-of-abstraction",
+    "name": "Adventure-game interfaces as levels of abstraction",
+    "who": "Fernández-Vara",
+    "tag": "Builds on",
+    "sentence": "The closest earlier reading of game history along the axis N1 follows.",
+    "sources": [
+     {
+      "label": "Fernández-Vara (2011)",
+      "url": "https://doi.org/10.1145/2159365.2159383"
+     }
+    ],
+    "claims": [
+     "games"
+    ],
+    "long_name": "Adventure-game interfaces as shifting levels of abstraction"
+   },
+   {
+    "id": "games-as-a-place-to-study-people-and-ai",
+    "name": "Games as a place to study people and AI",
+    "who": "Zhu et al.",
+    "tag": "Builds on",
+    "sentence": "They study AI inside games. I read games for how their interfaces are built.",
+    "sources": [
+     {
+      "label": "Zhu et al. (2021)",
+      "url": "https://doi.org/10.1145/3411764.3445307"
+     }
+    ],
+    "claims": [
+     "games"
+    ],
+    "long_name": "Games as a place to study how people and AI interact"
+   }
+  ]
+ },
+ {
+  "group": "When the system has to guess",
+  "id": "when-the-system-has-to-guess",
+  "entries": [
+   {
+    "id": "mediating-ambiguous-input",
+    "name": "Mediating ambiguous input",
+    "who": "Mankoff, Hudson & Abowd; Hudson & Newell",
+    "tag": "Builds on",
+    "sentence": "The lineage from before generative AI.",
+    "sources": [
+     {
+      "label": "Hudson & Newell (1992)",
+      "url": "https://doi.org/10.1145/142621.142650"
+     },
+     {
+      "label": "Mankoff, Hudson & Abowd (2000)",
+      "url": "https://doi.org/10.1145/354401.354407"
+     }
+    ],
+    "claims": [
+     "correct-the-guess"
+    ],
+    "long_name": "Probabilistic state machines; mediating ambiguous input"
+   },
+   {
+    "id": "uncertain-input",
+    "name": "Uncertain input",
+    "who": "Schwarz et al.",
+    "tag": "Nearby",
+    "sentence": "The precedent for scaling friction to stakes and uncertainty.",
+    "sources": [
+     {
+      "label": "Schwarz et al. (2010)",
+      "url": "https://doi.org/10.1145/1866029.1866039"
+     },
+     {
+      "label": "Schwarz et al. (2011)",
+      "url": "https://doi.org/10.1145/2047196.2047227"
+     },
+     {
+      "label": "Schwarz et al. (2015)",
+      "url": "https://doi.org/10.1145/2702123.2702228"
+     }
+    ],
+    "claims": [],
+    "long_name": "Uncertain input; holding hard-to-undo actions until the system is confident"
+   },
+   {
+    "id": "feedback-that-shows-growing-likelihood",
+    "name": "Feedback that shows growing likelihood",
+    "who": "Williamson & Murray-Smith",
+    "tag": "Nearby",
+    "sentence": "The precedent for feedback that tracks confidence.",
+    "sources": [
+     {
+      "label": "Williamson & Murray-Smith (2004)",
+      "url": "https://doi.org/10.1145/985921.986076"
+     }
+    ],
+    "claims": [],
+    "long_name": "Feedback that shows growing likelihood"
+   },
+   {
+    "id": "mixed-initiative",
+    "name": "Mixed initiative",
+    "who": "Horvitz",
+    "tag": "Nearby",
+    "sentence": "The decision-theoretic core of when a system should act on a guess.",
+    "sources": [
+     {
+      "label": "Horvitz (1999)",
+      "url": "https://doi.org/10.1145/302979.303030"
+     }
+    ],
+    "claims": [],
+    "long_name": "Mixed initiative: act, ask or wait"
+   },
+   {
+    "id": "guidelines-for-human-ai-interaction",
+    "name": "Guidelines for human-AI interaction",
+    "who": "Amershi et al.",
+    "tag": "Nearby",
+    "sentence": "Showing what the system can do; making correction cheap.",
+    "sources": [
+     {
+      "label": "Amershi et al. (2019)",
+      "url": "https://doi.org/10.1145/3290605.3300233"
+     }
+    ],
+    "claims": [],
+    "long_name": "Guidelines for human-AI interaction"
+   },
+   {
+    "id": "why-ai-is-hard-to-design-for",
+    "name": "Why AI is hard to design for",
+    "who": "Yang et al.",
+    "tag": "Nearby",
+    "sentence": "Uncertain capability and open-ended output.",
+    "sources": [
+     {
+      "label": "Yang et al. (2020)",
+      "url": "https://doi.org/10.1145/3313831.3376301"
+     }
+    ],
+    "claims": [],
+    "long_name": "Why AI is hard to design for"
+   },
+   {
+    "id": "seeing-and-correcting-what-the-system-believes-about-you",
+    "name": "Seeing and correcting what the system believes about you",
+    "who": "Bellotti & Edwards, Kay & Kummerfeld, Bull & Pain, Dimitrova, Kerly & Bull; Kerly 2009, SOVITE, ShapeTalk",
+    "tag": "Builds on",
+    "sentence": "The lineage of correction. What N1 adds is narrow: it makes correction in your own terms a floor, a condition for calling an interaction native at all.",
+    "sources": [
+     {
+      "label": "Bellotti & Edwards (2001)",
+      "url": "https://doi.org/10.1207/S15327051HCI16234_05"
+     },
+     {
+      "label": "Kay & Kummerfeld (2012)",
+      "url": "https://doi.org/10.1145/2395123.2395129"
+     },
+     {
+      "label": "Bull & Pain (1995)",
+      "url": "https://www.semanticscholar.org/paper/1f1977711240a7ad8af2665b3a2403deaa643b43"
+     },
+     {
+      "label": "Dimitrova (2003)",
+      "url": "https://hal.science/hal-00197312"
+     },
+     {
+      "label": "Kerly & Bull (2008)",
+      "url": "https://doi.org/10.1007/978-3-540-69132-7_18"
+     },
+     {
+      "label": "Kerly (2009)",
+      "url": "https://www.academia.edu/306205/Negotiated_Learner_Modelling_with_a_Conversational_Agent"
+     },
+     {
+      "label": "SOVITE, Li et al. (2020)",
+      "url": "https://doi.org/10.1145/3379337.3415820"
+     },
+     {
+      "label": "ShapeTalk, Sun et al. (2026)",
+      "url": "https://arxiv.org/abs/2607.07073"
+     }
+    ],
+    "claims": [
+     "correct-the-guess"
+    ],
+    "long_name": "Seeing and correcting what the system believes about you"
+   },
+   {
+    "id": "your-own-categories-as-well-as-your-own-words",
+    "name": "Your own categories as well as your own words",
+    "who": "PUMICE; Kerly 2009; Zhang et al.",
+    "tag": "Nearby",
+    "sentence": "Others built for this or argued for it first: people teach a system their own concepts, or define their own notations. Here the idea becomes part of that floor.",
+    "sources": [
+     {
+      "label": "PUMICE, Li et al. (2019)",
+      "url": "https://doi.org/10.1145/3332165.3347899"
+     },
+     {
+      "label": "Kerly (2009)",
+      "url": "https://www.academia.edu/306205/Negotiated_Learner_Modelling_with_a_Conversational_Agent"
+     },
+     {
+      "label": "Zhang et al. (2026)",
+      "url": "https://doi.org/10.1145/3772318.3790264"
+     }
+    ],
+    "claims": [],
+    "long_name": "Your own categories as well as your own words"
+   },
+   {
+    "id": "output-you-can-shape-instead-of-re-prompting",
+    "name": "Output you can shape instead of re-prompting",
+    "who": "Masson et al.; Suh et al.",
+    "tag": "Nearby",
+    "sentence": "Individual designs: direct manipulation of model output, and structured exploration of options.",
+    "sources": [
+     {
+      "label": "Masson et al. (2024)",
+      "url": "https://doi.org/10.1145/3613904.3642462"
+     },
+     {
+      "label": "Suh et al. (2024)",
+      "url": "https://doi.org/10.1145/3613904.3642400"
+     }
+    ],
+    "claims": [],
+    "long_name": "Output you can shape instead of re-prompting"
+   }
+  ]
+ },
+ {
+  "group": "Measures",
+  "id": "measures",
+  "entries": [
+   {
+    "id": "quesi",
+    "name": "QUESI",
+    "who": "Naumann & Hurtienne",
+    "tag": "Nearby",
+    "sentence": "A self-report measure of intuitive use.",
+    "sources": [
+     {
+      "label": "Naumann & Hurtienne (2010)",
+      "url": "https://doi.org/10.1145/1851600.1851685"
+     }
+    ],
+    "claims": [],
+    "long_name": "QUESI"
+   },
+   {
+    "id": "intui",
+    "name": "INTUI",
+    "who": "Ullrich & Diefenbach",
+    "tag": "Nearby",
+    "sentence": "How effortless and how \"magical\" an interaction feels.",
+    "sources": [
+     {
+      "label": "Ullrich & Diefenbach (2010)",
+      "url": "https://doi.org/10.1524/9783486853483.251"
+     }
+    ],
+    "claims": [],
+    "long_name": "INTUI"
+   },
+   {
+    "id": "nasa-tlx",
+    "name": "NASA-TLX",
+    "who": "Hart & Staveland",
+    "tag": "Nearby",
+    "sentence": "Workload.",
+    "sources": [
+     {
+      "label": "Hart & Staveland (1988)",
+      "url": "https://doi.org/10.1016/S0166-4115(08"
+     }
+    ],
+    "claims": [],
+    "long_name": "NASA-TLX"
+   },
+   {
+    "id": "sense-of-agency",
+    "name": "Sense of agency",
+    "who": "Limerick et al.; Haggard et al.",
+    "tag": "Nearby",
+    "sentence": "Whether people feel they caused the outcome.",
+    "sources": [
+     {
+      "label": "Limerick, Coyle & Moore (2014)",
+      "url": "https://doi.org/10.3389/fnhum.2014.00643"
+     },
+     {
+      "label": "Haggard, Clark & Kalogeras (2002)",
+      "url": "https://doi.org/10.1038/nn827"
+     }
+    ],
+    "claims": [],
+    "long_name": "Sense of agency"
+   },
+   {
+    "id": "fluency-between-people-and-machines",
+    "name": "Fluency between people and machines",
+    "who": "Hoffman",
+    "tag": "Nearby",
+    "sentence": "Useful as an outcome measure. I keep \"fluent\" out of the names I use.",
+    "sources": [
+     {
+      "label": "Hoffman (2019)",
+      "url": "https://doi.org/10.1109/THMS.2019.2904558"
+     }
+    ],
+    "claims": [],
+    "long_name": "Fluency as timing between people and machines"
+   },
+   {
+    "id": "counting-repair",
+    "name": "Counting repair",
+    "who": "practice in studies of language models",
+    "tag": "Nearby",
+    "sentence": "The core of how translation load could be measured.",
+    "sources": [],
+    "claims": [],
+    "long_name": "Counting repair: reformulations, undo and regenerate, time to an acceptable result"
+   }
+  ]
+ }
+]

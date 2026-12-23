@@ -1,0 +1,62 @@
+---
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/site.css';
+import '../styles/states.css';
+import Icon from '../components/Icon.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  /** the part of the top row this page belongs to */
+  current?: string;
+}
+const { title, description, current } = Astro.props;
+const front = Astro.url.pathname === '/';
+const base = front ? '' : '/';
+const url = new URL(Astro.url.pathname, Astro.site);
+const parts = [['theory', 'Theory'], ['related-work', 'Related work'], ['essays', 'Essays'], ['lab', 'Lab']];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="preload" href="/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/dm-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body id="top">
+    <header class="top">
+      <a class="home" href={front ? '#top' : '/'}><Icon name="mark" size={24} /><span class="name">Native Interactions</span></a>
+      <nav aria-label="On this page">
+        {parts.map(([id, label]) => <a class="nv" href={`${base}#${id}`} data-label={label} aria-current={current === id ? 'true' : undefined}>{label}</a>)}
+      </nav>
+    </header>
+    <slot />
+    <footer class="foot">
+      <div class="wrap cols">
+        <div>
+          <span class="home"><Icon name="mark" size={24} />Native Interactions</span>
+          <span class="claimline">The system should do the translating, not the person.</span>
+        </div>
+        <div>
+          <span class="px">{front ? 'On this page' : 'Front page'}</span>
+          {parts.map(([id, label]) => <a href={`${base}#${id}`}>{label}</a>)}
+        </div>
+        <div>
+          <span class="px">Elsewhere</span>
+          <a href="https://nativeui.substack.com">Substack&nbsp;<span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/native-interactions">GitHub&nbsp;<span aria-hidden="true">↗</span></a>
+        </div>
+        <div>
+          <span class="px">About</span>
+          <a href="/imprint/">Imprint</a>
+        </div>
+      </div>
+      <div class="wrap end"><span>Felix Kalkuhl. Exploratory research, formerly Native UI. Last reviewed December 2026.</span><a href="#top">Back to the top&nbsp;<span aria-hidden="true">↑</span></a></div>
+    </footer>
+  </body>
+</html>
