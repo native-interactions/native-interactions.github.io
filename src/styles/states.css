@@ -6,28 +6,29 @@ footer a:focus-visible { outline-color: var(--ni-paper-fixed, #fff); }   /* the 
 /* main action: solid; second action: outlined. Pointer over it swaps the two colours */
 .btn  { background: var(--ni-ink); color: var(--ni-paper); border: 3px solid var(--ni-ink); }
 .more { background: var(--ni-paper); color: var(--ni-ink); border: 3px solid var(--ni-ink); }
-.btn:hover  { background: var(--ni-paper); color: var(--ni-ink); }
-.more:hover { background: var(--ni-ink); color: var(--ni-paper); }
 .btn, .more { transition: background-color .15s, color .15s; }
 .btn:active, .more:active { transform: translateY(2px); }               /* pressed: the pointer state, 2px lower */
 
-/* part in the top row */
+/* part in the top row: the thick bar means "you are here" and is the only line under a label */
 .nv { color: var(--ni-quiet); text-decoration: none; }
-.nv:hover, .nv:active { color: var(--ni-ink); text-decoration: underline; text-underline-offset: 6px; }
 .nv[aria-current] { color: var(--ni-ink); font-weight: 600; box-shadow: inset 0 -3px 0 var(--ni-ink); }
 
 /* link in a sentence: always underlined, thicker under the pointer */
 .tx { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.tx:hover { text-decoration-thickness: 3px; }
 
-/* count in the strip: the label is underlined. No grey fill (changed from H6) */
-.dp:hover { background: none; }
-.dp:hover .l { text-decoration: underline; text-underline-offset: 4px; }
-
-/* row with a picture: one link, the title is underlined */
-.row:hover .t { text-decoration: underline; text-underline-offset: 4px; }
+/* row with a picture: one link */
 .row:focus-visible { outline-offset: 6px; }
-.pic:hover, .pic:focus-visible { outline: 3px solid var(--ni-ink); outline-offset: 4px; }
+
+/* under the pointer: only for a real pointer, so a tap on a touch screen leaves nothing behind */
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { background: var(--ni-paper); color: var(--ni-ink); }
+  .more:hover { background: var(--ni-ink); color: var(--ni-paper); }
+  .nv:hover { color: var(--ni-ink); }
+  .tx:hover { text-decoration-thickness: 3px; }
+  .dp:hover .l, .row:hover .t, .back:hover, .jump a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .back:hover { color: var(--ni-ink); }
+  .foot a:hover { color: #fff; text-decoration: underline; }
+}
 
 ::selection { background: var(--ni-ink); color: var(--ni-paper); }
 /* visited links are not marked. Dashed things are not links. Targets are at least 44px high on a phone. */

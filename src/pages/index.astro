@@ -224,15 +224,32 @@ const counts = [
   // Marks the part you are in in the top row. Nothing depends on it.
   const parts = [...document.querySelectorAll<HTMLElement>('.part')];
   const links = document.querySelectorAll('.nv');
-  const mark = () => {
-    const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
-    const now = atEnd ? parts.at(-1) : parts.findLast((part) => part.getBoundingClientRect().top <= innerHeight * 0.4);
+  const partOf = (hash: string) => parts.find((part) => `#${part.id}` === hash);
+  // A part someone chose keeps the bar until they scroll on themselves: a short part near the end
+  // of the page cannot reach the top, so its place alone would give the bar to a neighbour.
+  let chosen = partOf(location.hash);
+  const show = (now?: HTMLElement) => {
     for (const link of links) {
-      if (link.getAttribute('href') === `#${now?.id}`) link.setAttribute('aria-current', 'true');
+      if (now && link.getAttribute('href') === `#${now.id}`) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     }
   };
+  const mark = () => {
+    const box = chosen?.getBoundingClientRect();
+    if (box && box.top < innerHeight && box.bottom > 0) return show(chosen);
+    const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+    show(atEnd ? parts.at(-1) : parts.findLast((part) => part.getBoundingClientRect().top <= innerHeight * 0.4));
+  };
+  for (const input of ['wheel', 'touchmove', 'pointerdown', 'keydown']) addEventListener(input, () => { chosen = undefined; }, { passive: true });
+  addEventListener('click', (event) => {
+    const link = (event.target as Element).closest('a');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    chosen = partOf(link.getAttribute('href') ?? '');
+    if (chosen) show(chosen);
+  });
   addEventListener('scroll', mark, { passive: true });
   addEventListener('resize', mark);
-  mark();
+  addEventListener('load', mark);
+  if (chosen) show(chosen);
+  else mark();
 </script>

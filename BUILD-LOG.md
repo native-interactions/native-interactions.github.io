@@ -70,6 +70,7 @@ The check script was tested with planted faults and reported them.
 
 - **0. Two sentences.** "N1" is now "the first essay" in two entries of Related work. The data file is identical to the handoff's again.
 - **1. Outside links in a new tab.** All links that leave the site carry `target="_blank"`, `rel="noopener noreferrer"` and the hidden words "(opens in a new tab)". They share one component, `src/components/Out.astro`. Check: the script now tests both directions, outside with and inside without; the pages look the same as before.
+- **2. Top row, one mark at a time.** The thick bar is the only line under a label; the pointer only turns the text to ink. All pointer rules sit in one block for real pointers. A part someone chooses, by a label, the count strip, the footer or an address such as `/#essays`, keeps the bar until they scroll on. Before, a short part near the end of the page lost it to its neighbour in a tall window. Check: mouse at 1280, keyboard, touch emulation at 390, each also in a tall window except the keyboard; the same test on the old code reports the fault. After Enter on a label the browser moves the focus on to the part, so the ring leaves the label.
 
 ## For Felix, by hand
 

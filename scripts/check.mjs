@@ -111,6 +111,66 @@ check('keyboard reaches every link in order, with a visible ring', focus);
 check('no sideways scrolling at 1280, 360 and 320', reflow);
 check('tap targets are at least 24 by 24', targets);
 
+// top row: after a click, a tap or Enter exactly one label is marked, and stays marked when the scroll ends
+const marks = [];
+await Promise.all([['mouse', 1280, 900], ['mouse', 1280, 1700], ['keys', 1280, 900], ['touch', 390, 844], ['touch', 390, 1400]].map(async ([how, width, height]) => {
+  const touch = how === 'touch';
+  const context = await browser.newContext({ viewport: { width, height }, hasTouch: touch, isMobile: touch });
+  const page = await context.newPage();
+  await page.goto(origin, { waitUntil: 'networkidle' });
+  const look = () => page.evaluate(() => [...document.querySelectorAll('.top a, .top button')].filter((e) => !e.hidden).map((e) => {
+    const s = getComputedStyle(e);
+    return { name: e.dataset.label, now: e.hasAttribute('aria-current'), bar: s.boxShadow !== 'none', line: s.textDecorationLine !== 'none', ring: s.outlineStyle !== 'none' };
+  }));
+  const see = async (when, want) => {
+    for (const e of await look()) {
+      const on = e.name === want;
+      if (e.now !== on || e.bar !== on || e.line || e.ring) marks.push(`${how} ${width}x${height}, ${when}: ${JSON.stringify(e)}`);
+    }
+  };
+  for (const name of ['Lab', 'Theory', 'Essays', 'Related work', 'Essays', 'Lab', 'Essays']) {
+    const link = page.locator(`.nv[data-label="${name}"]`);
+    if (how === 'mouse') await link.click();
+    else if (touch) await link.tap();
+    else {
+      await page.keyboard.press('Shift'); // the last input is a key, so focus shows its ring
+      await link.focus();
+      if (!(await look()).find((e) => e.name === name).ring) marks.push(`keys: no ring on ${name}`);
+      await page.keyboard.press('Enter'); // the jump moves the focus on to the part, so the ring goes
+    }
+    await see(`${name}, at once`, name);
+    await page.waitForTimeout(300);
+    await see(`${name}, later`, name);
+  }
+  // pointer over a label that is not the current one: ink colour, no line
+  if (how === 'mouse') {
+    await page.locator('.nv[data-label=Theory]').hover();
+    await see('pointer over Theory', 'Essays');
+    const [text, ink] = await page.evaluate(() => ['.nv[data-label=Theory]', 'body'].map((q) => getComputedStyle(document.querySelector(q)).color));
+    if (text !== ink) marks.push(`pointer over Theory: ${text}, not ink`);
+    // scrolling on hands the bar back to the place on the page
+    await page.mouse.wheel(0, -20000);
+    await page.waitForTimeout(300);
+    await see('scrolled to the top', height > 1000 ? 'Theory' : null); // a tall window already shows Theory
+  }
+  await context.close();
+}));
+check('top row marks one label at a time, by mouse, keys and touch', marks);
+const loose = await (async () => {
+  const page = await browser.newPage();
+  await page.goto(origin);
+  const found = await page.evaluate(() => {
+    const walk = (rules, media) => [...rules].flatMap((r) => [
+      ...(r.selectorText?.includes(':hover') && !/hover: ?hover.*pointer: ?fine/.test(media) ? [r.selectorText] : []),
+      ...(r.cssRules ? walk(r.cssRules, `${media} ${r.conditionText ?? ''}`) : []),
+    ]);
+    return [...document.styleSheets].flatMap((s) => walk(s.cssRules, ''));
+  });
+  await page.close();
+  return found;
+})();
+check('pointer rules apply only to a real pointer', loose);
+
 // counts, read without scripts so this also proves the pages stand without them
 const context = await browser.newContext({ javaScriptEnabled: false });
 const plain = async (path, selector) => { const p = await context.newPage(); await p.goto(origin + path); const t = await p.locator(selector).allTextContents(); await p.close(); return t; };

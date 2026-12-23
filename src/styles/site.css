@@ -132,11 +132,9 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
 .page { display: flex; flex-direction: column; gap: 40px; padding: 64px var(--pad); }
 .page > header { display: flex; flex-direction: column; gap: 12px; }
 .back { align-self: flex-start; text-decoration: none; }
-.back:hover { color: var(--ni-ink); text-decoration: underline; text-underline-offset: 4px; }
 .tags { display: flex; flex-direction: column; gap: 8px; max-width: 800px; box-sizing: border-box; padding: 16px 20px; border: var(--ni-hairline); color: var(--ni-quiet); }
 .jump { gap: 4px 24px; }
 .jump a { padding: 6px 0; text-decoration: none; }
-.jump a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .jump span:first-child { color: var(--ni-quiet); }
 .groups { display: flex; flex-direction: column; gap: 48px; }
 .groups h2 { margin-bottom: 12px; font: var(--ni-text-claim); letter-spacing: -0.015em; }
@@ -171,7 +169,6 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
 .cols .claimline { max-width: 360px; font-size: 20px; line-height: 1.4; font-weight: 600; letter-spacing: -0.01em; }
 .cols .px { color: #fff; margin-bottom: 4px; }
 .foot a { align-self: flex-start; padding: 4px 0; color: var(--ni-on-ink-quiet); text-decoration: none; }
-.foot a:hover { color: #fff; text-decoration: underline; }
 .end { justify-content: space-between; align-items: center; gap: 4px 24px; margin: 0 var(--pad); padding: 12px 0 20px; border-top: 1px solid #4B5563; font-size: 14px; color: var(--ni-on-ink-quiet); }
 .end a { color: #fff; text-decoration: underline; }
 
