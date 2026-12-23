@@ -1,0 +1,18 @@
+---
+import { claims } from '../data/claims';
+interface Props { id: string }
+const index = claims.findIndex((c) => c.id === Astro.props.id);
+const claim = claims[index];
+if (!claim) throw new Error(`No claim with the id ${Astro.props.id}`);
+---
+<article class="claim" id={claim.id}>
+  <span class="num" aria-hidden="true">{index + 1}</span>
+  <div>
+    <header>
+      <h3>{claim.title}</h3>
+      <p class="small quiet"><slot name="evidence" /></p>
+    </header>
+    <slot />
+    <p class="note builds">Builds on {claim.buildsOn.map(([label, entry], i) => <>{i > 0 && ', '}<a class="tx" href={`/related-work/#${entry}`}>{label}</a></>)}</p>
+  </div>
+</article>

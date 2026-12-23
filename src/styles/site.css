@@ -19,7 +19,7 @@ strong { font-weight: 600; }
 .frame img { display: block; width: 100%; height: auto; }
 
 /* tags and the evidence bar */
-.tag { display: inline-block; border: 2px solid var(--ni-ink); padding: 0 8px; margin-right: 10px; vertical-align: 1px; font: 400 14px/20px var(--ni-font-label); color: var(--ni-ink); }
+.tag { display: inline-block; border: 2px solid var(--ni-ink); padding: 0 8px; margin-right: 10px; vertical-align: 1px; font: 400 14px/20px var(--ni-font-label); }
 .tag.open { border-style: dashed; }
 .bar { display: inline-flex; gap: 3px; vertical-align: -1px; margin-right: 10px; }
 .bar i { width: 9px; height: 14px; box-sizing: border-box; border: 2px solid var(--ni-ink); }
@@ -167,7 +167,10 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
 .foot a { align-self: flex-start; padding: 4px 0; color: var(--ni-on-ink-quiet); text-decoration: none; }
 .foot a:hover { color: #fff; text-decoration: underline; }
 .end { justify-content: space-between; align-items: center; gap: 4px 24px; margin: 0 var(--pad); padding: 12px 0 20px; border-top: 1px solid #4B5563; font-size: 14px; color: var(--ni-on-ink-quiet); }
-.end a { color: #fff; }
+.end a { color: #fff; text-decoration: underline; }
+
+/* side by side, the three panels end on one line */
+@media (min-width: 1041px) { .blk { height: 116px; } }
 
 /* sequences stack before their arrows would wrap */
 @media (max-width: 1040px) {

@@ -1,6 +1,237 @@
 ---
 import Page from '../layouts/Page.astro';
+import Claim from '../components/Claim.astro';
+import Tag from '../components/Tag.astro';
+import Bar from '../components/Bar.astro';
+import Icon from '../components/Icon.astro';
+import { claims } from '../data/claims';
+import related from '../data/related-work.json';
+import essays from '../data/essays.json';
+
+const lead = 'Most interfaces make people turn what they mean into what the system accepts. Native Interactions is research on turning that around.';
+const door = 'A dark room in black and white dots. A door stands open and light falls across the floor.';
+const ideaCount = related.reduce((n, group) => n + group.entries.length, 0);
+const essayCount = essays.series.reduce((n, series) => n + series.essays.length, 1); // 1: the first essay stands on its own
+const counts = [
+  [claims.length, 'claims', 'theory'],
+  [ideaCount, 'related ideas', 'related-work'],
+  [essayCount, 'essays', 'essays'],
+  [1, 'build coming', 'lab'],
+];
 ---
-<Page title="Native Interactions" description="Most interfaces make people turn what they mean into what the system accepts. Native Interactions is research on turning that around.">
-  <main><h1>The system should do the translating, not the person.</h1></main>
+<Page title="Native Interactions" description={lead}>
+  <main>
+    <div class="opening">
+      <div>
+        <h1>The system should do the translating, not the person.</h1>
+        <p class="lead">{lead}</p>
+        <div class="wrap">
+          <a class="btn" href={essays.start_here.url}>Read the first essay <span aria-hidden="true">↗</span></a>
+          <span class="small quiet">Exploratory research, not yet tested with people.</span>
+        </div>
+      </div>
+      <div class="frame"><img src="/pictures/door.svg" width="400" height="300" alt={door} /></div>
+    </div>
+
+    <nav class="strip" aria-label="What is on this page">
+      {counts.map(([n, label, id]) => <a class="dp" href={`#${id}`}><b>{n}</b> <span class="l">{label}<span aria-hidden="true">&nbsp;↓</span></span></a>)}
+    </nav>
+
+    <section class="part" id="theory">
+      <header>
+        <span class="px">01 of 04</span>
+        <h2>Theory</h2>
+        <p class="body">The definition and what follows from it. Each claim says how much stands behind it.</p>
+      </header>
+      <div class="stack" id="definition" style="gap: 8px">
+        <span class="px">The definition</span>
+        <blockquote>An interaction is native when people can express intent, steer what the system does and correct the outcome in their own terms, so that the system, not the person, carries the translation.</blockquote>
+      </div>
+      <div class="wrap legend note" role="group" aria-label="How to read the evidence">
+        <span class="px">How much stands behind a claim</span>
+        <span><Tag open>My working idea</Tag>not tested yet</span>
+        <span><Bar level={1} />thin or disputed</span>
+        <span><Bar level={2} />well supported</span>
+        <span><Bar level={3} />established research</span>
+      </div>
+
+      <div>
+        <Claim id="for-someone">
+          <Fragment slot="evidence"><Tag>Definition</Tag>Chosen and not proven.</Fragment>
+          <p class="body">A keyboard shortcut is native for an editor in the middle of a cut and opaque to someone opening the program for the first time. Most of what feels native is learned.</p>
+          <div class="stack" style="gap: 12px">
+            <div class="stack pics" style="gap: 12px">
+              <div class="wrap steps">
+                <div class="frame"><img src="/pictures/steps-editor.svg" width="520" height="120" alt="" /></div>
+                <p class="small"><strong>An editor, mid-cut.</strong> <span class="quiet">The system takes two steps. One is left to the editor.</span></p>
+              </div>
+              <div class="wrap steps">
+                <div class="frame"><img src="/pictures/steps-first-visit.svg" width="520" height="120" alt="" /></div>
+                <p class="small"><strong>A first visit.</strong> <span class="quiet">The same system takes the same two. Six are left.</span></p>
+              </div>
+            </div>
+            <p class="wrap key note">
+              <span><img src="/pictures/key-yours.svg" width="30" height="18" alt="" />your steps</span>
+              <span><img src="/pictures/key-system.svg" width="30" height="18" alt="" />the system's steps</span>
+            </p>
+          </div>
+        </Claim>
+
+        <Claim id="three-places">
+          <Fragment slot="evidence"><Tag open>My working idea</Tag>The three parts come from established research.</Fragment>
+          <div class="tiles">
+            {[
+              ['express', 'Express.', 'You say what you want in the form it already has for you.'],
+              ['steer', 'Steer.', 'While the system acts, you can still shape what it does.'],
+              ['correct', 'Correct.', 'When the outcome is off, you fix it in your own terms.'],
+            ].map(([file, name, text]) => (
+              <div>
+                <div class="frame"><picture>
+                  <source media="(max-width: 719px)" srcset={`/pictures/tile-${file}-phone.svg`} width="150" height="120" />
+                  <img src={`/pictures/tile-${file}.svg`} width="340" height="160" alt="" />
+                </picture></div>
+                <p class="small"><strong>{name}</strong> <span class="quiet">{text}</span></p>
+              </div>
+            ))}
+          </div>
+          <p class="body">The more of the three you can do in your own terms, the more native the interaction. It is a matter of degree, with one floor: correction (claim 4).</p>
+        </Claim>
+
+        <Claim id="translation-load">
+          <Fragment slot="evidence"><Tag open>My working idea</Tag>Nobody has measured it this way yet.</Fragment>
+          <p class="body">Translation load is the work you do to turn what you mean into something the system accepts, and to turn its answer back into your own terms. Repairs count too. The lower the load, the more native the interaction.</p>
+          <div class="wrap pics pair">
+            <div>
+              <div class="frame"><img src="/pictures/load-most-interfaces.svg" width="520" height="150" alt="" /></div>
+              <p class="small"><strong>Most interfaces.</strong> <span class="quiet">Most steps are yours.</span></p>
+            </div>
+            <div>
+              <div class="frame"><img src="/pictures/load-native.svg" width="520" height="150" alt="" /></div>
+              <p class="small"><strong>Native.</strong> <span class="quiet">The system takes most of them.</span></p>
+            </div>
+          </div>
+        </Claim>
+
+        <Claim id="correct-the-guess">
+          <Fragment slot="evidence"><Tag open>My working idea</Tag>I checked earlier work and found nobody who makes this a condition.</Fragment>
+          <p class="body">When a system takes the translating over, it becomes the system's guess at what you meant. You have to be able to see the guess and fix it in your own terms.</p>
+          <div class="pics guess">
+            <div>
+              <span class="px">You say</span>
+              <div class="box"><span class="note">in your words</span><span class="says"><Icon name="say" size={24} />“open it”</span></div>
+            </div>
+            <span class="ar"><Icon name="next" size={30} /></span>
+            <div>
+              <span class="px">It shows its guess</span>
+              <div class="box open"><span class="note">I took that as</span><span class="says">open the window?</span></div>
+            </div>
+            <span class="ar"><Icon name="next" size={30} /></span>
+            <div>
+              <span class="px">You fix it</span>
+              <div class="box"><span class="note">in your words</span><span class="says"><Icon name="fix" size={24} />“no, the door”</span></div>
+            </div>
+          </div>
+        </Claim>
+
+        <Claim id="games">
+          <Fragment slot="evidence"><Bar level={2} /><span style="color: var(--ni-ink)">Well supported</span> for adventure games from 1979 to 1997, thin beyond that.</Fragment>
+          <p class="body">Adventure games moved the translating from the player to the game. First you typed in the game's words, then you picked from its verbs, then you only pointed.</p>
+          <div class="panels">
+            <div>
+              <div class="frame">
+                <img src="/pictures/panel-door.svg" width="340" height="200" alt={door} />
+                <div class="blk"><span>&gt; walk through the door</span><span>I don't know the word “through”.</span><span>&gt; _</span></div>
+              </div>
+              <p class="small"><strong>Text parser.</strong> <span class="quiet">You type, in the words the game happens to know.</span></p>
+            </div>
+            <span class="ar"><Icon name="then" size={30} /></span>
+            <div>
+              <div class="frame">
+                <img src="/pictures/panel-door.svg" width="340" height="200" alt={door} />
+                <div class="blk verbs"><span>Open <mark>door</mark></span><span class="wrap">{['Open', 'Look at', 'Use', 'Push', 'Pull', 'Talk to'].map((verb) => <><span>{verb}</span>{' '}</>)}</span></div>
+              </div>
+              <p class="small"><strong>Verb bar.</strong> <span class="quiet">You pick from the verbs the game offers.</span></p>
+            </div>
+            <span class="ar"><Icon name="then" size={30} /></span>
+            <div>
+              <div class="frame"><img src="/pictures/panel-cursor.svg" width="340" height="316" alt={door} /></div>
+              <p class="small"><strong>One cursor.</strong> <span class="quiet">You point at the door. The game works out the rest.</span></p>
+            </div>
+          </div>
+        </Claim>
+      </div>
+    </section>
+
+    <section class="part" id="related-work">
+      <header>
+        <span class="px">02 of 04</span>
+        <h2>Related work</h2>
+        <p class="body">Ideas by other people that this builds on, differs from or sits near.</p>
+      </header>
+      <div>
+        <div class="wrap idea"><strong>Hutchins, Hollan and Norman <span>(1985)</span></strong> <span>The distance between what you mean and what a system accepts, and the effort it costs to cross. The root of translation load.</span></div>
+        <div class="wrap idea"><strong>Bellotti and Edwards <span>(2001)</span></strong> <span>A system that acts on what it senses has to show people what it understood. A root of the claim about correcting guesses.</span></div>
+        <div class="wrap idea"><strong>Buxton <span>(1990)</span></strong> <span>A way of interacting is natural only for those who already speak it. A root of the claim that native is always native for someone.</span></div>
+        <div class="last"><a class="more" href="/related-work/">All {ideaCount} related ideas<span aria-hidden="true"> →</span></a></div>
+      </div>
+    </section>
+
+    <section class="part" id="essays">
+      <header>
+        <span class="px">03 of 04</span>
+        <h2>Essays</h2>
+        <p class="body">The essays live on Substack. If you read one, read the first.</p>
+      </header>
+      <div class="wrap library">
+        <a class="row first" href={essays.start_here.url}>
+          <span class="frame"><img src="/pictures/cover-question.svg" width="520" height="270" alt="A question mark on a dotted field." /></span>
+          <div>
+            <span class="px">Start here. December 2026</span>
+            <h3 class="t24"><span class="t">{essays.start_here.title}</span>&nbsp;<span aria-hidden="true">↗</span></h3>
+            <span class="body">The essay that sets out the idea as it stands: what native means, why the whole loop counts, and why a system that guesses has to let you correct it.</span>
+          </div>
+        </a>
+        <div>
+          <p class="px" style="margin-bottom: 8px">Earlier series</p>
+          {essays.series.map((series) => (
+            <a class="row series" href={`/essays/#${series.id}`}>
+              <span class="frame cover"><img src={`/pictures/cover-${series.id}.svg`} width="132" height="88" alt="" /></span>
+              <div>
+                <h3 class="t">{series.series}&nbsp;<span aria-hidden="true">→</span></h3>
+                <span class="small quiet">{series.line}</span>
+                <span class="note">{series.count}</span>
+              </div>
+            </a>
+          ))}
+          <div class="last"><a class="more" href="/essays/">All {essayCount} essays<span aria-hidden="true"> →</span></a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="part" id="lab">
+      <header>
+        <span class="px">04 of 04</span>
+        <h2>Lab</h2>
+        <p class="body">Where the ideas get tried in small builds you can use.</p>
+      </header>
+      <div class="wrap unbuilt"><span>First build coming.</span> <span class="body">A film search for when you only half know what you want.</span></div>
+    </section>
+  </main>
 </Page>
+
+<script>
+  // Marks the part you are in in the top row. Nothing depends on it.
+  const parts = [...document.querySelectorAll<HTMLElement>('.part')];
+  const links = document.querySelectorAll('.nv');
+  const mark = () => {
+    const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+    const now = atEnd ? parts.at(-1) : parts.findLast((part) => part.getBoundingClientRect().top <= innerHeight * 0.4);
+    for (const link of links) {
+      if (link.getAttribute('href') === `#${now?.id}`) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+  };
+  addEventListener('scroll', mark, { passive: true });
+  addEventListener('resize', mark);
+  mark();
+</script>
