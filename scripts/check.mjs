@@ -110,6 +110,10 @@ check('internal links and anchors resolve', links.filter(([, href]) => !/^(https
   return !existsSync(`dist${url.pathname}index.html`) || (anchor && !ids[url.pathname]?.includes(anchor)) ? [`${from}: ${href}`] : [];
 }));
 check('outside links, and only those, open in a new tab and say so', tabs);
+check('one link to the portfolio per page, on the name in the last line', PAGES.flatMap((p) => {
+  const all = html[p].match(/portfolio\.kalkuhl\.net/g)?.length ?? 0;
+  return all === 1 && /class="wrap end"[^>]*><span>© 2026 <a href="https:\/\/portfolio\.kalkuhl\.net"[^>]*>Felix Kalkuhl</.test(html[p]) ? [] : [`${p}: ${all}`];
+}));
 check('contrast is at least 4.5 to 1, light and dark', contrast);
 check('keyboard reaches every link and the switch in order, with a visible ring', focus);
 check('no sideways scrolling at 1280, 390, 360 and 320', reflow);
