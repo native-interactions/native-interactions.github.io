@@ -88,12 +88,14 @@ Results after round 1: build and type check pass, every check of `npm run check`
 - **2. Front page, the three rows under "Related work".** Each row is one link to its entry, in the same tab, with the pointer and focus behaviour of the other rows. The addresses come from the same list as the "Builds on" names, and the build stops if a name is missing there. Check: each row and its "Builds on" name have the same address.
 - **3. Arriving at an entry.** Entries and group headings stop 12 pixels further below the top row than before. The page already kept anchors clear of the top row (`scroll-padding-top`), so `scroll-margin-top` only adds the air; the full height would have counted twice. The entry jumped to has a 3px ink line, 14 pixels left of its text, so the text does not move. Check: the three rows of the front page opened at 1280, 390 and 320; each entry is fully visible and is the only one with the line.
 
+## Deploy
+
+- Felix pushed, made the repo public and added GitHub's Astro workflow on 2026-12-23. From then on every push to `main` publishes the site. The first two runs failed while building: the workflow used Node 20, Astro needs 22.23.4 or newer. It now uses Node 24. Check: the workflow's install and build commands in a fresh copy give the same files as the checked build.
+
 ## For Felix, by hand
 
 1. Read the four pages in the browser, light and dark, and once on a phone.
-2. Push to GitHub.
-3. Make the repo public. Your address and email are in the imprint, as the copy says.
-4. Switch GitHub Pages on, with "GitHub Actions" as the source and GitHub's Astro workflow. No workflow file is in the repo, because it would deploy on push.
-5. Open the three links that did not answer.
-6. Settle the open source checks named in the handoff (Do What I Mean, twice; Player intent languages; Bull and Pain 1995; the Dimitrova link).
-7. Have the imprint text checked if you want legal certainty. It is used as given.
+2. Push the Node fix, then see that the deploy goes through and the site opens.
+3. Open the three links that did not answer.
+4. Settle the open source checks named in the handoff (Do What I Mean, twice; Player intent languages; Bull and Pain 1995; the Dimitrova link).
+5. Have the imprint text checked if you want legal certainty. It is used as given.
