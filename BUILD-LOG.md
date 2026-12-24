@@ -103,9 +103,13 @@ Results after round 1: build and type check pass, every check of `npm run check`
 - **1. New entry on Related work.** "Wireframes as designers' native language" (Yuan et al., 2024) is the last entry of the group `"Native" itself`, worded as given. Check: its source link opens; its address `/related-work/#wireframes-as-designers-native-language` leads to it at 1280, 390 and 320; both halves of the sentence are in the paper's full text.
 - **2. Counts.** 55 on the strip and on the button, 32 "Nearby" in the legend, 6 in the group. All follow from the data, in the check script too, so nothing was changed by hand. Every check of `npm run check` passes.
 
+## Changes, round 4 (`changes-04.md`)
+
+- **1. The imprint also covers the probes.** New block "What this imprint covers" on `/imprint/`, between "Responsible for the content of this site" and "Liability for links", without a link. Check: label and text match `page-copy.md` word for word; one `h1`, then `h2` throughout; build and type check pass, every check of `npm run check` passes.
+
 ## For Felix, by hand
 
 1. Read the four pages in the browser, light and dark, and once on a phone.
-2. Push the new entry (round 3); the push publishes it.
+2. Push the new imprint block (round 4); the push publishes it.
 3. Try the Open Library links again in a day or two, then put the two back or choose other addresses.
 4. Have the imprint text checked if you want legal certainty. It is used as given.
