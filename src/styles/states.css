@@ -32,6 +32,7 @@ footer a:focus-visible { outline-color: var(--ni-paper-fixed, #fff); }   /* the 
   .tx:hover { text-decoration-thickness: 3px; }
   .dp:hover .l, .row:hover .t, .entry h3 a:hover, .back:hover, .jump a:hover { text-decoration: underline; text-underline-offset: 4px; }
   .back:hover { color: var(--ni-ink); }
+  .win:hover:not(:focus-visible) { outline: 3px solid var(--ni-ink); outline-offset: 4px; }
   .foot a:hover { color: #fff; text-decoration: underline; }
 }
 

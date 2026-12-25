@@ -13,6 +13,7 @@ const lead = 'Most interfaces make people turn what they mean into what the syst
 const door = 'A dark room in black and white dots. A door stands open and light falls across the floor.';
 const ideaCount = related.reduce((n, group) => n + group.entries.length, 0);
 const essayCount = essays.series.reduce((n, series) => n + series.essays.length, 1); // 1: the first essay stands on its own
+const probe = 'https://native-interactions.github.io/probe1-steering/';
 /** the entry a name leads to, the same as in the "Builds on" lines */
 const entryOf = (label: string) => {
   const entry = claims.flatMap((claim) => claim.buildsOn).find(([name]) => name === label)?.[1];
@@ -225,7 +226,23 @@ const counts = [
         <h2>Lab</h2>
         <p class="body">Where the ideas get tried in small builds you can use.</p>
       </header>
-      <div class="wrap unbuilt"><span>First build coming.</span> <span class="body">A film search for when you only half know what you want.</span></div>
+      <div class="wrap probe">
+        <div class="shot">
+          <Out class="win" href={probe} aria-label="Probe 1: Steering (opens in a new tab)" aria-describedby="probe1-picture">
+            <span class="title"><span>Probe 1: Steering</span></span>
+            <img id="probe1-picture" src="/pictures/lab-thumb-probe-1.svg" width="160" height="90" alt="A drawn picture of Probe 1: film tiles on a canvas, one in the middle." />
+          </Out>
+        </div>
+        <div class="about">
+          <span class="px">Exploratory proof of concept</span>
+          <h3 class="t24">Probe 1: Steering</h3>
+          <p class="body">A film search for when you only half know what you want. You steer it by dragging and by typing.</p>
+          <p class="small tries">Tries <a class="tx" href="#three-places">claim 2<span aria-hidden="true">&nbsp;↓</span></a> and <a class="tx" href="#correct-the-guess">claim 4<span aria-hidden="true">&nbsp;↓</span></a></p>
+          <Out class="btn" href={probe}>Open Probe 1 <span aria-hidden="true">↗</span></Out>
+          <p class="note">It needs a wide screen. Open it on a computer.</p>
+        </div>
+      </div>
+      <div class="unbuilt"><span>More builds will follow.</span></div>
     </section>
   </main>
 </Page>

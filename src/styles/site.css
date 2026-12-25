@@ -35,7 +35,7 @@ strong { font-weight: 600; }
 .more { padding: 11px 20px; }
 
 /* names under a claim or an entry: at least 24px high to tap */
-.builds a, .who a { display: inline-block; padding: 2px 0; }
+.builds a, .who a, .tries a { display: inline-block; padding: 2px 0; }
 .who { margin: -2px 0; }
 
 /* top row */
@@ -128,8 +128,17 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
 .series h3 { font-size: 18px; line-height: 1.35; font-weight: 600; }
 
 /* lab */
-.unbuilt { align-items: baseline; gap: 8px 24px; padding: 32px; border: var(--ni-dashed); }
-.unbuilt :first-child { font: 400 20px/1.5 var(--ni-font-label); }
+.probe { align-items: flex-start; gap: 32px 48px; }
+.shot { flex: 3 1 480px; min-width: 0; container-type: inline-size; }
+/* the kit window hugs its picture; the title bar keeps black on white in both versions, like a picture */
+.win { display: block; width: fit-content; border: var(--ni-rule); background: #fff; color: #111; text-decoration: none; }
+.win .title { display: flex; justify-content: center; height: 30px; border-bottom: var(--ni-rule); background: repeating-linear-gradient(#111 0 2px, #fff 2px 6px); }
+.win .title span { padding: 0 8px; background: #fff; font: 400 16px/30px var(--ni-font-label); white-space: nowrap; }
+/* drawn on 160 by 90: whole multiples only, up to four; 6px are the window's two lines */
+.win img { display: block; width: round(down, min(640px, 100cqw - 6px), 160px); height: auto; image-rendering: pixelated; }
+.about { flex: 2 1 320px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.unbuilt { padding: 32px; border: var(--ni-dashed); }
+.unbuilt span { font: 400 20px/1.5 var(--ni-font-label); }
 
 /* the other pages */
 .page { display: flex; flex-direction: column; gap: 40px; padding: 64px var(--pad); }
@@ -212,7 +221,7 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
   blockquote { font-size: 20px; }
   .claim { gap: 12px; }
   .num { flex-basis: 32px; height: 32px; }
-  .builds a, .who a { padding: 6px 0; }
+  .builds a, .who a, .tries a { padding: 6px 0; }
   .who { margin: -6px 0; }
   .tiles { flex-direction: column; gap: 16px; }
   .tiles > div { flex: none; flex-direction: row; align-items: center; gap: 16px; }
