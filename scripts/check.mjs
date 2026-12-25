@@ -245,7 +245,7 @@ check('Probe 1: window and button lead to it, no frame, claim links lead to clai
   return `${got}` === `${[probe, probe, 2, 4, 0]}` ? [] : [`${got}`];
 }, PROBE));
 const sizes = [];
-for (const [width, times] of [[1280, 4], [1024, 3], [390, 2], [360, 2], [320, 1]]) {
+for (const [width, times] of [[1512, 4], [1280, 3], [1040, 4], [390, 2], [360, 2], [320, 1]]) {
   const page = await browser.newPage({ viewport: { width, height: 900 } });
   await page.goto(origin, { waitUntil: 'networkidle' });
   const got = await page.locator('.win img').evaluate((i) => `${i.getBoundingClientRect().width}x${i.getBoundingClientRect().height}`);
@@ -253,6 +253,14 @@ for (const [width, times] of [[1280, 4], [1024, 3], [390, 2], [360, 2], [320, 1]
   await page.close();
 }
 check('the thumbnail is shown at whole multiples of 160 by 90', sizes);
+const edges = [];
+for (const width of [1512, 1280, 1040]) {
+  await front.setViewportSize({ width, height: 900 });
+  const [series, text] = await front.evaluate(() => ['.library > :last-child', '.probe .about'].map((q) => document.querySelector(q).getBoundingClientRect().left));
+  console.log(`     ${width} wide: series list starts at ${series}, Lab text at ${text}`);
+  if (series !== text) edges.push(`${width}: ${series} and ${text}`);
+}
+check('the Lab text starts where the series list in Essays starts', edges);
 check('the three rows under Related work lead where the same name under "Builds on" leads', await front.evaluate(() => {
   const own = [...document.querySelectorAll('.idea')].map((a) => [a.querySelector('strong').textContent, a.getAttribute('href')]);
   const same = ([name, href]) => { const twins = [...document.querySelectorAll('.builds a')].filter((a) => a.textContent === name); return twins.length > 0 && twins.every((a) => a.getAttribute('href') === href); };

@@ -115,11 +115,14 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
 .idea > :last-child { flex: 1 1 400px; min-width: 0; color: var(--ni-quiet); }
 .last { padding-top: 24px; border-top: var(--ni-hairline); }
 
+/* the two equal columns of Essays and Lab, stacking together: change it here only */
+.halves { display: flex; flex-wrap: wrap; gap: 32px 64px; }
+.halves > * { flex: 1 1 440px; min-width: 0; }
+
 /* essays */
 .row { text-decoration: none; }
 .cover { flex: 0 0 auto; width: 132px; }
-.library { gap: 32px 64px; }
-.library > * { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; }
+.library > * { display: flex; flex-direction: column; }
 .first { gap: 16px; }
 .first .frame { max-width: 520px; }
 .first > :nth-child(2) { display: flex; flex-direction: column; gap: 8px; }
@@ -128,15 +131,15 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
 .series h3 { font-size: 18px; line-height: 1.35; font-weight: 600; }
 
 /* lab */
-.probe { align-items: flex-start; gap: 32px 48px; }
-.shot { flex: 3 1 480px; min-width: 0; container-type: inline-size; }
+.probe { align-items: flex-start; }
+.shot { container-type: inline-size; }
 /* the kit window hugs its picture; the title bar keeps black on white in both versions, like a picture */
 .win { display: block; width: fit-content; border: var(--ni-rule); background: #fff; color: #111; text-decoration: none; }
 .win .title { display: flex; justify-content: center; height: 30px; border-bottom: var(--ni-rule); background: repeating-linear-gradient(#111 0 2px, #fff 2px 6px); }
 .win .title span { padding: 0 8px; background: #fff; font: 400 16px/30px var(--ni-font-label); white-space: nowrap; }
 /* drawn on 160 by 90: whole multiples only, up to four; 6px are the window's two lines */
 .win img { display: block; width: round(down, min(640px, 100cqw - 6px), 160px); height: auto; image-rendering: pixelated; }
-.about { flex: 2 1 320px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.about { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
 .unbuilt { padding: 32px; border: var(--ni-dashed); }
 .unbuilt span { font: 400 20px/1.5 var(--ni-font-label); }
 

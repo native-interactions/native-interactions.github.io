@@ -134,6 +134,25 @@ My choices:
 
 Not tested: Safari, Firefox (the width uses CSS `round()`), a real phone, a screen reader.
 
+## Changes, round 6 (`changes-06.md`, 2026-12-25)
+
+- **One rule for both parts.** `.halves` in `site.css` (two equal columns, gap 64, each at least 440, so they stack below 944 of content) is used by Essays and Lab. The Lab's own measures (3 to 2, gap 48) are gone. The window stands at the left edge of its column.
+- **Left edges, measured** (now a check in `npm run check`):
+
+| Window width | Series list in Essays | Lab text | Thumbnail |
+|---|---|---|---|
+| 1512 | 788 | 788 | 640 x 360 (4 times) |
+| 1280 | 672 | 672 | 480 x 270 (3 times) |
+| 1040 (stacked) | 56 | 56 | 640 x 360 (4 times) |
+| 390 (stacked) | not measured | not measured | 320 x 180 (2 times) |
+
+- **Checks.** Build, type check, every check of `npm run check` pass. No sideways scrolling at 1280, 390, 360, 320. Essays and Lab by eye on screenshots, light and dark, at 1512, 1280, 1040, 390.
+- **Other two-column places on the front page**, both left as they are because the H6 board shows them so: the opening (text from 480, picture up to 400, gap 64) and the Related work rows (name column 320, gap 32). Theory has no two-column part of this kind; its claims are untouched.
+
+My choice: the thumbnail stays at most four times. Without that limit it would be five times at 1040 (stacked) and on very wide screens, larger on a narrower screen than at 1512.
+
+Not tested: Safari, Firefox, a real phone, a screen reader.
+
 ## For Felix, by hand
 
 1. Publish the probe's new build first, then push this.
