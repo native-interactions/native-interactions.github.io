@@ -153,6 +153,25 @@ My choice: the thumbnail stays at most four times. Without that limit it would b
 
 Not tested: Safari, Firefox, a real phone, a screen reader.
 
+## Changes, round 7 (`changes-07.md`, 2026-12-25)
+
+- **One width rule.** The class `.pic` (`max-width: 520px`, otherwise the full column) sizes the Essays picture and the Lab window. The window's title bar spans it, the thumbnail fills it (`width: 100%; height: auto`). Removed: the `round(down, …)` rule, its container query and the 3px stand-out up to 365 wide. Columns, gap, stacking and text are unchanged.
+- **This replaces** the whole-number steps of round 5 and the "at most four times" choice of round 6.
+- **Measured** (outer widths and left edges in px; now a check in `npm run check`, in place of the multiple-of-160 one):
+
+| Window width | Essays picture | Lab window | Left edge, both | Series list | Lab text | Thumbnail |
+|---|---|---|---|---|---|---|
+| 1512 | 526 | 526 | 56 | 788 | 788 | 520 x 292.5 |
+| 1280 | 526 | 526 | 56 | 672 | 672 | 520 x 292.5 |
+| 1100 | 462 | 462 | 56 | 582 | 582 | 456 x 256.5 |
+| 960 (stacked) | 526 | 526 | 56 | 56 | 56 | 520 x 292.5 |
+| 820 (stacked) | 526 | 526 | 56 | 56 | 56 | 520 x 292.5 |
+| 390 (stacked) | 350 | 350 | 20 | 20 | 20 | 344 x 193.5 |
+
+- **Checks.** Build, type check, every check of `npm run check` pass. Essays and Lab on screenshots at the six widths, light and dark: no sideways scrolling, thumbnail whole and 16 to 9.
+
+Not tested: Safari, Firefox, a real phone, a screen reader.
+
 ## For Felix, by hand
 
 1. Publish the probe's new build first, then push this.

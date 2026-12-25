@@ -124,7 +124,8 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
 .cover { flex: 0 0 auto; width: 132px; }
 .library > * { display: flex; flex-direction: column; }
 .first { gap: 16px; }
-.first .frame { max-width: 520px; }
+/* the big picture of Essays and the kit window of Lab: one width rule, so both are always equally wide */
+.pic { max-width: 520px; }
 .first > :nth-child(2) { display: flex; flex-direction: column; gap: 8px; }
 .series { display: flex; align-items: flex-start; gap: 20px; padding: 16px 0; border-top: var(--ni-hairline); }
 .series > :last-child { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
@@ -132,13 +133,11 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
 
 /* lab */
 .probe { align-items: flex-start; }
-.shot { container-type: inline-size; }
-/* the kit window hugs its picture; the title bar keeps black on white in both versions, like a picture */
-.win { display: block; width: fit-content; border: var(--ni-rule); background: #fff; color: #111; text-decoration: none; }
+/* the title bar keeps black on white in both versions, like a picture */
+.win { display: block; border: var(--ni-rule); background: #fff; color: #111; text-decoration: none; }
 .win .title { display: flex; justify-content: center; height: 30px; border-bottom: var(--ni-rule); background: repeating-linear-gradient(#111 0 2px, #fff 2px 6px); }
 .win .title span { padding: 0 8px; background: #fff; font: 400 16px/30px var(--ni-font-label); white-space: nowrap; }
-/* drawn on 160 by 90: whole multiples only, up to four; 6px are the window's two lines */
-.win img { display: block; width: round(down, min(640px, 100cqw - 6px), 160px); height: auto; image-rendering: pixelated; }
+.win img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
 .about { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
 .unbuilt { padding: 32px; border: var(--ni-dashed); }
 .unbuilt span { font: 400 20px/1.5 var(--ni-font-label); }
@@ -243,8 +242,6 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
   .facts h2 { flex-basis: 100%; }
   .foot a { padding: 10px 0; }
 }
-/* 360 is 6px short of the picture at twice its size, so the window stands 3px out on each side */
-@media (max-width: 365px) { .shot { margin: 0 -3px; } }
 /* the switch needs room: smaller labels, and on the narrowest screens the parts get a line of their own */
 @media (max-width: 429px) {
   .top { gap: 0 10px; font-size: 14px; }

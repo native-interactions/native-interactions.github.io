@@ -244,22 +244,18 @@ check('Probe 1: window and button lead to it, no frame, claim links lead to clai
   ];
   return `${got}` === `${[probe, probe, 2, 4, 0]}` ? [] : [`${got}`];
 }, PROBE));
-const sizes = [];
-for (const [width, times] of [[1512, 4], [1280, 3], [1040, 4], [390, 2], [360, 2], [320, 1]]) {
-  const page = await browser.newPage({ viewport: { width, height: 900 } });
-  await page.goto(origin, { waitUntil: 'networkidle' });
-  const got = await page.locator('.win img').evaluate((i) => `${i.getBoundingClientRect().width}x${i.getBoundingClientRect().height}`);
-  if (got !== `${160 * times}x${90 * times}`) sizes.push(`${width}: ${got}`);
-  await page.close();
-}
-check('the thumbnail is shown at whole multiples of 160 by 90', sizes);
-const edges = [];
-for (const width of [1512, 1280, 1040]) {
+const sizes = [], edges = [];
+for (const width of [1512, 1280, 1100, 960, 820, 390]) {
   await front.setViewportSize({ width, height: 900 });
-  const [series, text] = await front.evaluate(() => ['.library > :last-child', '.probe .about'].map((q) => document.querySelector(q).getBoundingClientRect().left));
-  console.log(`     ${width} wide: series list starts at ${series}, Lab text at ${text}`);
-  if (series !== text) edges.push(`${width}: ${series} and ${text}`);
+  const [frame, win, series, text, img] = await front.evaluate(() => ['.first .frame', '.win', '.library > :last-child', '.probe .about', '.win img']
+    .map((q) => document.querySelector(q).getBoundingClientRect().toJSON()));
+  console.log(`     ${width} wide: Essays picture ${frame.width} at ${frame.left}, window ${win.width} at ${win.left}, series list at ${series.left}, Lab text at ${text.left}, thumbnail ${img.width}x${img.height}`);
+  if (win.width !== frame.width || win.left !== frame.left) sizes.push(`${width}: window ${win.width} at ${win.left}, picture ${frame.width} at ${frame.left}`);
+  // 6px are the window's two lines
+  if (img.width !== win.width - 6 || Math.abs(img.height - img.width * 9 / 16) > 0.5) sizes.push(`${width}: thumbnail ${img.width}x${img.height}`);
+  if (series.left !== text.left) edges.push(`${width}: ${series.left} and ${text.left}`);
 }
+check('the Lab window is as wide as the Essays picture and starts with it; thumbnail fills it at 16 to 9', sizes);
 check('the Lab text starts where the series list in Essays starts', edges);
 check('the three rows under Related work lead where the same name under "Builds on" leads', await front.evaluate(() => {
   const own = [...document.querySelectorAll('.idea')].map((a) => [a.querySelector('strong').textContent, a.getAttribute('href')]);
