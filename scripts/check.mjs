@@ -218,7 +218,7 @@ check('switch between light and dark: all pages, reload, page change, no flash',
 const context = await browser.newContext({ javaScriptEnabled: false });
 const plain = async (path, selector) => { const p = await context.newPage(); await p.goto(origin + path); const t = await p.locator(selector).allTextContents(); await p.close(); return t; };
 const related = JSON.parse(readFileSync('src/data/related-work.json', 'utf8')), essays = JSON.parse(readFileSync('src/data/essays.json', 'utf8'));
-const want = [(await plain('/', '.claim')).length, related.flatMap((g) => g.entries).length, essays.series.flatMap((s) => s.essays).length + 1, (await plain('/', '.unbuilt')).length];
+const want = [(await plain('/', '.claim')).length, related.flatMap((g) => g.entries).length, essays.series.flatMap((s) => s.essays).length + 1, (await plain('/', '.probe')).length];
 const strip = (await plain('/', '.dp b')).map(Number);
 const shown = [strip[0], (await plain('/related-work/', '.entry')).length, (await plain('/essays/', '.essay, .start')).length, strip[3]];
 console.log(`     strip ${strip}, data ${want}, on the pages ${shown}`);
