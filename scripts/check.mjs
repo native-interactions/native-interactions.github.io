@@ -110,6 +110,9 @@ check('internal links and anchors resolve', links.filter(([, href]) => !/^(https
   return !existsSync(`dist${url.pathname}index.html`) || (anchor && !ids[url.pathname]?.includes(anchor)) ? [`${from}: ${href}`] : [];
 }));
 check('outside links, and only those, open in a new tab and say so', tabs);
+// the site's own host: the one address allowed there is Probe 1, which is another site under it
+const PROBE = 'https://native-interactions.github.io/probe1-steering/';
+check('the only link to native-interactions.github.io is Probe 1', links.filter(([, href]) => /^(https?:)?\/\/native-interactions\.github\.io/i.test(href) && href !== PROBE).map(([from, href]) => `${from}: ${href}`));
 check('one link to the portfolio per page, on the name in the last line', PAGES.flatMap((p) => {
   const all = html[p].match(/portfolio\.kalkuhl\.net/g)?.length ?? 0;
   return all === 1 && /class="wrap end"[^>]*><span>© 2026 <a href="https:\/\/portfolio\.kalkuhl\.net"[^>]*>Felix Kalkuhl</.test(html[p]) ? [] : [`${p}: ${all}`];
@@ -233,6 +236,23 @@ check('no switch with scripts off', (await Promise.all(PAGES.map(async (p) => {
 
 const front = await context.newPage();
 await front.goto(origin);
+check('Probe 1: window and button lead to it, no frame, claim links lead to claims 2 and 4', await front.evaluate((probe) => {
+  const got = [
+    ...[...document.querySelectorAll('.probe .win, .probe .btn')].map((a) => a.href),
+    ...[...document.querySelectorAll('.tries a')].map((a) => document.querySelector(a.hash)?.querySelector('.num').textContent),
+    document.querySelectorAll('iframe').length,
+  ];
+  return `${got}` === `${[probe, probe, 2, 4, 0]}` ? [] : [`${got}`];
+}, PROBE));
+const sizes = [];
+for (const [width, times] of [[1280, 4], [1024, 3], [390, 2], [360, 2], [320, 1]]) {
+  const page = await browser.newPage({ viewport: { width, height: 900 } });
+  await page.goto(origin, { waitUntil: 'networkidle' });
+  const got = await page.locator('.win img').evaluate((i) => `${i.getBoundingClientRect().width}x${i.getBoundingClientRect().height}`);
+  if (got !== `${160 * times}x${90 * times}`) sizes.push(`${width}: ${got}`);
+  await page.close();
+}
+check('the thumbnail is shown at whole multiples of 160 by 90', sizes);
 check('the three rows under Related work lead where the same name under "Builds on" leads', await front.evaluate(() => {
   const own = [...document.querySelectorAll('.idea')].map((a) => [a.querySelector('strong').textContent, a.getAttribute('href')]);
   const same = ([name, href]) => { const twins = [...document.querySelectorAll('.builds a')].filter((a) => a.textContent === name); return twins.length > 0 && twins.every((a) => a.getAttribute('href') === href); };

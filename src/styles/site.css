@@ -240,6 +240,8 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
   .facts h2 { flex-basis: 100%; }
   .foot a { padding: 10px 0; }
 }
+/* 360 is 6px short of the picture at twice its size, so the window stands 3px out on each side */
+@media (max-width: 365px) { .shot { margin: 0 -3px; } }
 /* the switch needs room: smaller labels, and on the narrowest screens the parts get a line of their own */
 @media (max-width: 429px) {
   .top { gap: 0 10px; font-size: 14px; }

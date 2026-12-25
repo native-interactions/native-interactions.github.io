@@ -107,9 +107,37 @@ Results after round 1: build and type check pass, every check of `npm run check`
 
 - **1. The imprint also covers the probes.** New block "What this imprint covers" on `/imprint/`, between "Responsible for the content of this site" and "Liability for links", without a link. Check: label and text match `page-copy.md` word for word; one `h1`, then `h2` throughout; build and type check pass, every check of `npm run check` passes.
 
+## Changes, round 5 (`changes-05.md`, 2026-12-25)
+
+- **1. Probe 1 in the Lab part.** The dashed box "First build coming" is now the probe: the kit window with the drawn thumbnail (copied unchanged), beside it label, name, line, the two claim links and "Open Probe 1", below it "More builds will follow." Window and button lead to `https://native-interactions.github.io/probe1-steering/` in a new tab. No frame.
+- **2. Count strip.** "1 build to try". The check script now counts the probes, not the dashed boxes.
+- **3. Checks.**
+
+| Check | Result |
+|---|---|
+| Build, type check, every check of `npm run check` | Pass |
+| Text of the Lab part and the text alternative against `page-copy.md`, word for word | Pass |
+| Only one link to `native-interactions.github.io`, Probe 1, as an outside link (new rule in the script) | Pass |
+| Thumbnail at 640 (1280 wide), 480 (1024), 320 (390 and 360), 160 (320), never stretched (new in the script) | Pass |
+| Light and dark at 1280 and 390, by eye on screenshots: sharp, side by side and stacked, no sideways scrolling | Pass |
+| Keyboard: window, claim 2, claim 4, button, each with a ring | Pass |
+| The claim links land on claim 2 and claim 4 | Pass |
+| `https://native-interactions.github.io/probe1-steering/`, asked on 2026-12-25 at 21:23 CET | Answered, 200. Only the address was asked; the build behind it was not looked at |
+
+Fixed on the way: the two claim links were 21 pixels high; they now have the padding of the "Builds on" names.
+
+My choices:
+- The window is as wide as its picture, at most four times (646 with its lines), not the full column.
+- The title bar stays black on white in the dark version, like a picture; the window's lines follow the ink, like every frame.
+- The window gets a 3px ink line under the pointer, as on the board.
+- Up to 365 wide the window stands 3 pixels out on each side, so a 360 phone shows the picture at twice its size. At 320 it is 160 by 90, small but whole.
+
+Not tested: Safari, Firefox (the width uses CSS `round()`), a real phone, a screen reader.
+
 ## For Felix, by hand
 
-1. Read the four pages in the browser, light and dark, and once on a phone.
-2. Push the new imprint block (round 4); the push publishes it.
-3. Try the Open Library links again in a day or two, then put the two back or choose other addresses.
-4. Have the imprint text checked if you want legal certainty. It is used as given.
+1. Publish the probe's new build first, then push this.
+2. Look at the Lab part in the browser, light and dark, and once on a phone.
+3. Read the four pages in the browser, light and dark, and once on a phone.
+4. Try the Open Library links again in a day or two, then put the two back or choose other addresses.
+5. Have the imprint text checked if you want legal certainty. It is used as given.
