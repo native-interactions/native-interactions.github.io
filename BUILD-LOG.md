@@ -286,6 +286,8 @@ Not tested: Firefox, Safari, a real phone or screen.
 
 Not tested: GitHub Pages itself, Firefox, Safari, a real phone.
 
+After round 11 (2026-12-26): on a tall screen the footer of the 404 page now sits at the bottom of the window (a 320px strip stood below it at 1440 by 1100); new check at 1440 by 1100 and 1920 by 1200.
+
 ## For Felix, by hand
 
 1. Look at the points for Safari, Firefox and the phone in the reports of rounds 8 and 9, then push.

@@ -408,6 +408,17 @@ await Promise.all(['/no-such-page/', '/no/such/page.html'].map(async (path) => {
 }));
 check('a wrong address, one and three levels deep, shows the 404 page with styles and fonts', lost);
 
+// on a tall screen the short page still ends with the footer
+const strip404 = [];
+for (const [width, height] of [[1440, 1100], [1920, 1200]]) {
+  const page = await browser.newPage({ viewport: { width, height } });
+  await page.goto(origin + LOST, { waitUntil: 'networkidle' });
+  const below = await page.evaluate(() => { const view = document.querySelector('.view'); return view.getBoundingClientRect().bottom - parseFloat(getComputedStyle(view).borderBottomWidth) - document.querySelector('.foot').getBoundingClientRect().bottom; });
+  if (Math.abs(below) > 0.5) strip404.push(`${width}x${height}: ${below}px below the footer`);
+  await page.close();
+}
+check('on the 404 page on a tall screen nothing but the window line stands below the footer', strip404);
+
 // The window
 const frames = [], place = [], keys = [];
 await Promise.all(PAGES.map(async (path) => {

@@ -280,7 +280,9 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
   body { box-sizing: border-box; height: 100dvh; padding: 28px max(48px, 50vw - 640px) 58px max(44px, 50vw - 640px); }
   .window { display: flex; flex-direction: column; height: 100%; box-shadow: 8px 8px 0 var(--ni-drop); }
   .top { position: static; flex: none; }
-  .view { flex: 1; min-height: 0; overflow: auto; }
+  .view { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: auto; }
+  .view > * { flex-shrink: 0; }
+  .view > .foot { margin-top: auto; } /* at the bottom also under a short page */
   :is(.view, .second .page)::-webkit-scrollbar { width: 19px; }
   :is(.view, .second .page)::-webkit-scrollbar-track { border-left: var(--ni-rule); background: var(--ni-track); }
   :is(.view, .second .page)::-webkit-scrollbar-thumb { border: var(--ni-rule); border-right: 0; background: var(--ni-paper); }
