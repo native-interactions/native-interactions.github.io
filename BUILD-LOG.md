@@ -271,6 +271,21 @@ Colours of text and lines only. Running text, descriptions, pixel labels, tags a
 
 Not tested: Firefox, Safari, a real phone or screen.
 
+## Changes, round 11 (2026-12-26): before the new look goes live
+
+1. Thumbnail of Probe 1 in the two colours of the site. This replaces the exception for this file in `changes-08.md` and `changes-10.md`; it is gone from `check.mjs` too.
+2. Share picture: `share-neu-1200x630.png`, unchanged, under the old name. Soft letter edges and grey-green dots are on purpose. Its check now asks for 1200 by 630 and no #111, no #fff; the two icons still have to be exactly two colours.
+3. `404.astro` builds `dist/404.html`, with `noindex`, no canonical and no `og:url`.
+
+**Where it was open**
+- The thumbnail carries C2PA provenance data (`c2pa:manifest`). It is left in place; after the recolour its signature very likely no longer matches (not verified).
+- The 404 head has no "← Front page" link above the heading: the button does that.
+- `astro preview` shows its own notice for a wrong address with no slash and no file extension. GitHub Pages does not, so the check uses `/no-such-page/` and `/no/such/page.html`.
+
+**Checks**: the 404 page joins contrast, tones, widths, light and dark, the switch, keyboard and links; new: no page links to it, and wrong addresses one and three levels deep show it with styles and fonts. Build and `npm run check` pass. Lab part and 404 page at 1280 and 390, light and dark, and the share picture, by eye: pass.
+
+Not tested: GitHub Pages itself, Firefox, Safari, a real phone.
+
 ## For Felix, by hand
 
 1. Look at the points for Safari, Firefox and the phone in the reports of rounds 8 and 9, then push.
