@@ -172,10 +172,67 @@ Not tested: Safari, Firefox, a real phone, a screen reader.
 
 Not tested: Safari, Firefox, a real phone, a screen reader.
 
+## Changes, round 8 (`changes-08.md`, 2026-12-26): the mint window
+
+Four commits: colours and pictures, the window, the animations, the checks.
+
+**Colours and pictures**
+- All values as in the table. `--ni-dark` and `--ni-mint` are the two fixed colours, ink and paper trade them in the dark version.
+- The 13 pictures that move are now in `src/pictures/` and stand in the HTML (`Picture.astro`), each with pattern ids of its own. Their moving parts have names (`leaf`, `yours`, `system`, `sign` ...), so nothing is found by its size.
+- Share picture and icons were recoloured pixel by pixel to exactly two colours. The letters on the share picture therefore have hard edges too.
+- Three tiles and `favicon.svg` carry a signed origin note (C2PA) from the tool that delivered them. It is not copied into the HTML, and after the recolouring its signature no longer matches the files.
+
+**The window**
+- Limits: it scrolls inside from 720 wide and 500 high. They stand in `site.css` and in `src/lib/view.ts`.
+- The place in the window is kept in the history entry (`history.state`), for reload, back and forward.
+- Keys pressed outside the content are answered by a small script, because browsers only scroll what was clicked.
+
+**The animations**: `src/scripts/pictures.ts`; menu in `window.ts`, light and dark in `Page.astro` and `states.css`. Switches: `src/config/motion.ts`.
+
+**My choices, and what differs from the sketch**
+- The window is centred exactly above 1280 (2px off in the sketch).
+- The space below the window (58px) is as in the sketch, where the bar was. On a phone the pattern below is 16px in place of 60px: that room was only for the bar.
+- From 720 to 799 wide the mark stands without the name: the name broke into two lines there.
+- Up to 359 wide the mark is hidden, as in the sketch. On the other pages "Front page" above the title still leads back.
+- The 44px headings also apply to the titles of Related work, Essays and Imprint, which always shared one rule. The footer follows the new 48px edge (56px in the sketch).
+- The text strips in claim 5 grow if their text ever needs more room, in place of a fixed height.
+- The door opens when most of it is in view. That is on loading, except on small phones, where it is further down.
+- Claim 5 plays panel by panel wherever the panels are stacked (up to 1040 wide), not only on a phone. A picture also counts as in view when it fills half the screen, or on low screens some would never play.
+- The header blinks on all four pages. The new part is marked at once and blinks from there.
+- With reduced motion a click on a picture does nothing and there is no crosshair. In the sketch the door still jumped.
+- "open the door" in claim 4 is in the HTML, hidden, also from screen readers.
+- The window has no name and no tab stop of its own ("Page content" in the sketch): that would be new text, and Tab would skip the header.
+- Keys scroll at once, without gliding.
+- Printed pages are always dark on light.
+
+**Checks changed because the rule changed** (`scripts/check.mjs`)
+
+| Check | Change |
+|---|---|
+| Light and dark | New paper colours; it waits for the raster to finish |
+| Mark in the header | Inverted field in place of the bar; a 3px line under the pointer; at once after a click the part has to be marked, the field is read after the blink |
+| Links to the portfolio | Two, header and last line |
+| Keyboard and rings, arriving at an entry | Measured in the window, not the document |
+| Sideways scrolling | Also inside the window, and at 1920, 1040, 768 too |
+| Tap targets | Links hidden at a width are left out |
+| Text alternatives | Drawings in the HTML are checked too |
+| All | Run with visible scrollbars, because the window's takes 19px |
+
+**New checks**: old colours; window size, centring, 844 by 390, print; anchors with and without scripts; keys, wheel, reload, back, forward; and `scripts/check-motion.mjs`: every picture moves at 1280 and 390, ends exactly as with reduced motion, and each of the ten switches alone. It builds each case into a temporary folder and never touches `motion.ts`. `npm run check` runs both.
+
+| Check | Result |
+|---|---|
+| Build, type check, `npm run check` | Pass |
+| Visible text against the version before, all four pages | Same, plus the header link |
+| Planted faults (old colour, 1400 wide, wrong `#top`, broken key) | All reported |
+| Four pages at 1280 and 390, light and dark, front page at 1920, by eye | Pass |
+| WebKit, the engine of Safari, by a separate script: scrolling, anchors, reload, back, all animations, door, menu, raster | Pass, after one fix: at an address with an anchor a reload went back to the anchor |
+
+Not tested: Firefox (the copy on this Mac does not start: "Could not find profile folder"), Safari itself, a real phone, a screen reader. With scripts off the keys scroll the window only after a click into it.
+
 ## For Felix, by hand
 
-1. Publish the probe's new build first, then push this.
-2. Look at the Lab part in the browser, light and dark, and once on a phone.
-3. Read the four pages in the browser, light and dark, and once on a phone.
-4. Try the Open Library links again in a day or two, then put the two back or choose other addresses.
-5. Have the imprint text checked if you want legal certainty. It is used as given.
+1. Look at the points for Safari, Firefox and the phone in the report of round 8, then push.
+2. Paste the address into a messenger after the push and look at the new share picture. Services keep the old one for a while.
+3. Try the Open Library links again in a day or two, then put the two back or choose other addresses.
+4. Have the imprint text checked if you want legal certainty. It is used as given.

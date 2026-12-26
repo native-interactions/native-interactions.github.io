@@ -123,8 +123,8 @@ if (moves('doorCrosshair') && !calm.matches) {
 
 /* Claims 1 and 3: each of your steps takes a beat, the system does its own at once */
 
-const walk = (svg: SVGSVGElement): Play => async () => {
-  const person = $('.person', svg), yours = $$('.yours', svg), system = $$('.system', svg);
+const walk = (frame: Element): Play => async () => {
+  const person = $('.person', frame), yours = $$('.yours', frame), system = $$('.system', frame);
   hide(...yours, ...system);
   await wait(250);
   for (const step of yours) {
@@ -137,7 +137,7 @@ const walk = (svg: SVGSVGElement): Play => async () => {
   for (const step of system) { show(step); await wait(35); }
 };
 for (const [name, claim] of [['claim1', '#for-someone'], ['claim3', '#translation-load']] as const) {
-  if (moves(name) && !calm.matches) for (const svg of $$<SVGSVGElement>(`${claim} .frame svg`)) picture(svg, walk(svg));
+  if (moves(name) && !calm.matches) for (const frame of $$(`${claim} .frame`)) picture(frame, walk(frame));
 }
 
 /* Claim 2: the bubble speaks, the arrow is drawn, the pencil straightens a crooked line. A sign is drawn on a 12 by 12 grid */

@@ -13,12 +13,31 @@ const check = (name, bad) => {
 
 const server = await preview({ root: '.', server: { port: 4399 }, logLevel: 'error' });
 const origin = `http://localhost:${server.port}`;
-const browser = await chromium.launch({ channel: 'chrome' });
+const browser = await chromium.launch({ channel: 'chrome', ignoreDefaultArgs: ['--hide-scrollbars'] }); // the window's scrollbar takes room
 
 const html = Object.fromEntries(PAGES.map((p) => [p, readFileSync(`dist${p}index.html`, 'utf8')]));
 const outputs = readdirSync('dist', { recursive: true }).filter((f) => /\.(html|css|js)$/.test(f));
 check('no review marks or working labels in the output', outputs.flatMap((f) =>
   (readFileSync(`dist/${f}`, 'utf8').match(/[✓☑◇○]|\[proposal\]|research-base|page-copy|build-handoff/gi) ?? []).map((m) => `${f}: ${m}`)));
+
+// colours: only the two of the site and the tones between; the thumbnail of Probe 1 keeps its own
+const old = readdirSync('dist', { recursive: true }).filter((f) => /\.(html|css|js|svg)$/.test(f)).flatMap((f) => {
+  const own = f.endsWith('lab-thumb-probe-1.svg') ? /(?:#|%23)(?:fff|111|ffffff|111111)(?![0-9a-f])/gi : /(?:#|%23)(?:fff|111|ffffff|111111|0f1f1a|dfeedd)(?![0-9a-f])/gi;
+  return [...new Set(readFileSync(`dist/${f}`, 'utf8').match(own) ?? [])].map((c) => `${f}: ${c}`);
+});
+const pixels = await browser.newPage();
+await pixels.goto(origin);
+for (const file of ['share-1200x630.png', 'favicon-32.png', 'apple-touch-icon.png']) {
+  const colours = await pixels.evaluate(async (src) => {
+    const image = new Image(); image.src = src; await image.decode();
+    const canvas = new OffscreenCanvas(image.width, image.height), pen = canvas.getContext('2d');
+    pen.drawImage(image, 0, 0);
+    return [...new Set(new Uint32Array(pen.getImageData(0, 0, image.width, image.height).data.buffer))].map((c) => [c & 255, (c >> 8) & 255, (c >> 16) & 255].join()).sort();
+  }, `/${file}`);
+  if (`${colours}` !== '18,32,27,240,245,239') old.push(`${file}: ${colours.slice(0, 5)}`);
+}
+await pixels.close();
+check('none of the old colours in pages, styles and pictures', old);
 
 const requests = [], structure = [], links = [], reflow = [], contrast = [], targets = [], focus = [], alts = [], tabs = [];
 const ids = {};
@@ -41,12 +60,14 @@ await Promise.all(PAGES.map(async (path) => {
       return out ? !(a.target === '_blank' && a.rel === 'noopener noreferrer' && says) : a.hasAttribute('target') || a.hasAttribute('rel') || says;
     }).map((a) => a.getAttribute('href')),
     noAlt: [...document.images].filter((i) => !i.hasAttribute('alt') || !i.complete || !i.naturalWidth).map((i) => i.src),
+    noName: [...document.querySelectorAll('svg')].filter((s) => s.getAttribute('aria-hidden') !== 'true' && !(s.getAttribute('role') === 'img' && s.getAttribute('aria-label'))).length,
     title: document.title, description: document.querySelector('meta[name=description]')?.getAttribute('content'),
   }));
   ids[path] = facts.ids;
   links.push(...facts.hrefs.map((href) => [path, href]));
   tabs.push(...facts.tabs.map((href) => `${path}: ${href}`));
   alts.push(...facts.noAlt.map((src) => `${path}: ${src}`));
+  if (facts.noName) alts.push(`${path}: ${facts.noName} drawings in the page without a text alternative or a mark`);
   if (facts.levels.filter((l) => l === 1).length !== 1 || facts.levels[0] !== 1) structure.push(`${path}: not exactly one h1, first`);
   facts.levels.forEach((l, i) => { if (i && l > facts.levels[i - 1] + 1) structure.push(`${path}: h${facts.levels[i - 1]} is followed by h${l}`); });
   if (new Set(facts.ids).size !== facts.ids.length) structure.push(`${path}: an id is used twice`);
@@ -78,25 +99,28 @@ await Promise.all(PAGES.map(async (path) => {
   await page.evaluate(() => { delete document.documentElement.dataset.theme; });
 
   // keyboard: every link and the switch can be reached and shows a 2px ring
-  await page.evaluate(() => scrollTo(0, 0));
+  await page.evaluate(() => { document.querySelector('.view').scrollTop = 0; });
   for (let i = 0; i < facts.hrefs.length + 1; i++) {
     await page.keyboard.press('Tab');
     const seen = await page.evaluate(() => {
       const a = document.activeElement, s = getComputedStyle(a, a.matches('.entry h3 a') ? '::after' : null), r = a.getBoundingClientRect();
-      const top = document.querySelector('.top').getBoundingClientRect().bottom;
-      return { index: [...document.querySelectorAll('a, button')].indexOf(a), ring: `${s.outlineStyle} ${s.outlineWidth}`, hidden: !a.closest('.top') && r.bottom <= top, text: a.textContent.trim() };
+      const view = document.querySelector('.view').getBoundingClientRect();
+      return { index: [...document.querySelectorAll('a, button')].indexOf(a), ring: `${s.outlineStyle} ${s.outlineWidth}`, hidden: !a.closest('.top') && (r.bottom <= view.top || r.top >= view.bottom), text: a.textContent.trim() };
     });
     if (seen.index !== i || seen.ring !== 'solid 2px' || seen.hidden) focus.push(`${path}: ${JSON.stringify(seen)}, expected number ${i}`);
   }
 
-  for (const width of [1280, 390, 360, 320]) {
+  for (const width of [1920, 1280, 1040, 768, 390, 360, 320]) {
     await page.setViewportSize({ width, height: 900 });
-    const seen = await page.evaluate(() => ({
-      wide: document.documentElement.scrollWidth,
-      out: [...document.querySelectorAll('main *, header *, footer *')].filter((e) => !e.closest('svg, .name, .sr') && e.getBoundingClientRect().right > innerWidth + 0.5).map((e) => `${e.tagName}.${e.className}`),
-      small: [...document.querySelectorAll('a, button')].filter((a) => !a.closest('.facts')).map((a) => [a.textContent.trim(), a.getBoundingClientRect()]).filter(([, r]) => r.width < 24 || r.height < 24).map(([t, r]) => `${t} ${r.width.toFixed()}x${r.height.toFixed(1)}`),
-    }));
-    if (seen.wide > width || seen.out.length) reflow.push(`${path} at ${width}: page is ${seen.wide} wide ${seen.out.slice(0, 5)}`);
+    const seen = await page.evaluate(() => {
+      const view = document.querySelector('.view'), edge = view.getBoundingClientRect().left + view.clientLeft + view.clientWidth;
+      return {
+      wide: document.documentElement.scrollWidth, inside: view.scrollWidth - view.clientWidth,
+      out: [...document.querySelectorAll('.view *, .top *')].filter((e) => !e.closest('svg, .name, .sr') && e.getBoundingClientRect().right > (e.closest('.top') ? document.querySelector('.top').getBoundingClientRect().right - 3 : edge) + 0.5).map((e) => `${e.tagName}.${e.className}`),
+      small: [...document.querySelectorAll('a, button')].filter((a) => !a.closest('.facts') && a.getClientRects().length).map((a) => [a.textContent.trim(), a.getBoundingClientRect()]).filter(([, r]) => r.width < 24 || r.height < 24).map(([t, r]) => `${t} ${r.width.toFixed()}x${r.height.toFixed(1)}`),
+      };
+    });
+    if (seen.wide > width || seen.inside > 0 || seen.out.length) reflow.push(`${path} at ${width}: page is ${seen.wide} wide, content ${seen.inside} too wide ${seen.out.slice(0, 5)}`);
     targets.push(...seen.small.map((t) => `${path} at ${width}: ${t}`));
   }
   await page.close();
@@ -113,30 +137,30 @@ check('outside links, and only those, open in a new tab and say so', tabs);
 // the site's own host: the one address allowed there is Probe 1, which is another site under it
 const PROBE = 'https://native-interactions.github.io/probe1-steering/';
 check('the only link to native-interactions.github.io is Probe 1', links.filter(([, href]) => /^(https?:)?\/\/native-interactions\.github\.io/i.test(href) && href !== PROBE).map(([from, href]) => `${from}: ${href}`));
-check('one link to the portfolio per page, on the name in the last line', PAGES.flatMap((p) => {
+check('two links to the portfolio per page, in the header and on the name in the last line', PAGES.flatMap((p) => {
   const all = html[p].match(/portfolio\.kalkuhl\.net/g)?.length ?? 0;
-  return all === 1 && /class="wrap end"[^>]*><span>© 2026 <a href="https:\/\/portfolio\.kalkuhl\.net"[^>]*>Felix Kalkuhl</.test(html[p]) ? [] : [`${p}: ${all}`];
+  return all === 2 && /<a class="by" href="https:\/\/portfolio\.kalkuhl\.net"[^>]*>by Felix Kalkuhl</.test(html[p]) && /class="wrap end"[^>]*><span>© 2026 <a href="https:\/\/portfolio\.kalkuhl\.net"[^>]*>Felix Kalkuhl</.test(html[p]) ? [] : [`${p}: ${all}`];
 }));
 check('contrast is at least 4.5 to 1, light and dark', contrast);
 check('keyboard reaches every link and the switch in order, with a visible ring', focus);
-check('no sideways scrolling at 1280, 390, 360 and 320', reflow);
+check('no sideways scrolling at 1920, 1280, 1040, 768, 390, 360 and 320', reflow);
 check('tap targets are at least 24 by 24', targets);
 
-// top row: after a click, a tap or Enter exactly one label is marked, and stays marked when the scroll ends
+// header: after a click, a tap or Enter exactly one label is marked, and stays marked when the scroll ends
 const marks = [];
 await Promise.all([['mouse', 1280, 900], ['mouse', 1280, 1700], ['keys', 1280, 900], ['touch', 390, 844], ['touch', 390, 1400]].map(async ([how, width, height]) => {
   const touch = how === 'touch';
   const context = await browser.newContext({ viewport: { width, height }, hasTouch: touch, isMobile: touch });
   const page = await context.newPage();
   await page.goto(origin, { waitUntil: 'networkidle' });
-  const look = () => page.evaluate(() => [...document.querySelectorAll('.top a, .top button')].filter((e) => !e.hidden).map((e) => {
-    const s = getComputedStyle(e);
-    return { name: e.dataset.label, now: e.hasAttribute('aria-current'), bar: s.boxShadow !== 'none', line: s.textDecorationLine !== 'none', ring: s.outlineStyle !== 'none' };
+  const look = () => page.evaluate(() => [...document.querySelectorAll('.top a:not(.by), .top button')].filter((e) => !e.hidden).map((e) => {
+    const s = getComputedStyle(e), body = getComputedStyle(document.body);
+    return { name: e.dataset.label, now: e.hasAttribute('aria-current'), field: s.backgroundColor === body.color && s.color === body.backgroundColor, line: s.textDecorationLine !== 'none', ring: s.outlineStyle !== 'none' };
   }));
-  const see = async (when, want) => {
+  const see = async (when, want, { blinks = false, under } = {}) => {
     for (const e of await look()) {
       const on = e.name === want;
-      if (e.now !== on || e.bar !== on || e.line || e.ring) marks.push(`${how} ${width}x${height}, ${when}: ${JSON.stringify(e)}`);
+      if (e.now !== on || (!(blinks && on) && e.field !== on) || e.line !== (!!under && e.name === under) || e.ring) marks.push(`${how} ${width}x${height}, ${when}: ${JSON.stringify(e)}`);
     }
   };
   for (const name of ['Lab', 'Theory', 'Essays', 'Related work', 'Essays', 'Lab', 'Essays']) {
@@ -147,26 +171,27 @@ await Promise.all([['mouse', 1280, 900], ['mouse', 1280, 1700], ['keys', 1280, 9
       await page.keyboard.press('Shift'); // the last input is a key, so focus shows its ring
       await link.focus();
       if (!(await look()).find((e) => e.name === name).ring) marks.push(`keys: no ring on ${name}`);
-      await page.keyboard.press('Enter'); // the jump moves the focus on to the part, so the ring goes
+      await page.keyboard.press('Enter');
+      await page.waitForFunction(() => document.activeElement === document.body); // after the blink the jump moves the focus on to the part, so the ring goes
     }
-    await see(`${name}, at once`, name);
-    await page.waitForTimeout(300);
+    await see(`${name}, at once`, name, { blinks: true });
+    await page.waitForTimeout(500);
     await see(`${name}, later`, name);
   }
-  // pointer over a label that is not the current one: ink colour, no line
+  // pointer over a label that is not the current one: ink colour, a 3px line
   if (how === 'mouse') {
     await page.locator('.nv[data-label=Theory]').hover();
-    await see('pointer over Theory', 'Essays');
-    const [text, ink] = await page.evaluate(() => ['.nv[data-label=Theory]', 'body'].map((q) => getComputedStyle(document.querySelector(q)).color));
-    if (text !== ink) marks.push(`pointer over Theory: ${text}, not ink`);
-    // scrolling on hands the bar back to the place on the page
+    await see('pointer over Theory', 'Essays', { under: 'Theory' });
+    const [text, ink, line] = await page.evaluate(() => [...['.nv[data-label=Theory]', 'body'].map((q) => getComputedStyle(document.querySelector(q)).color), getComputedStyle(document.querySelector('.nv[data-label=Theory]')).textDecorationThickness]);
+    if (text !== ink || line !== '3px') marks.push(`pointer over Theory: ${text}, not ink, or line ${line}`);
+    // scrolling on hands the mark back to the place on the page
     await page.mouse.wheel(0, -20000);
     await page.waitForTimeout(300);
-    await see('scrolled to the top', height > 1000 ? 'Theory' : null); // a tall window already shows Theory
+    await see('scrolled to the top', height > 1000 ? 'Theory' : null, { under: height > 1000 ? null : 'Theory' }); // a tall window already shows Theory
   }
   await context.close();
 }));
-check('top row marks one label at a time, by mouse, keys and touch', marks);
+check('the header marks one label at a time, by mouse, keys and touch', marks);
 const loose = await (async () => {
   const page = await browser.newPage();
   await page.goto(origin);
@@ -186,7 +211,7 @@ check('pointer rules apply only to a real pointer', loose);
 const theme = [];
 await Promise.all(['light', 'dark'].flatMap((device) => PAGES.map(async (path) => {
   const chosen = device === 'dark' ? 'light' : 'dark';
-  const paper = { light: 'rgb(255, 255, 255)', dark: 'rgb(17, 17, 17)' };
+  const paper = { light: 'rgb(240, 245, 239)', dark: 'rgb(18, 32, 27)' };
   const context = await browser.newContext({ colorScheme: device });
   await context.addInitScript(() => {
     window.seen = [];
@@ -206,12 +231,13 @@ await Promise.all(['light', 'dark'].flatMap((device) => PAGES.map(async (path) =
   };
   await page.goto(origin + path);
   await see('first visit', device, '');
-  await page.locator('.theme').click();
+  const press = async (version) => { await page.locator('.theme').click(); await page.waitForFunction((v) => document.documentElement.dataset.theme === v, version); await page.waitForTimeout(600); }; // the raster takes half a second
+  await press(chosen);
   await see('switched', chosen);
   await page.reload();
   await see('reloaded', chosen);
   for (const next of PAGES) { await page.goto(origin + next); await see(`then ${next}`, chosen); }
-  await page.locator('.theme').click();
+  await press(device);
   await see('switched back', device);
   await context.close();
 })));
@@ -262,7 +288,7 @@ check('the three rows under Related work lead where the same name under "Builds 
   const same = ([name, href]) => { const twins = [...document.querySelectorAll('.builds a')].filter((a) => a.textContent === name); return twins.length > 0 && twins.every((a) => a.getAttribute('href') === href); };
   return own.length === 3 ? own.filter((o) => !same(o)).map(String) : [`${own.length} rows`];
 }));
-// arriving from the front page: the entry is clear of the top row and carries the line, alone
+// arriving from the front page: the entry is clear of the header and carries the line, alone
 const arrive = [];
 await Promise.all([1280, 390, 320].flatMap((width) => [0, 1, 2].map(async (i) => {
   const page = await browser.newPage({ viewport: { width, height: 900 } });
@@ -273,12 +299,12 @@ await Promise.all([1280, 390, 320].flatMap((width) => [0, 1, 2].map(async (i) =>
   const got = await page.evaluate(() => {
     const entry = document.querySelector('.entry:target'), r = entry.getBoundingClientRect();
     const lines = [...document.querySelectorAll('.entry')].filter((e) => getComputedStyle(e, '::before').borderLeftWidth === '3px' && getComputedStyle(e, '::before').content !== 'none');
-    return { hash: location.hash === `#${entry.id}`, air: r.top - document.querySelector('.top').getBoundingClientRect().bottom, below: r.bottom <= innerHeight, line: lines.length === 1 && lines[0] === entry };
+    return { hash: location.hash === `#${entry.id}`, air: r.top - document.querySelector('.top').getBoundingClientRect().bottom, below: r.bottom <= Math.min(innerHeight, document.querySelector('.view').getBoundingClientRect().bottom), line: lines.length === 1 && lines[0] === entry };
   });
   if (!got.hash || got.air < 8 || got.air > 60 || !got.below || !got.line) arrive.push(`${width}, row ${i + 1}: ${JSON.stringify(got)}`);
   await page.close();
 })));
-check('arriving at an entry: clear of the top row and marked with the line', arrive);
+check('arriving at an entry: clear of the header and marked with the line', arrive);
 const titles = await context.newPage();
 await titles.goto(`${origin}/related-work/`);
 const linked = await titles.evaluate(() => [...document.querySelectorAll('.entry')].map((e) => ({ id: e.id, title: e.querySelector('h3 a')?.getAttribute('href'), author: e.querySelector('.who a')?.getAttribute('href') })));
@@ -319,6 +345,100 @@ await Promise.all([1280, 390].map(async (width) => {
 check('a click anywhere in a row opens its source, an author link its own', rows);
 check('no link inside a link', PAGES.filter((p) => /<a\b(?:(?!<\/a>)[\s\S])*<a\b/.test(html[p])));
 check('in a row the title comes before the names', await titles.evaluate(() => [...document.querySelectorAll('.entry')].filter((e) => e.querySelector('h3 a') && e.querySelector('a') !== e.querySelector('h3 a')).map((e) => e.id)));
+
+// The window
+const frames = [], place = [], keys = [];
+await Promise.all(PAGES.map(async (path) => {
+  const page = await browser.newPage();
+  for (const [width, height] of [[1920, 1080], [1400, 900], [1280, 800], [720, 500], [719, 900], [844, 390], [390, 844]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto(origin + path);
+    const inside = width >= 720 && height >= 500;
+    const got = await page.evaluate(() => {
+      const box = document.querySelector('.window').getBoundingClientRect(), view = document.querySelector('.view'), head = document.querySelector('.top');
+      view.scrollTop = 300; scrollTo(0, 300);
+      return { left: box.left, right: innerWidth - box.right, width: box.width, view: view.scrollTop, page: scrollY, head: head.getBoundingClientRect().top, y: box.top, pattern: getComputedStyle(document.body, '::before').position };
+    });
+    const at = `${path} at ${width}x${height}: ${JSON.stringify(got)}`;
+    if (got.width > 1280 || (width === 1920 && (got.width !== 1280 || got.left !== got.right))) frames.push(at);
+    if (inside ? got.view !== 300 || got.page !== 0 || got.head !== 28 : got.view !== 0 || got.page !== 300 || got.head !== 0) frames.push(at);
+    if (got.pattern !== 'fixed') frames.push(at);
+  }
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.emulateMedia({ media: 'print' });
+  const print = await page.evaluate(() => { const view = document.querySelector('.view'); return { cut: view.scrollHeight - view.clientHeight, all: document.documentElement.scrollHeight >= view.scrollHeight, head: getComputedStyle(document.querySelector('.top')).display, line: getComputedStyle(view).borderTopWidth + getComputedStyle(view).borderLeftWidth }; });
+  if (print.cut > 1 || !print.all || print.head !== 'none' || print.line !== '0px0px') frames.push(`${path} printed: ${JSON.stringify(print)}`);
+  await page.close();
+}));
+check('the window: at most 1280 wide, centred at 1920, scrolls inside; at 844 by 390 and on a phone the page scrolls; printed whole', frames);
+
+await Promise.all([true, false].flatMap((javaScriptEnabled) => [[1280, 800], [390, 844], [844, 390]].map(async ([width, height]) => {
+  const own = await browser.newContext({ javaScriptEnabled, viewport: { width, height }, reducedMotion: 'reduce' });
+  const page = await own.newPage();
+  for (const target of ['/#theory', '/#games', '/#essays', '/related-work/#direct-manipulation', '/related-work/#measures', '/essays/#ludic-logics', '/imprint/#your-data']) {
+    await page.goto(origin + target);
+    await page.waitForTimeout(150);
+    const id = target.split('#')[1], [view, head, box] = await Promise.all(['.view', '.top', `[id="${id}"]`].map((q) => page.locator(q).boundingBox()));
+    const end = await page.locator('.foot').boundingBox(); // at the very end of a page a part cannot reach the top
+    const air = box.y - (head.y + head.height), last = end.y + end.height <= Math.max(height, view.y + view.height) + 20;
+    if (air < -4 || (air > 60 && !last) || box.y > height - 60) place.push(`${target} at ${width}x${height}, scripts ${javaScriptEnabled}: ${air.toFixed()} below the header`);
+  }
+  await page.goto(`${origin}/#lab`);
+  await page.locator('.end > a').click();
+  await page.waitForTimeout(150);
+  const first = (await page.locator('.opening').boundingBox()).y - (await page.locator('.top').boundingBox()).height;
+  if (first < 0 || first > 40) place.push(`Back to the top at ${width}x${height}, scripts ${javaScriptEnabled}: ${first}`);
+  await own.close();
+})));
+check('anchors and "Back to the top" land inside the window, with and without scripts', place);
+
+await Promise.all(PAGES.map(async (path) => {
+  const own = await browser.newContext({ viewport: { width: 1280, height: 520 } });
+  const page = await own.newPage();
+  const y = () => page.evaluate(() => Math.round(document.querySelector('.view').scrollTop));
+  await page.goto(origin + path);
+  const end = await page.evaluate(() => { const view = document.querySelector('.view'); return view.scrollHeight - view.clientHeight; });
+  let was = 0;
+  for (const [key, good] of [['ArrowDown', (now) => now > was], ['ArrowUp', (now) => now < was], ['Space', (now) => now > was + 50], ['Shift+Space', (now) => now < was], ['PageDown', (now) => now > was + 50], ['PageUp', (now) => now < was], ['End', (now) => Math.abs(now - end) < 2], ['Home', (now) => now === 0]]) {
+    await page.keyboard.press(key);
+    await page.waitForTimeout(80);
+    const now = await y();
+    if (!good(now)) keys.push(`${path} ${key}: from ${was} to ${now}, the end is ${end}`);
+    was = now;
+  }
+  await page.mouse.move(8, 300);
+  await page.mouse.wheel(0, 120);
+  await page.waitForTimeout(150);
+  if (await y() !== 120) keys.push(`${path} wheel over the pattern: ${await y()}`);
+  await page.waitForTimeout(500);
+  await page.reload();
+  await page.waitForTimeout(200);
+  if (await y() !== 120) keys.push(`${path} reloaded: ${await y()}, not 120`);
+  await page.locator('.foot a[href="/imprint/"]').click();
+  await page.waitForURL('**/imprint/');
+  if (path !== '/imprint/') {
+    await page.goBack();
+    await page.waitForTimeout(300);
+    if (await y() < 120) keys.push(`${path} back: ${await y()}, not the place before the click`);
+  }
+  await own.close();
+}));
+// an anchor in the address must not win over the place someone was at
+await (async () => {
+  const own = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' }), page = await own.newPage();
+  const y = () => page.evaluate(() => Math.round(document.querySelector('.view').scrollTop));
+  const go = async (act) => { await act(); await page.waitForTimeout(600); return y(); };
+  await page.goto(origin);
+  const start = await go(() => page.evaluate(() => { document.querySelector('.view').scrollTop = 700; }));
+  await go(() => page.locator('.nv[data-label=Lab]').click());
+  const near = await go(() => page.evaluate(() => { document.querySelector('.view').scrollTop -= 900; }));
+  for (const [what, act, want] of [['reload at #lab', () => page.reload(), near], ['back', () => page.goBack(), start], ['forward', () => page.goForward(), near]]) {
+    const now = await go(act);
+    if (now !== want) keys.push(`${what}: ${now}, not ${want}`);
+  }
+  await own.close();
+})();
+check('keys and wheel scroll right after loading; reload, back and forward keep the place', keys);
 
 await browser.close();
 await server.stop();
