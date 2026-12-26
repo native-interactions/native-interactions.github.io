@@ -26,13 +26,17 @@ const old = readdirSync('dist', { recursive: true }).filter((f) => /\.(html|css|
 const pixels = await browser.newPage();
 await pixels.goto(origin);
 for (const file of ['share-1200x630.png', 'favicon-32.png', 'apple-touch-icon.png']) {
-  const colours = await pixels.evaluate(async (src) => {
+  const { size, colours } = await pixels.evaluate(async (src) => {
     const image = new Image(); image.src = src; await image.decode();
     const canvas = new OffscreenCanvas(image.width, image.height), pen = canvas.getContext('2d');
     pen.drawImage(image, 0, 0);
-    return [...new Set(new Uint32Array(pen.getImageData(0, 0, image.width, image.height).data.buffer))].map((c) => [c & 255, (c >> 8) & 255, (c >> 16) & 255].join()).sort();
+    return { size: `${image.width}x${image.height}`, colours: [...new Set(new Uint32Array(pen.getImageData(0, 0, image.width, image.height).data.buffer))].map((c) => [c & 255, (c >> 8) & 255, (c >> 16) & 255].join()).sort() };
   }, `/${file}`);
-  if (`${colours}` !== '18,32,27,240,245,239') old.push(`${file}: ${colours.slice(0, 5)}`);
+  // the share picture has soft letter edges and the grey-green dots of the pattern on purpose: its size, no #111, no #fff
+  if (file.startsWith('share')) {
+    const bad = colours.filter((c) => c === '17,17,17' || c === '255,255,255');
+    if (size !== '1200x630' || bad.length) old.push(`${file}: ${size} ${bad}`);
+  } else if (`${colours}` !== '18,32,27,240,245,239') old.push(`${file}: ${colours.slice(0, 5)}`);
 }
 await pixels.close();
 check('none of the old colours in pages, styles and pictures', old);
