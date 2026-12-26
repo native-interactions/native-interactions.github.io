@@ -175,7 +175,7 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
 .entry h3 a { display: inline-block; text-decoration: none; }
 /* arriving at an entry: this adds air above it; a line marks the entry */
 .entry, .groups section { scroll-margin-top: 12px; }
-.entry:target::before { content: ""; position: absolute; inset: 0 auto 0 -14px; border-left: var(--ni-rule); }
+.entry:target::before, .second :is(.entry, .group)[data-hit]::before { content: ""; position: absolute; inset: 0 auto 0 -14px; border-left: var(--ni-rule); }
 /* the title's link covers the whole row; the author links sit above it */
 .entry h3 a::after { content: ""; position: absolute; inset: 0; }
 .entry .who a { position: relative; z-index: 1; }
@@ -282,17 +282,30 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
   .window { display: flex; flex-direction: column; height: 100%; box-shadow: 8px 8px 0 var(--ni-drop); }
   .top { position: static; flex: none; }
   .view { flex: 1; min-height: 0; overflow: auto; }
-  .view::-webkit-scrollbar { width: 19px; }
-  .view::-webkit-scrollbar-track { border-left: var(--ni-rule); background: var(--ni-track); }
-  .view::-webkit-scrollbar-thumb { border: var(--ni-rule); border-right: 0; background: var(--ni-paper); }
+  :is(.view, .second .page)::-webkit-scrollbar { width: 19px; }
+  :is(.view, .second .page)::-webkit-scrollbar-track { border-left: var(--ni-rule); background: var(--ni-track); }
+  :is(.view, .second .page)::-webkit-scrollbar-thumb { border: var(--ni-rule); border-right: 0; background: var(--ni-paper); }
 }
 /* only without the rules above: in Chrome this one would switch them off */
-@supports not selector(::-webkit-scrollbar) { .view { scrollbar-color: var(--ni-ink) var(--ni-paper); } }
+@supports not selector(::-webkit-scrollbar) { .view, .second .page { scrollbar-color: var(--ni-ink) var(--ni-paper); } }
+
+/* The second window, src/scripts/second.ts: beside the text of the front page, moved by its bar */
+.second { position: fixed; z-index: 3; display: flex; flex-direction: column; width: min(860px, 100vw - 120px); height: min(600px, 100dvh - 110px); border: var(--ni-rule); background: var(--ni-paper); box-shadow: 8px 8px 0 var(--ni-drop); }
+.second[hidden] { display: none; }
+.grip { position: relative; flex: none; display: flex; align-items: center; justify-content: center; height: 44px; border-bottom: var(--ni-rule); cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none;
+  background: repeating-linear-gradient(var(--ni-ink) 0 2px, var(--ni-paper) 2px 6px) 0 6px / 100% 32px no-repeat, var(--ni-paper); }
+.grip:active { cursor: grabbing; }
+.grip b { padding: 0 14px; background: var(--ni-paper); font: 400 18px/32px var(--ni-font-label); }
+.shut { position: absolute; left: 14px; top: 6px; display: grid; place-items: center; width: 46px; height: 32px; padding: 0; border: 0; border-radius: 0; background: var(--ni-paper); color: var(--ni-ink); cursor: pointer; }
+.second .page { position: relative; flex: 1; min-height: 0; overflow: auto; gap: 32px; padding: 32px 36px 40px; }
+.second .page h1 { font-size: 36px; }
+.second .group { position: relative; } /* for the line at the series it opens at */
+body:has(> .second:not([hidden])) .top { background: var(--ni-paper); } /* the main window is behind: no stripes */
 
 /* on paper: the text, without the window */
 @media print {
   body { padding: 0; }
-  body::before, .top { display: none; }
+  body::before, .top, .second { display: none; }
   .window { box-shadow: none; }
   .view { border: 0; }
   .bar i, .blk { print-color-adjust: exact; } /* their fill carries the meaning */

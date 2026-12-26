@@ -9,4 +9,5 @@ export const motion = {
   claim5: true, // the three game pictures: typing, picking a verb, pointing
   menuBlink: true, // a chosen part in the header blinks twice
   themeDissolve: true, // light and dark change through a pixel raster
+  secondWindow: true, // Related work and Essays open in a window beside the text; off: every link opens the page
 };

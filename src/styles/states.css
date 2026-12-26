@@ -15,7 +15,12 @@ footer a:focus-visible { outline-color: var(--ni-mint); } /* the footer is dark 
 .nv.blink { background: var(--ni-ink); color: var(--ni-paper); }
 .nv[aria-current].blink { background: var(--ni-paper); color: var(--ni-ink); }
 /* the ring stays on the label's own field, clear of the stripes */
-.top a:focus-visible, .top button:focus-visible { outline-color: currentColor; outline-offset: -4px; }
+.top a:focus-visible, .top button:focus-visible, .shut:focus-visible { outline-color: currentColor; outline-offset: -4px; }
+
+/* the second window: its close button swaps the two colours; an entry it opens at shows the line, not a ring */
+.shut:focus-visible { background: var(--ni-ink); color: var(--ni-paper); }
+.second .page:focus-visible { outline: 2px solid var(--ni-ink); outline-offset: -6px; }
+.second [data-hit]:focus-visible { outline: none; }
 
 /* link in a sentence: always underlined, thicker under the pointer */
 .tx { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
@@ -33,6 +38,7 @@ footer a:focus-visible { outline-color: var(--ni-mint); } /* the footer is dark 
   .btn:hover { background: var(--ni-paper); color: var(--ni-ink); }
   .more:hover { background: var(--ni-ink); color: var(--ni-paper); }
   .nv:not([aria-current]):hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+  .shut:hover { background: var(--ni-ink); color: var(--ni-paper); }
   .by:hover { color: var(--ni-ink); }
   .tx:hover { text-decoration-thickness: 3px; }
   .dp:hover .l, .row:hover .t, .entry h3 a:hover, .back:hover, .jump a:hover { text-decoration: underline; text-underline-offset: 4px; }

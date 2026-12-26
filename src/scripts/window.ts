@@ -28,7 +28,7 @@ addEventListener('load', () => requestAnimationFrame(() => { if (!moved) place(s
 addEventListener('keydown', (event) => {
   const { key, shiftKey, metaKey } = event;
   const at = event.target as Element;
-  if (!inWindow() || view.contains(at) || event.ctrlKey || event.altKey || (key === ' ' ? at.closest('button') : shiftKey)) return;
+  if (!inWindow() || at.closest('.view, .second') || event.ctrlKey || event.altKey || (key === ' ' ? at.closest('button') : shiftKey)) return;
   const page = view.clientHeight * 0.875, all = view.scrollHeight;
   const ways: Record<string, number> = metaKey
     ? { ArrowUp: -all, ArrowDown: all }
@@ -40,7 +40,7 @@ addEventListener('keydown', (event) => {
 
 // The wheel over the header, the frame and the pattern
 addEventListener('wheel', (event) => {
-  if (inWindow() && !event.ctrlKey && !view.contains(event.target as Element)) view.scrollTop += event.deltaY;
+  if (inWindow() && !event.ctrlKey && !(event.target as Element).closest('.view, .second')) view.scrollTop += event.deltaY;
 }, { passive: true });
 
 // A chosen part in the header blinks twice, then the window jumps there
