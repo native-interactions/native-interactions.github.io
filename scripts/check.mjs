@@ -20,11 +20,9 @@ const outputs = readdirSync('dist', { recursive: true }).filter((f) => /\.(html|
 check('no review marks or working labels in the output', outputs.flatMap((f) =>
   (readFileSync(`dist/${f}`, 'utf8').match(/[✓☑◇○]|\[proposal\]|research-base|page-copy|build-handoff/gi) ?? []).map((m) => `${f}: ${m}`)));
 
-// colours: only the two of the site and the tones between; the thumbnail of Probe 1 keeps its own
-const old = readdirSync('dist', { recursive: true }).filter((f) => /\.(html|css|js|svg)$/.test(f)).flatMap((f) => {
-  const own = f.endsWith('lab-thumb-probe-1.svg') ? /(?:#|%23)(?:fff|111|ffffff|111111)(?![0-9a-f])/gi : /(?:#|%23)(?:fff|111|ffffff|111111|0f1f1a|dfeedd)(?![0-9a-f])/gi;
-  return [...new Set(readFileSync(`dist/${f}`, 'utf8').match(own) ?? [])].map((c) => `${f}: ${c}`);
-});
+// colours: only the two of the site and the tones between
+const old = readdirSync('dist', { recursive: true }).filter((f) => /\.(html|css|js|svg)$/.test(f)).flatMap((f) =>
+  [...new Set(readFileSync(`dist/${f}`, 'utf8').match(/(?:#|%23)(?:fff|111|ffffff|111111|0f1f1a|dfeedd)(?![0-9a-f])/gi) ?? [])].map((c) => `${f}: ${c}`));
 const pixels = await browser.newPage();
 await pixels.goto(origin);
 for (const file of ['share-1200x630.png', 'favicon-32.png', 'apple-touch-icon.png']) {
