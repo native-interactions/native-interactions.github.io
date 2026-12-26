@@ -157,6 +157,7 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
 /* the other pages */
 .page { display: flex; flex-direction: column; gap: 40px; padding: 64px var(--pad); }
 .page > header { display: flex; flex-direction: column; gap: 12px; }
+.page > header .more { align-self: flex-start; margin-top: 12px; }
 .back { align-self: flex-start; text-decoration: none; }
 .tags { display: flex; flex-direction: column; gap: 8px; max-width: 800px; box-sizing: border-box; padding: 16px 20px; border: var(--ni-hairline); color: var(--ni-quiet); }
 .jump { gap: 4px 24px; }

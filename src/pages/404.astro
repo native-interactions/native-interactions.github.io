@@ -1,0 +1,14 @@
+---
+// GitHub Pages shows this at any wrong address, at any depth: every path on it starts with /
+import Page from '../layouts/Page.astro';
+const intro = 'There is nothing at this address. The link may be old or mistyped.';
+---
+<Page title="Page not found. Native Interactions" description={intro} noindex>
+  <main class="page">
+    <header>
+      <h1>Page not found</h1>
+      <p class="body">{intro}</p>
+      <a class="more" href="/">Go to the front page</a>
+    </header>
+  </main>
+</Page>

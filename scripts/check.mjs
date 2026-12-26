@@ -4,6 +4,9 @@ import { preview } from 'astro';
 import { chromium } from 'playwright-core';
 
 const PAGES = ['/', '/related-work/', '/essays/', '/imprint/'];
+const LOST = '/404.html'; // the page of wrong addresses: looked at with the others where it fits
+const LOOKED = [...PAGES, LOST];
+const fileOf = (path) => `dist${path.endsWith('/') ? `${path}index.html` : path}`;
 const fails = [];
 const check = (name, bad) => {
   console.log(`${bad.length ? 'FAIL' : 'ok  '} ${name}`);
@@ -15,7 +18,7 @@ const server = await preview({ root: '.', server: { port: 4399 }, logLevel: 'err
 const origin = `http://localhost:${server.port}`;
 const browser = await chromium.launch({ channel: 'chrome', ignoreDefaultArgs: ['--hide-scrollbars'] }); // the window's scrollbar takes room
 
-const html = Object.fromEntries(PAGES.map((p) => [p, readFileSync(`dist${p}index.html`, 'utf8')]));
+const html = Object.fromEntries(LOOKED.map((p) => [p, readFileSync(fileOf(p), 'utf8')]));
 const outputs = readdirSync('dist', { recursive: true }).filter((f) => /\.(html|css|js)$/.test(f));
 check('no review marks or working labels in the output', outputs.flatMap((f) =>
   (readFileSync(`dist/${f}`, 'utf8').match(/[✓☑◇○]|\[proposal\]|research-base|page-copy|build-handoff/gi) ?? []).map((m) => `${f}: ${m}`)));
@@ -68,6 +71,7 @@ const TONES = {
   '/related-work/': { ink: ['.page > header .body', '.entry > :nth-child(3)', '.back', '.tag'], quiet: ['.tags > span', '.who', '.groups h2 span', '.jump span:first-child'] },
   '/essays/': { ink: ['.page > header .body', '.group > div > .small', '.essay .small', '.px:not(.foot .px)'], quiet: ['.group .note', '.essay .note', '.essay > :first-child'] },
   '/imprint/': { ink: ['.page > header .body', '.back'], quiet: ['.by'] },
+  [LOST]: { ink: ['.page > header .body'], quiet: ['.by'] },
 };
 /** Runs in the page */
 const offTone = (tones) => Object.entries(tones).flatMap(([tone, selectors]) => {
@@ -84,7 +88,7 @@ const offTone = (tones) => Object.entries(tones).flatMap(([tone, selectors]) => 
 const tones = [], requests = [], structure = [], links = [], reflow = [], contrast = [], targets = [], focus = [], alts = [], tabs = [];
 const ids = {};
 
-await Promise.all(PAGES.map(async (path) => {
+await Promise.all(LOOKED.map(async (path) => {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   page.on('request', (r) => { if (!r.url().startsWith(origin) && !r.url().startsWith('data:')) requests.push(`${path}: ${r.url()}`); });
   page.on('response', (r) => { if (r.status() >= 400) requests.push(`${path}: ${r.status()} ${r.url()}`); });
@@ -160,13 +164,13 @@ check('one h1 per page, heading levels, ids, titles', structure);
 check('every picture loads and has a text alternative or is marked decorative', alts);
 check('internal links and anchors resolve', links.filter(([, href]) => !/^(https?:|mailto:)/.test(href)).flatMap(([from, href]) => {
   const url = new URL(href, origin + from), anchor = decodeURIComponent(url.hash.slice(1));
-  return !existsSync(`dist${url.pathname}index.html`) || (anchor && !ids[url.pathname]?.includes(anchor)) ? [`${from}: ${href}`] : [];
+  return !existsSync(fileOf(url.pathname)) || (anchor && !ids[url.pathname]?.includes(anchor)) ? [`${from}: ${href}`] : [];
 }));
 check('outside links, and only those, open in a new tab and say so', tabs);
 // the site's own host: the one address allowed there is Probe 1, which is another site under it
 const PROBE = 'https://native-interactions.github.io/probe1-steering/';
 check('the only link to native-interactions.github.io is Probe 1', links.filter(([, href]) => /^(https?:)?\/\/native-interactions\.github\.io/i.test(href) && href !== PROBE).map(([from, href]) => `${from}: ${href}`));
-check('two links to the portfolio per page, in the header and on the name in the last line', PAGES.flatMap((p) => {
+check('two links to the portfolio per page, in the header and on the name in the last line', LOOKED.flatMap((p) => {
   const all = html[p].match(/portfolio\.kalkuhl\.net/g)?.length ?? 0;
   return all === 2 && /<a class="by" href="https:\/\/portfolio\.kalkuhl\.net"[^>]*>by Felix Kalkuhl</.test(html[p]) && /class="wrap end"[^>]*><span>© 2026 <a href="https:\/\/portfolio\.kalkuhl\.net"[^>]*>Felix Kalkuhl</.test(html[p]) ? [] : [`${p}: ${all}`];
 }));
@@ -239,7 +243,7 @@ check('pointer rules apply only to a real pointer', loose);
 
 // the switch: a first visit follows the device; a choice holds after a reload, on every page and from the first frame
 const theme = [];
-await Promise.all(['light', 'dark'].flatMap((device) => PAGES.map(async (path) => {
+await Promise.all(['light', 'dark'].flatMap((device) => LOOKED.map(async (path) => {
   const chosen = device === 'dark' ? 'light' : 'dark';
   const paper = { light: 'rgb(240, 245, 239)', dark: 'rgb(18, 32, 27)' };
   const context = await browser.newContext({ colorScheme: device });
@@ -266,7 +270,7 @@ await Promise.all(['light', 'dark'].flatMap((device) => PAGES.map(async (path) =
   await see('switched', chosen);
   await page.reload();
   await see('reloaded', chosen);
-  for (const next of PAGES) { await page.goto(origin + next); await see(`then ${next}`, chosen); }
+  for (const next of LOOKED) { await page.goto(origin + next); await see(`then ${next}`, chosen); }
   await press(device);
   await see('switched back', device);
   await context.close();
@@ -286,7 +290,7 @@ check('text is all there with scripts off', (await Promise.all(PAGES.map(async (
   const [text] = await plain(p, 'main'); return html[p].includes('<main') && text.length > 500 ? [] : [p];
 }))).flat());
 
-check('no switch with scripts off', (await Promise.all(PAGES.map(async (p) => {
+check('no switch with scripts off', (await Promise.all(LOOKED.map(async (p) => {
   const page = await context.newPage(); await page.goto(origin + p); const shown = await page.locator('button').isVisible(); await page.close(); return shown ? [p] : [];
 }))).flat());
 
@@ -375,6 +379,34 @@ await Promise.all([1280, 390].map(async (width) => {
 check('a click anywhere in a row opens its source, an author link its own', rows);
 check('no link inside a link', PAGES.filter((p) => /<a\b(?:(?!<\/a>)[\s\S])*<a\b/.test(html[p])));
 check('in a row the title comes before the names', await titles.evaluate(() => [...document.querySelectorAll('.entry')].filter((e) => e.querySelector('h3 a') && e.querySelector('a') !== e.querySelector('h3 a')).map((e) => e.id)));
+
+// Wrong addresses, one and three levels deep, as GitHub Pages serves them: status 404, styles, fonts, links
+const lost = [];
+check('no page links to the page of wrong addresses', links.filter(([, href]) => href.includes('404')).map(String));
+// (astro preview answers a path without slash or ending with its own notice; GitHub Pages does not)
+await Promise.all(['/no-such-page/', '/no/such/page.html'].map(async (path) => {
+  const page = await browser.newPage();
+  page.on('response', (r) => { if (r.status() >= 400 && r.url() !== origin + path) lost.push(`${path}: ${r.status()} ${r.url()}`); });
+  const answer = await page.goto(origin + path, { waitUntil: 'networkidle' });
+  const got = await page.evaluate(async () => {
+    await document.fonts.ready;
+    return {
+      h1: document.querySelector('h1')?.textContent,
+      button: document.querySelector('main .more')?.getAttribute('href'),
+      robots: document.querySelector('meta[name=robots]')?.content,
+      canonical: document.querySelectorAll('link[rel=canonical], meta[property="og:url"]').length,
+      pictures: document.querySelectorAll('main img, main svg').length,
+      styled: getComputedStyle(document.body).backgroundColor,
+      fonts: [...new Set([...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replaceAll('"', '')))].sort().join(),
+    };
+  });
+  const want = { h1: 'Page not found', button: '/', robots: 'noindex', canonical: 0, pictures: 0, styled: 'rgb(240, 245, 239)', fonts: 'DM Sans,Pixelify Sans' };
+  if (answer.status() !== 404 || JSON.stringify(got) !== JSON.stringify(want)) lost.push(`${path}: ${answer.status()} ${JSON.stringify(got)}`);
+  await page.locator('main .more').click();
+  await page.waitForURL(`${origin}/`, { timeout: 3000 }).catch(() => lost.push(`${path}: the button leads to ${page.url()}`));
+  await page.close();
+}));
+check('a wrong address, one and three levels deep, shows the 404 page with styles and fonts', lost);
 
 // The window
 const frames = [], place = [], keys = [];
