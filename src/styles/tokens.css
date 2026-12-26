@@ -1,11 +1,15 @@
-/* Native Interactions, brand tokens. Proposal, 2026-12-23. Source: board H6 on the brand canvas. */
+/* Native Interactions, brand tokens. Source: board H6 on the brand canvas; colours "Mint leise", accepted by Felix 2026-12-26. */
 :root {
-  /* colour: black and white; greys carry text and lines only */
-  --ni-ink: #111111;
-  --ni-quiet: #4B5563;
-  --ni-line: #E5E7EB;
-  --ni-paper: #FFFFFF;
-  --ni-on-ink-quiet: #D1D5DB;
+  /* the two colours. Fixed: pictures and the footer keep them in both versions */
+  --ni-dark: #12201B;
+  --ni-mint: #F0F5EF;
+  /* the same two, trading places in the dark version; the greens between carry text and lines only */
+  --ni-ink: var(--ni-dark);
+  --ni-quiet: #45564D;
+  --ni-line: #CFDACF;
+  --ni-paper: var(--ni-mint);
+  --ni-on-ink-quiet: #BCCABF;
+  --ni-foot: var(--ni-dark);
   /* type */
   --ni-font: "DM Sans", system-ui, sans-serif;
   --ni-font-label: "Pixelify Sans", monospace; /* short labels only, 14px or larger */
@@ -27,18 +31,18 @@
   --ni-hairline: 1px solid var(--ni-line);
   --ni-dashed: 3px dashed var(--ni-ink); /* not settled yet: a guess, an unbuilt thing */
   /* dots: 3px squares on a 6px grid (12px for the lightest) */
-  --ni-dots-12: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath fill='%23111' d='M0 0h3v3H0zM6 6h3v3H6z'/%3E%3C/svg%3E");
-  --ni-dots-25: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath fill='%23111' d='M0 0h3v3H0z'/%3E%3C/svg%3E");
-  --ni-dots-50: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath fill='%23111' d='M0 0h3v3H0zM3 3h3v3H3z'/%3E%3C/svg%3E");
-  --ni-dots-75: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath fill='%23111' d='M0 0h6v6H0z'/%3E%3Cpath fill='%23fff' d='M0 0h3v3H0z'/%3E%3C/svg%3E");
+  --ni-dots-12: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath fill='%2312201B' d='M0 0h3v3H0zM6 6h3v3H6z'/%3E%3C/svg%3E");
+  --ni-dots-25: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath fill='%2312201B' d='M0 0h3v3H0z'/%3E%3C/svg%3E");
+  --ni-dots-50: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath fill='%2312201B' d='M0 0h3v3H0zM3 3h3v3H3z'/%3E%3C/svg%3E");
+  --ni-dots-75: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath fill='%2312201B' d='M0 0h6v6H0z'/%3E%3Cpath fill='%23F0F5EF' d='M0 0h3v3H0z'/%3E%3C/svg%3E");
 }
 
-/* Dark version. Accepted by Felix 2026-12-23 (boards "The dark version" and "The whole page, dark").
-   It follows the device setting until the switch in the top row sets data-theme on html. Paper and ink trade places.
-   Pictures, covers and the share picture are NOT redrawn: give every picture its own light paper
-   (background #fff, its black line kept light by --ni-ink) and leave its dots black on white.
-   The footer is black in both versions; in dark the dotted band alone sets it apart. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --ni-ink: #EDEDED; --ni-paper: #111111; --ni-quiet: #A3A3A3; --ni-line: #333333; }
+/* Dark version. It follows the device setting until the switch in the header sets data-theme on html.
+   Paper and ink trade places. Pictures, covers and the share picture are NOT redrawn: every picture
+   has its own mint paper and keeps its dark dots. Screen only, so a printed page is always dark on light. */
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --ni-ink: var(--ni-mint); --ni-paper: var(--ni-dark); --ni-quiet: #A5B5AA; --ni-line: #2C3F37; --ni-foot: #0C1714; }
 }
-:root[data-theme="dark"] { --ni-ink: #EDEDED; --ni-paper: #111111; --ni-quiet: #A3A3A3; --ni-line: #333333; } /* the same four values */
+@media screen {
+  :root[data-theme="dark"] { --ni-ink: var(--ni-mint); --ni-paper: var(--ni-dark); --ni-quiet: #A5B5AA; --ni-line: #2C3F37; --ni-foot: #0C1714; } /* the same values */
+}

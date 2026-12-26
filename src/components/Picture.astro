@@ -1,0 +1,21 @@
+---
+// A picture that can move stands in the page itself, from src/pictures. The others are <img> from public/pictures.
+const files = import.meta.glob<string>('../pictures/*.svg', { query: '?raw', import: 'default', eager: true });
+interface Props {
+  name: string;
+  /** what it shows; left out when the text beside it says the same */
+  alt?: string;
+  /** needed when the same picture stands on the page twice: its patterns need ids of their own */
+  id?: string;
+  class?: string;
+}
+const { name, alt, id = name, class: more } = Astro.props;
+const file = files[`../pictures/${name}.svg`];
+if (!file) throw new Error(`No picture ${name}`);
+const box = file.match(/viewBox="([^"]+)"/)![1]!;
+const body = file
+  .replace(/^<svg[^>]*>|<\/svg>\s*$|<metadata>[\s\S]*<\/metadata>/g, '')
+  .replace(/id="|url\(#/g, (start) => `${start}${id}-`)
+  .trim();
+---
+<svg class={more} viewBox={box} shape-rendering="crispEdges" role={alt ? 'img' : undefined} aria-label={alt} aria-hidden={alt ? undefined : 'true'} set:html={body} />

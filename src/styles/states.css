@@ -1,7 +1,7 @@
 /* Native Interactions, states. Accepted by Felix 2026-12-23 (board "States", brand canvas, Round 13).
    Class names are those of the design boards; rename freely, keep the behaviour. */
 a:focus-visible, button:focus-visible { outline: 2px solid var(--ni-ink); outline-offset: 3px; } /* never removed */
-footer a:focus-visible { outline-color: var(--ni-paper-fixed, #fff); }   /* the footer is black in both versions */
+footer a:focus-visible { outline-color: var(--ni-mint); } /* the footer is dark in both versions */
 
 /* main action: solid; second action: outlined. Pointer over it swaps the two colours */
 .btn  { background: var(--ni-ink); color: var(--ni-paper); border: 3px solid var(--ni-ink); }
@@ -33,7 +33,7 @@ footer a:focus-visible { outline-color: var(--ni-paper-fixed, #fff); }   /* the 
   .dp:hover .l, .row:hover .t, .entry h3 a:hover, .back:hover, .jump a:hover { text-decoration: underline; text-underline-offset: 4px; }
   .back:hover { color: var(--ni-ink); }
   .win:hover:not(:focus-visible) { outline: 3px solid var(--ni-ink); outline-offset: 4px; }
-  .foot a:hover { color: #fff; text-decoration: underline; }
+  .foot a:hover { color: var(--ni-mint); text-decoration: underline; }
 }
 
 ::selection { background: var(--ni-ink); color: var(--ni-paper); }

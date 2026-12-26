@@ -5,12 +5,13 @@ import Claim from '../components/Claim.astro';
 import Tag from '../components/Tag.astro';
 import Bar from '../components/Bar.astro';
 import Icon from '../components/Icon.astro';
+import Picture from '../components/Picture.astro';
 import { claims } from '../data/claims';
 import related from '../data/related-work.json';
 import essays from '../data/essays.json';
 
 const lead = 'Most interfaces make people turn what they mean into what the system accepts. Native Interactions is research on turning that around.';
-const door = 'A dark room in black and white dots. A door stands open and light falls across the floor.';
+const door = 'A dark room drawn in dots. A door stands open and light falls across the floor.';
 const ideaCount = related.reduce((n, group) => n + group.entries.length, 0);
 const essayCount = essays.series.reduce((n, series) => n + series.essays.length, 1); // 1: the first essay stands on its own
 const probe = 'https://native-interactions.github.io/probe1-steering/';
@@ -38,7 +39,7 @@ const counts = [
           <span class="small quiet">Exploratory research, not yet tested with people.</span>
         </div>
       </div>
-      <div class="frame"><img src="/pictures/door.svg" width="400" height="300" alt={door} /></div>
+      <div class="frame"><Picture name="door" alt={door} /></div>
     </div>
 
     <nav class="strip" aria-label="What is on this page">
@@ -70,11 +71,11 @@ const counts = [
           <div class="stack" style="gap: 12px">
             <div class="stack pics" style="gap: 12px">
               <div class="wrap steps">
-                <div class="frame"><img src="/pictures/steps-editor.svg" width="520" height="120" alt="" /></div>
+                <div class="frame"><Picture name="steps-editor" /></div>
                 <p class="small"><strong>An editor, mid-cut.</strong> <span class="quiet">The system takes two steps. One is left to the editor.</span></p>
               </div>
               <div class="wrap steps">
-                <div class="frame"><img src="/pictures/steps-first-visit.svg" width="520" height="120" alt="" /></div>
+                <div class="frame"><Picture name="steps-first-visit" /></div>
                 <p class="small"><strong>A first visit.</strong> <span class="quiet">The same system takes the same two. Six are left.</span></p>
               </div>
             </div>
@@ -94,10 +95,10 @@ const counts = [
               ['correct', 'Correct.', 'When the outcome is off, you fix it in your own terms.'],
             ].map(([file, name, text]) => (
               <div>
-                <div class="frame"><picture>
-                  <source media="(max-width: 719px)" srcset={`/pictures/tile-${file}-phone.svg`} width="150" height="120" />
-                  <img src={`/pictures/tile-${file}.svg`} width="340" height="160" alt="" />
-                </picture></div>
+                <div class="frame">
+                  <Picture name={`tile-${file}`} class="wide" />
+                  <Picture name={`tile-${file}-phone`} class="phone" />
+                </div>
                 <p class="small"><strong>{name}</strong> <span class="quiet">{text}</span></p>
               </div>
             ))}
@@ -110,11 +111,11 @@ const counts = [
           <p class="body">Translation load is the work you do to turn what you mean into something the system accepts, and to turn its answer back into your own terms. Repairs count too. The lower the load, the more native the interaction.</p>
           <div class="wrap pics pair">
             <div>
-              <div class="frame"><img src="/pictures/load-most-interfaces.svg" width="520" height="150" alt="" /></div>
+              <div class="frame"><Picture name="load-most-interfaces" /></div>
               <p class="small"><strong>Most interfaces.</strong> <span class="quiet">Most steps are yours.</span></p>
             </div>
             <div>
-              <div class="frame"><img src="/pictures/load-native.svg" width="520" height="150" alt="" /></div>
+              <div class="frame"><Picture name="load-native" /></div>
               <p class="small"><strong>Native.</strong> <span class="quiet">The system takes most of them.</span></p>
             </div>
           </div>
@@ -147,7 +148,7 @@ const counts = [
           <div class="panels">
             <div>
               <div class="frame">
-                <img src="/pictures/panel-door.svg" width="340" height="200" alt={door} />
+                <Picture name="panel-door" id="parser" alt={door} />
                 <div class="blk"><span>&gt; walk through the door</span><span>I don't know the word “through”.</span><span>&gt; _</span></div>
               </div>
               <p class="small"><strong>Text parser.</strong> <span class="quiet">You type, in the words the game happens to know.</span></p>
@@ -155,14 +156,14 @@ const counts = [
             <span class="ar"><Icon name="then" size={30} /></span>
             <div>
               <div class="frame">
-                <img src="/pictures/panel-door.svg" width="340" height="200" alt={door} />
+                <Picture name="panel-door" id="verbs" alt={door} />
                 <div class="blk verbs"><span>Open <mark>door</mark></span><span class="wrap">{['Open', 'Look at', 'Use', 'Push', 'Pull', 'Talk to'].map((verb) => <><span>{verb}</span>{' '}</>)}</span></div>
               </div>
               <p class="small"><strong>Verb bar.</strong> <span class="quiet">You pick from the verbs the game offers.</span></p>
             </div>
             <span class="ar"><Icon name="then" size={30} /></span>
             <div>
-              <div class="frame"><img src="/pictures/panel-cursor.svg" width="340" height="316" alt={door} /></div>
+              <div class="frame"><Picture name="panel-cursor" alt={door} /></div>
               <p class="small"><strong>One cursor.</strong> <span class="quiet">You point at the door. The game works out the rest.</span></p>
             </div>
           </div>

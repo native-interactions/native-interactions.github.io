@@ -18,9 +18,9 @@ strong { font-weight: 600; }
 .stack { display: flex; flex-direction: column; }
 .wrap { display: flex; flex-wrap: wrap; }
 
-/* pictures keep their own white paper in both versions */
-.frame { border: var(--ni-rule); background: #fff; }
-.frame img { display: block; width: 100%; height: auto; }
+/* pictures keep their own mint paper in both versions */
+.frame { border: var(--ni-rule); background: var(--ni-mint); }
+.frame img, .frame svg { display: block; width: 100%; height: auto; }
 
 /* tags and the evidence bar */
 .tag { display: inline-block; border: 2px solid var(--ni-ink); padding: 0 8px; margin-right: 10px; vertical-align: 1px; font: 400 14px/20px var(--ni-font-label); }
@@ -84,10 +84,11 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
 .steps p { flex: 1 1 200px; min-width: 0; }
 .steps strong { display: block; }
 .key { gap: 4px 24px; }
-.key img { display: inline-block; vertical-align: -3px; margin-right: 8px; box-shadow: 0 0 0 2px #fff; }
+.key img { display: inline-block; vertical-align: -3px; margin-right: 8px; box-shadow: 0 0 0 2px var(--ni-mint); }
 .tiles { display: flex; gap: 24px; }
 .tiles > div { flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
 .tiles .frame { max-width: 340px; }
+.tiles .phone { display: none; }
 .pair { gap: 24px; }
 .pair > div { flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
 .guess { display: flex; gap: 12px 16px; }
@@ -101,12 +102,12 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
 .panels { display: flex; gap: 20px 14px; }
 .panels > div { flex: 1 1 250px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
 .panels .ar { margin-bottom: 60px; }
-/* the text strip is part of the picture, so it stays black in both versions */
-.blk { box-sizing: border-box; min-height: 116px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; background: #111; color: #fff; font: 400 17px/1.4 var(--ni-font-label); }
+/* the text strip is part of the picture, so it stays dark in both versions */
+.blk { box-sizing: border-box; min-height: 116px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; background: var(--ni-dark); color: var(--ni-mint); font: 400 17px/1.4 var(--ni-font-label); }
 .blk.verbs { padding: 12px 16px; gap: 8px; }
 .blk .wrap { gap: 6px; }
-.blk .wrap span { border: 2px solid #fff; padding: 2px 8px; }
-.blk mark { background: #fff; color: #111; padding: 0 6px; }
+.blk .wrap span { border: 2px solid var(--ni-mint); padding: 2px 8px; }
+.blk mark { background: var(--ni-mint); color: var(--ni-dark); padding: 0 6px; }
 
 /* related work on the front page */
 .idea { gap: 4px 32px; padding: 16px 0; border-top: var(--ni-hairline); font: var(--ni-text-body); }
@@ -133,10 +134,10 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
 
 /* lab */
 .probe { align-items: flex-start; }
-/* the title bar keeps black on white in both versions, like a picture */
-.win { display: block; border: var(--ni-rule); background: #fff; color: #111; text-decoration: none; }
-.win .title { display: flex; justify-content: center; height: 30px; border-bottom: var(--ni-rule); background: repeating-linear-gradient(#111 0 2px, #fff 2px 6px); }
-.win .title span { padding: 0 8px; background: #fff; font: 400 16px/30px var(--ni-font-label); white-space: nowrap; }
+/* the title bar keeps dark on mint in both versions, like a picture */
+.win { display: block; border: var(--ni-rule); background: var(--ni-mint); color: var(--ni-dark); text-decoration: none; }
+.win .title { display: flex; justify-content: center; height: 30px; border-bottom: var(--ni-rule); background: repeating-linear-gradient(var(--ni-dark) 0 2px, var(--ni-mint) 2px 6px); }
+.win .title span { padding: 0 8px; background: var(--ni-mint); font: 400 16px/30px var(--ni-font-label); white-space: nowrap; }
 .win img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
 .about { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
 .unbuilt { padding: 32px; border: var(--ni-dashed); }
@@ -180,18 +181,18 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
 .facts h2 { flex: 0 0 200px; font: 600 16px/1.6 var(--ni-font); }
 .facts section > div { flex: 1 1 280px; min-width: 0; font: var(--ni-text-body); }
 
-/* footer: black in both versions */
-.foot { background: #111; color: #fff; }
-.foot::before { content: ""; display: block; height: 24px; background: #fff var(--ni-dots-50); }
+/* footer: dark in both versions */
+.foot { background: var(--ni-foot); color: var(--ni-mint); }
+.foot::before { content: ""; display: block; height: 24px; background: var(--ni-mint) var(--ni-dots-50); }
 .cols { gap: 32px 48px; padding: 48px var(--pad) 32px; }
 .cols > * { flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .cols > :first-child { flex: 2 1 320px; gap: 16px; }
 .cols .home { padding: 0; }
 .cols .claimline { max-width: 360px; font-size: 20px; line-height: 1.4; font-weight: 600; letter-spacing: -0.01em; }
-.cols .px { color: #fff; margin-bottom: 4px; }
+.cols .px { color: var(--ni-mint); margin-bottom: 4px; }
 .foot a { align-self: flex-start; padding: 4px 0; color: var(--ni-on-ink-quiet); text-decoration: none; }
-.end { justify-content: space-between; align-items: center; gap: 4px 24px; margin: 0 var(--pad); padding: 12px 0 20px; border-top: 1px solid #4B5563; font-size: 14px; color: var(--ni-on-ink-quiet); }
-.end a { color: #fff; text-decoration: underline; }
+.end { justify-content: space-between; align-items: center; gap: 4px 24px; margin: 0 var(--pad); padding: 12px 0 20px; border-top: 1px solid #45564D; font-size: 14px; color: var(--ni-on-ink-quiet); }
+.end a { color: var(--ni-mint); text-decoration: underline; }
 .end span a { color: inherit; }
 
 /* side by side, the three panels end on one line */
@@ -228,6 +229,8 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
   .tiles { flex-direction: column; gap: 16px; }
   .tiles > div { flex: none; flex-direction: row; align-items: center; gap: 16px; }
   .tiles .frame { flex: 0 0 112px; }
+  .tiles .wide { display: none; }
+  .tiles .phone { display: block; }
   .tiles strong { display: block; }
   .guess { flex-direction: column; }
   .guess > div { flex: none; }

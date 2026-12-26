@@ -1,3 +1,3 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="30" height="18" viewBox="0 0 30 18" shape-rendering="crispEdges"><defs>
-<pattern id="d25" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#fff"/><rect width="3" height="3" fill="#111"/></pattern>
-</defs><rect x="1.5" y="1.5" width="27" height="15" fill="url(#d25)" stroke="#111111" stroke-width="3"/></svg>
+<pattern id="d25" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#F0F5EF"/><rect width="3" height="3" fill="#12201B"/></pattern>
+</defs><rect x="1.5" y="1.5" width="27" height="15" fill="url(#d25)" stroke="#12201B" stroke-width="3"/></svg>
