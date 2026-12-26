@@ -11,8 +11,8 @@ strong { font-weight: 600; }
 .quiet { color: var(--ni-quiet); }
 .note { font: var(--ni-text-note); color: var(--ni-quiet); }
 .small { font: var(--ni-text-small); }
-.body { font: var(--ni-text-body); color: var(--ni-quiet); max-width: var(--ni-measure); }
-.px { font: var(--ni-text-label); color: var(--ni-quiet); }
+.body { font: var(--ni-text-body); max-width: var(--ni-measure); }
+.px { font: var(--ni-text-label); color: var(--ni-ink); }
 /* for screen readers only */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .stack { display: flex; flex-direction: column; }
@@ -23,7 +23,7 @@ strong { font-weight: 600; }
 .frame img, .frame svg { display: block; width: 100%; height: auto; }
 
 /* tags and the evidence bar */
-.tag { display: inline-block; border: 2px solid var(--ni-ink); padding: 0 8px; margin-right: 10px; vertical-align: 1px; font: 400 14px/20px var(--ni-font-label); }
+.tag { display: inline-block; border: 2px solid var(--ni-ink); padding: 0 8px; margin-right: 10px; vertical-align: 1px; color: var(--ni-ink); font: 400 14px/20px var(--ni-font-label); }
 .tag.open { border-style: dashed; }
 .bar { display: inline-flex; gap: 3px; vertical-align: -1px; margin-right: 10px; }
 .bar i { width: 9px; height: 14px; box-sizing: border-box; border: 2px solid var(--ni-ink); }
@@ -70,8 +70,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 .dp + .dp { border-left: var(--ni-hairline); }
 .dp:focus-visible { outline-offset: -3px; }
 .dp b { font-size: 36px; line-height: 1; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.dp .l { min-width: 0; line-height: 1.4; color: var(--ni-quiet); }
-.dp .l span { color: var(--ni-ink); }
+.dp .l { min-width: 0; line-height: 1.4; }
 
 /* parts of the front page, set apart by space alone */
 .part { display: flex; flex-direction: column; gap: 32px; padding: 112px var(--pad) 0; }
@@ -81,7 +80,6 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 .part h2, .page h1 { font: var(--ni-text-part); letter-spacing: -0.025em; }
 blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); font-size: 24px; line-height: 1.45; letter-spacing: -0.01em; }
 .legend { align-items: center; gap: 8px 16px; padding: 14px 20px; border: var(--ni-hairline); }
-.legend .px { color: var(--ni-ink); }
 
 /* claims */
 .claim { display: flex; gap: 24px; padding: 32px 0; border-top: var(--ni-hairline); }
@@ -126,7 +124,7 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
 .idea { gap: 4px 32px; padding: 16px 0; border-top: var(--ni-hairline); font: var(--ni-text-body); }
 .idea > :first-child { flex: 0 0 320px; }
 .idea > :first-child span { font-weight: 400; color: var(--ni-quiet); }
-.idea > :last-child { flex: 1 1 400px; min-width: 0; color: var(--ni-quiet); }
+.idea > :last-child { flex: 1 1 400px; min-width: 0; }
 .last { padding-top: 24px; border-top: var(--ni-hairline); }
 
 /* the two equal columns of Essays and Lab, stacking together: change it here only */
@@ -170,7 +168,7 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
 .entry { position: relative; gap: 6px 24px; padding: 16px 0; border-top: var(--ni-hairline); }
 .entry > :nth-child(1) { flex: 0 0 132px; }
 .entry > :nth-child(2) { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.entry > :nth-child(3) { flex: 2 1 320px; min-width: 0; color: var(--ni-quiet); }
+.entry > :nth-child(3) { flex: 2 1 320px; min-width: 0; }
 .entry h3 { font-size: 18px; line-height: 1.35; font-weight: 600; }
 .entry h3 a { display: inline-block; text-decoration: none; }
 /* arriving at an entry: this adds air above it; a line marks the entry */

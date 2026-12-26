@@ -5,8 +5,8 @@
   --ni-mint: #F0F5EF;
   /* the same two, trading places in the dark version; the greens between carry text and lines only */
   --ni-ink: var(--ni-dark);
-  --ni-quiet: #45564D;
-  --ni-line: #CFDACF;
+  --ni-quiet: #36473E;
+  --ni-line: #9BAC9F;
   --ni-paper: var(--ni-mint);
   --ni-on-ink-quiet: #BCCABF;
   --ni-foot: var(--ni-dark);
@@ -50,10 +50,10 @@
    Paper and ink trade places. Pictures, covers and the share picture are NOT redrawn: every picture
    has its own mint paper and keeps its dark dots. Screen only, so a printed page is always dark on light. */
 @media screen and (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --ni-ink: var(--ni-mint); --ni-paper: var(--ni-dark); --ni-quiet: #A5B5AA; --ni-line: #2C3F37; --ni-foot: #0C1714;
+  :root:not([data-theme="light"]) { --ni-ink: var(--ni-mint); --ni-paper: var(--ni-dark); --ni-quiet: #BCCABF; --ni-line: #4B6358; --ni-foot: #0C1714;
     --ni-drop: #3C5A4D; --ni-desk: var(--ni-desk-dark); --ni-track: var(--ni-track-dark); }
 }
 @media screen {
-  :root[data-theme="dark"] { --ni-ink: var(--ni-mint); --ni-paper: var(--ni-dark); --ni-quiet: #A5B5AA; --ni-line: #2C3F37; --ni-foot: #0C1714;
+  :root[data-theme="dark"] { --ni-ink: var(--ni-mint); --ni-paper: var(--ni-dark); --ni-quiet: #BCCABF; --ni-line: #4B6358; --ni-foot: #0C1714;
     --ni-drop: #3C5A4D; --ni-desk: var(--ni-desk-dark); --ni-track: var(--ni-track-dark); } /* the same values */
 }

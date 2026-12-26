@@ -39,10 +39,14 @@ for (const file of ['share-1200x630.png', 'favicon-32.png', 'apple-touch-icon.pn
 await pixels.close();
 check('none of the old colours in pages, styles and pictures', old);
 
-/** Runs in the page: texts with less contrast than 4.5 to 1 */
+/** Runs in the page: texts with less contrast than 4.5 to 1, quiet ones than 8 to 1 */
 const faint = () => {
   const rgb = (c) => c.match(/[\d.]+/g).map(Number);
   const lum = (c) => rgb(c).slice(0, 3).map((v) => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const probe = document.body.appendChild(document.createElement('i'));
+  probe.style.color = 'var(--ni-quiet)';
+  const quiet = getComputedStyle(probe).color;
+  probe.remove();
   const bad = new Set(), walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (walk.nextNode()) {
     const el = walk.currentNode.parentElement;
@@ -51,11 +55,31 @@ const faint = () => {
     while (back && rgb(getComputedStyle(back).backgroundColor)[3] === 0) back = back.parentElement;
     const [a, b] = [lum(getComputedStyle(el).color), lum(getComputedStyle(back ?? document.body).backgroundColor)].sort((x, y) => y - x);
     const ratio = (a + 0.05) / (b + 0.05);
-    if (ratio < 4.5) bad.add(`${ratio.toFixed(2)} "${walk.currentNode.data.trim().slice(0, 40)}"`);
+    if (ratio < (getComputedStyle(el).color === quiet ? 8 : 4.5)) bad.add(`${ratio.toFixed(2)} "${walk.currentNode.data.trim().slice(0, 40)}"`);
   }
   return [...bad];
 };
-const requests = [], structure = [], links = [], reflow = [], contrast = [], targets = [], focus = [], alts = [], tabs = [];
+// what you read stands in ink, what stands beside it is quiet: at least one example for each row of the rule
+const TONES = {
+  '/': { ink: ['.part .body', '.idea > :last-child', '.series .small', '.px:not(.foot .px)', '.tag', '.legend .tag', '.dp .l'],
+    quiet: ['.claim header p', '.legend > span:not(.px)', '.steps .quiet', '.builds', '.idea > :first-child span', '.series .note', '.by', '.opening .quiet'] },
+  '/related-work/': { ink: ['.page > header .body', '.entry > :nth-child(3)', '.back', '.tag'], quiet: ['.tags > span', '.who', '.groups h2 span', '.jump span:first-child'] },
+  '/essays/': { ink: ['.page > header .body', '.group > div > .small', '.essay .small', '.px:not(.foot .px)'], quiet: ['.group .note', '.essay .note', '.essay > :first-child'] },
+  '/imprint/': { ink: ['.page > header .body', '.back'], quiet: ['.by'] },
+};
+/** Runs in the page */
+const offTone = (tones) => Object.entries(tones).flatMap(([tone, selectors]) => {
+  const probe = document.body.appendChild(document.createElement('i'));
+  probe.style.color = `var(--ni-${tone})`;
+  const want = getComputedStyle(probe).color;
+  probe.remove();
+  return selectors.flatMap((q) => {
+    const all = [...document.querySelectorAll(q)];
+    return !all.length ? [`${q}: not found`] : all.some((e) => getComputedStyle(e).color !== want) ? [`${q}: not ${tone}`] : [];
+  });
+});
+
+const tones = [], requests = [], structure = [], links = [], reflow = [], contrast = [], targets = [], focus = [], alts = [], tabs = [];
 const ids = {};
 
 await Promise.all(PAGES.map(async (path) => {
@@ -96,6 +120,7 @@ await Promise.all(PAGES.map(async (path) => {
     await page.evaluate((t) => { if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; }, theme);
     await page.waitForTimeout(200); // the buttons fade for 150ms
     contrast.push(...(await page.evaluate(faint)).map((t) => `${path} device ${colorScheme}, switch ${theme}: ${t}`));
+    tones.push(...(await page.evaluate(offTone, TONES[path])).map((t) => `${path} device ${colorScheme}, switch ${theme}: ${t}`));
   }
   await page.emulateMedia({ colorScheme: 'light' });
   await page.evaluate(() => { delete document.documentElement.dataset.theme; });
@@ -143,7 +168,8 @@ check('two links to the portfolio per page, in the header and on the name in the
   const all = html[p].match(/portfolio\.kalkuhl\.net/g)?.length ?? 0;
   return all === 2 && /<a class="by" href="https:\/\/portfolio\.kalkuhl\.net"[^>]*>by Felix Kalkuhl</.test(html[p]) && /class="wrap end"[^>]*><span>© 2026 <a href="https:\/\/portfolio\.kalkuhl\.net"[^>]*>Felix Kalkuhl</.test(html[p]) ? [] : [`${p}: ${all}`];
 }));
-check('contrast is at least 4.5 to 1, light and dark', contrast);
+check('contrast is at least 4.5 to 1, quiet text 8 to 1, light and dark', contrast);
+check('text to read is in ink, text beside it is quiet, light and dark', tones);
 check('keyboard reaches every link and the switch in order, with a visible ring', focus);
 check('no sideways scrolling at 1920, 1280, 1040, 768, 390, 360 and 320', reflow);
 check('tap targets are at least 24 by 24', targets);
