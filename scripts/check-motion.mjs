@@ -133,6 +133,22 @@ try {
   check('at 390 too', judge(null, small, stillPhone));
   switches.forEach((off, i) => check(off === 'all' ? 'all: false, nothing moves and the page is complete' : `${off}: false, only that one stands still`, judge(off, others[i])));
 
+  const away = [];
+  for (const off of ['secondWindow', 'all']) {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    await page.goto(origins[off]);
+    const links = page.locator('a[href^="/related-work/"], a[href^="/essays/"]'), n = await links.count();
+    for (let i = 0; i < n; i++) {
+      const href = await links.nth(i).getAttribute('href');
+      await links.nth(i).click();
+      await page.waitForURL(origins[off] + href, { timeout: 3000 }).catch(() => away.push(`${off}: false, ${href}: ${page.url()}`));
+      await page.goto(origins[off]);
+    }
+    if (!n) away.push(`${off}: no links found`);
+    await page.close();
+  }
+  check('secondWindow: false and all: false, every link to Related work and Essays opens the page', away);
+
   const pages = await browser.newContext({ javaScriptEnabled: false }), bare = await pages.newPage();
   const lost = [];
   for (const path of ['/', '/related-work/', '/essays/', '/imprint/']) {

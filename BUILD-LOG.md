@@ -230,9 +230,37 @@ Four commits: colours and pictures, the window, the animations, the checks.
 
 Not tested: Firefox (the copy on this Mac does not start: "Could not find profile folder"), Safari itself, a real phone, a screen reader. With scripts off the keys scroll the window only after a click into it.
 
+## Changes, round 9 (`changes-09.md`, 2026-12-26): the second window
+
+Two commits: the window, the checks. On the front page every link to Related work and Essays opens it (`src/scripts/second.ts`). The script makes the window itself, so with scripts off nothing of it is in the page. The limits (1024 wide, 600 high, a real pointer) stand in that file.
+
+**My choices, and what differs from the sketch**
+- The ids of the loaded page become `data-id`, and its jumps get their full address. So no id can exist twice, and a jump opened in a new tab leads to the right page.
+- A series in Essays gets the 3px line too, along its whole height. The sketch and the page itself mark only entries of Related work.
+- The focus goes to the entry the window opens at (to the content without an anchor), so Tab goes on from there. In the sketch it always went to the content, and Tab started at the top.
+- After a second link the focus goes back to that second link, the last place in the text. In the sketch it went to the first one.
+- Closed and opened again, the window is where it was left, until a reload (as in the sketch).
+- If the browser window gets smaller than the limits while it is open, it closes.
+- If loading takes longer than 5 seconds, the page opens instead.
+- `all: false` in `motion.ts` switches this window off too, because it says "everything below".
+- The Alt key counts as a modifier too. The window is not printed.
+- A press on its bar gives it the focus, so the keys scroll it and not the main window.
+
+**Checks**: one existing check changed: "arriving at an entry" opens the address itself, because at 1280 the click now opens the window. New: six for the second window in `scripts/check.mjs`, two for its switch in `scripts/check-motion.mjs`.
+
+| Check | Result |
+|---|---|
+| Build, type check, both check scripts | Pass |
+| Planted faults (5px steps, a jump on closing, Cmd ignored) | All reported |
+| Planted fault: ids kept | Not reported: no id of the two pages equals one of the front page today |
+| 1280 by 800, light and dark, at an entry, a series and without an anchor, by eye against the sketch | Pass |
+| WebKit, the engine of Safari, by a separate script: opening, keys, moving, smaller browser window, closing | Pass |
+
+Not tested: Firefox, Safari itself, a real touch device (only emulated), a screen reader.
+
 ## For Felix, by hand
 
-1. Look at the points for Safari, Firefox and the phone in the report of round 8, then push.
+1. Look at the points for Safari, Firefox and the phone in the reports of rounds 8 and 9, then push.
 2. Paste the address into a messenger after the push and look at the new share picture. Services keep the old one for a while.
 3. Try the Open Library links again in a day or two, then put the two back or choose other addresses.
 4. Have the imprint text checked if you want legal certainty. It is used as given.

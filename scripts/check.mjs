@@ -39,6 +39,22 @@ for (const file of ['share-1200x630.png', 'favicon-32.png', 'apple-touch-icon.pn
 await pixels.close();
 check('none of the old colours in pages, styles and pictures', old);
 
+/** Runs in the page: texts with less contrast than 4.5 to 1 */
+const faint = () => {
+  const rgb = (c) => c.match(/[\d.]+/g).map(Number);
+  const lum = (c) => rgb(c).slice(0, 3).map((v) => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const bad = new Set(), walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walk.nextNode()) {
+    const el = walk.currentNode.parentElement;
+    if (!walk.currentNode.data.trim() || el.closest('script,style')) continue;
+    let back = el;
+    while (back && rgb(getComputedStyle(back).backgroundColor)[3] === 0) back = back.parentElement;
+    const [a, b] = [lum(getComputedStyle(el).color), lum(getComputedStyle(back ?? document.body).backgroundColor)].sort((x, y) => y - x);
+    const ratio = (a + 0.05) / (b + 0.05);
+    if (ratio < 4.5) bad.add(`${ratio.toFixed(2)} "${walk.currentNode.data.trim().slice(0, 40)}"`);
+  }
+  return [...bad];
+};
 const requests = [], structure = [], links = [], reflow = [], contrast = [], targets = [], focus = [], alts = [], tabs = [];
 const ids = {};
 
@@ -79,21 +95,7 @@ await Promise.all(PAGES.map(async (path) => {
     await page.emulateMedia({ colorScheme });
     await page.evaluate((t) => { if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; }, theme);
     await page.waitForTimeout(200); // the buttons fade for 150ms
-    contrast.push(...(await page.evaluate(() => {
-      const rgb = (c) => c.match(/[\d.]+/g).map(Number);
-      const lum = (c) => rgb(c).slice(0, 3).map((v) => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
-      const bad = new Set(), walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-      while (walk.nextNode()) {
-        const el = walk.currentNode.parentElement;
-        if (!walk.currentNode.data.trim() || el.closest('script,style')) continue;
-        let back = el;
-        while (back && rgb(getComputedStyle(back).backgroundColor)[3] === 0) back = back.parentElement;
-        const [a, b] = [lum(getComputedStyle(el).color), lum(getComputedStyle(back ?? document.body).backgroundColor)].sort((x, y) => y - x);
-        const ratio = (a + 0.05) / (b + 0.05);
-        if (ratio < 4.5) bad.add(`${ratio.toFixed(2)} "${walk.currentNode.data.trim().slice(0, 40)}"`);
-      }
-      return [...bad];
-    })).map((t) => `${path} device ${colorScheme}, switch ${theme}: ${t}`));
+    contrast.push(...(await page.evaluate(faint)).map((t) => `${path} device ${colorScheme}, switch ${theme}: ${t}`));
   }
   await page.emulateMedia({ colorScheme: 'light' });
   await page.evaluate(() => { delete document.documentElement.dataset.theme; });
@@ -293,7 +295,7 @@ const arrive = [];
 await Promise.all([1280, 390, 320].flatMap((width) => [0, 1, 2].map(async (i) => {
   const page = await browser.newPage({ viewport: { width, height: 900 } });
   await page.goto(origin);
-  await page.locator('.idea').nth(i).click();
+  await page.goto(new URL(await page.locator('.idea').nth(i).getAttribute('href'), origin).href); // a click opens the second window at 1280
   await page.waitForURL('**/related-work/#*');
   await page.waitForLoadState('networkidle');
   const got = await page.evaluate(() => {
@@ -439,6 +441,217 @@ await (async () => {
   await own.close();
 })();
 check('keys and wheel scroll right after loading; reload, back and forward keep the place', keys);
+
+// The second window: Related work and Essays beside the front page
+const opens = [], leads = [], stays = [], moving = [], closing = [], inside = [];
+const FRONT = 'a[href^="/related-work/"], a[href^="/essays/"]';
+/** A front page to try it on. `state` tells what can be seen of both windows */
+const withFront = async (act, options) => {
+  const own = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce', ...options });
+  const page = await own.newPage();
+  page.on('pageerror', (e) => opens.push(`script error: ${e.message}`));
+  await page.goto(origin, { waitUntil: 'networkidle' });
+  const state = () => page.evaluate(() => {
+    const box = document.querySelector('.second'), content = box?.querySelector('.page'), active = document.activeElement;
+    const front = { path: location.pathname + location.hash, main: document.querySelector('.view').scrollTop, stripes: getComputedStyle(document.querySelector('.top')).backgroundImage !== 'none', open: !!box && !box.hidden };
+    if (!front.open) return front;
+    const r = box.getBoundingClientRect(), ids = [...document.querySelectorAll('[id]')].map((e) => e.id);
+    const lines = [...content.querySelectorAll('[data-id]')].filter((e) => { const s = getComputedStyle(e, '::before'); return s.content !== 'none' && s.borderLeftWidth === '3px'; });
+    return {
+      ...front, x: r.left, y: r.top, width: r.width, height: r.height, text: content.textContent, wide: content.scrollWidth - content.clientWidth, scroll: content.scrollTop,
+      name: document.getElementById(box.getAttribute('aria-labelledby')).textContent, role: box.getAttribute('role'), modal: box.hasAttribute('aria-modal'),
+      lines: lines.map((e) => `${e.dataset.id} ${Math.round(e.getBoundingClientRect().top - content.getBoundingClientRect().top)}`).join(),
+      focus: active === content ? 'content' : box.contains(active) ? active.dataset.id ?? active.className : 'outside', twice: ids.filter((id, i) => ids.indexOf(id) !== i),
+    };
+  });
+  await act(page, state, own);
+  await own.close();
+};
+const wanted = {};
+for (const [path, name] of [['/related-work/', 'Related work'], ['/essays/', 'Essays']]) {
+  const page = await browser.newPage();
+  await page.goto(origin + path);
+  wanted[path] = { name, text: await page.evaluate(() => { document.querySelector('.back').remove(); return document.querySelector('main').textContent; }) };
+  await page.close();
+}
+
+// every link opens the right content at the right entry; the main window keeps its place; Escape and the button give the focus back
+await withFront(async (page, state) => {
+  const links = page.locator(FRONT), n = await links.count();
+  const kinds = await links.evaluateAll((all) => ['.builds a', '.idea', '.series', '.more'].map((q) => all.filter((a) => a.matches(q)).length));
+  if (kinds.some((k) => !k) || kinds.reduce((a, b) => a + b) !== n) opens.push(`kinds of links: ${kinds} of ${n}`);
+  for (let i = 0; i < n; i++) {
+    const link = links.nth(i), href = await link.getAttribute('href'), [path, id] = href.split('#');
+    await link.scrollIntoViewIfNeeded();
+    const before = await state();
+    await link.click();
+    await page.locator('.second').waitFor();
+    const got = await state(), { name, text } = wanted[path];
+    if (got.name !== name || got.text !== text || got.role !== 'dialog' || got.modal) opens.push(`${href}: ${got.name}, ${got.role}, same text ${got.text === text}`);
+    if (got.lines !== (id ? `${id} 24` : '') || got.focus !== (id ?? 'content') || (!id && got.scroll)) opens.push(`${href}: line at "${got.lines}", focus on ${got.focus}, scrolled ${got.scroll}`);
+    if (got.twice.length) inside.push(`${href}: ids used twice: ${got.twice}`);
+    if (got.wide > 0) inside.push(`${href}: ${got.wide} too wide`);
+    if (got.path !== '/' || got.main !== before.main || got.stripes || !before.stripes) stays.push(`${href}: ${got.path}, from ${before.main} to ${got.main}, stripes ${before.stripes} then ${got.stripes}`);
+    if (i % 2) await page.keyboard.press('Escape');
+    else await page.locator('.shut').click();
+    const after = await state();
+    if (after.open || !after.stripes || !(await link.evaluate((a) => a === document.activeElement))) closing.push(`${href}: open ${after.open}, stripes ${after.stripes}, or the focus is not on the link`);
+    if (after.main !== before.main) stays.push(`${href}: closed at ${after.main}, not ${before.main}`);
+  }
+  // the link is out of view by then: focus without a jump
+  await links.first().click();
+  await page.locator('.second').waitFor();
+  await page.mouse.move(8, 300);
+  await page.mouse.wheel(0, 2500);
+  await page.waitForTimeout(200);
+  const far = (await state()).main;
+  await page.keyboard.press('Escape');
+  if (far < 2000 || (await state()).main !== far) closing.push(`link out of view: from ${far} to ${(await state()).main}`);
+});
+
+// one window: a second link changes its content and leaves it in its place; jumps, keys and wheel stay in it
+await withFront(async (page, state) => {
+  await page.locator('.builds a').first().click();
+  await page.locator('.second').waitFor();
+  await page.mouse.move(900, 110);
+  await page.mouse.down();
+  await page.mouse.move(1147, 163, { steps: 7 });
+  await page.mouse.up();
+  const first = await state();
+  if (first.x === 318 || first.x % 6 || first.y % 6) moving.push(`dragged to ${first.x}, ${first.y}`);
+  await page.locator('.series').first().evaluate((a) => a.click()); // wherever it is
+  await page.waitForFunction(() => document.querySelector('#second-title').textContent === 'Essays');
+  const next = await state();
+  if (next.x !== first.x || next.y !== first.y || await page.locator('.second').count() !== 1) opens.push(`a second link moves the window: ${first.x},${first.y} to ${next.x},${next.y}`);
+  await page.locator('.more[href="/related-work/"]').evaluate((a) => a.click());
+  await page.waitForFunction(() => document.querySelector('#second-title').textContent === 'Related work');
+  const was = await state();
+  for (const [key, good] of [['PageDown', (a, b) => b > a], ['Home', (a, b) => b === 0], ['End', (a, b) => b > a + 500]]) {
+    const a = (await state()).scroll;
+    await page.keyboard.press(key);
+    await page.waitForTimeout(500);
+    const now = await state();
+    if (!good(a, now.scroll) || now.main !== was.main) inside.push(`${key}: from ${a} to ${now.scroll}, main window ${was.main} to ${now.main}`);
+  }
+  await page.mouse.move(next.x + 100, next.y + 200);
+  await page.mouse.wheel(0, 3000); // at its end already
+  await page.waitForTimeout(200);
+  if ((await state()).main !== was.main) inside.push('the wheel in it scrolls the main window');
+  await page.locator('.second .jump a').nth(3).click();
+  const jump = await state();
+  if (jump.focus !== 'activity-and-tools' || !jump.open || jump.path !== '/' || jump.main !== was.main) inside.push(`a jump in it: ${JSON.stringify({ ...jump, text: '' })}`);
+  await page.keyboard.press('Tab');
+  if (!(await page.evaluate(() => document.activeElement.closest('[data-id="activity-and-tools"]') && document.activeElement.matches('a')))) inside.push('Tab does not go on from the entry');
+  // Tab reaches everything in it, with a ring
+  await page.locator('.second .page').focus();
+  await page.keyboard.press('Shift+Tab');
+  if ((await state()).focus !== 'shut') inside.push('Shift and Tab do not lead to the close button');
+  const count = await page.locator('.second a').count();
+  for (let i = 0; i < count; i++) {
+    await page.keyboard.press('Tab');
+    const seen = await page.evaluate(() => { const a = document.activeElement, s = getComputedStyle(a, a.matches('.entry h3 a') ? '::after' : null); return [[...document.querySelectorAll('.second a')].indexOf(a), s.outlineStyle, s.outlineWidth].join(' '); });
+    if (seen !== `${i} solid 2px`) inside.push(`Tab ${i}: ${seen}`);
+  }
+  await page.locator('.second .jump a').first().click({ modifiers: ['ControlOrMeta'] });
+  await page.waitForTimeout(500);
+  const tab = page.context().pages()[1];
+  if (!tab?.url().includes('/related-work/#')) inside.push(`a jump in a new tab leads to ${tab?.url()}`);
+  // printed, it is not there
+  await page.emulateMedia({ media: 'print' });
+  if (await page.locator('.second').isVisible()) inside.push('it is printed');
+});
+
+// contrast, in both versions and with both contents
+for (const colorScheme of ['light', 'dark']) await withFront(async (page) => {
+  for (const link of ['.idea', '.series']) {
+    await page.locator(link).first().click();
+    await page.locator('.second').waitFor();
+    await page.locator('.shut').hover();
+    inside.push(...(await page.evaluate(faint)).map((t) => `${colorScheme}, ${link}: contrast ${t}`));
+    const cross = await page.evaluate(() => { const s = getComputedStyle(document.querySelector('.shut')), body = getComputedStyle(document.body); return s.backgroundColor === body.color && s.color === body.backgroundColor; });
+    if (!cross) inside.push(`${colorScheme}: the close button does not swap its colours under the pointer`);
+    await page.keyboard.press('Escape');
+  }
+}, { colorScheme });
+
+// moving: every step is one of 6px, and the bar stays in reach, also when the browser window shrinks
+await withFront(async (page, state) => {
+  await page.locator('.idea').first().click();
+  await page.locator('.second').waitFor();
+  const reach = async (when) => {
+    const { x, y, width } = await state(), size = page.viewportSize();
+    const wide = Math.min(size.width, x + width) - Math.max(0, x);
+    if (x % 6 || y % 6 || y < 0 || y > size.height - 44 || wide < 130) moving.push(`${when}: ${x}, ${y}, ${wide} of the bar in reach`);
+    return { x, y, width, hold: Math.max(80, x + 80) };
+  };
+  const size = await reach('at first');
+  if (size.width !== 866) moving.push(`${size.width} wide, not 866`);
+  for (const [toX, toY] of [[3, 3], [1277, 797], [3, 797], [1277, 3], [700, 301]]) {
+    const { y, hold } = await reach('before');
+    await page.mouse.move(hold, y + 20);
+    await page.mouse.down();
+    for (let i = 1; i <= 5; i++) {
+      await page.mouse.move(hold + (toX - hold) * i / 5, y + 20 + (toY - y - 20) * i / 5);
+      await reach(`on the way to ${toX}, ${toY}`);
+    }
+    await page.mouse.up();
+  }
+  const { x, y, hold } = await reach('let go');
+  await page.mouse.move(hold + 60, y + 90);
+  if ((await state()).x !== x) moving.push('it follows the pointer after letting go');
+  await page.mouse.move(hold, y + 20);
+  await page.mouse.down();
+  await page.mouse.move(1277, 797, { steps: 4 });
+  await page.mouse.up();
+  await page.setViewportSize({ width: 1024, height: 600 });
+  await page.waitForTimeout(100);
+  await reach('browser window at 1024 by 600');
+  if (!(await state()).open) moving.push('closed at 1024 by 600');
+  await page.setViewportSize({ width: 1000, height: 600 });
+  await page.waitForTimeout(100);
+  if ((await state()).open) closing.push('still open at 1000 wide, where the links open pages');
+});
+
+// where the same links lead to the page
+const leadsTo = async (what, options, prepare = () => {}) => {
+  await Promise.all(['.builds a', '.idea', '.series', '.more[href="/related-work/"]', '.more[href="/essays/"]'].map((link) => withFront(async (page) => {
+    await prepare(page);
+    const one = page.locator(link).first(), href = await one.getAttribute('href');
+    await (options?.hasTouch ? one.tap() : one.click());
+    await page.waitForURL(origin + href, { timeout: 3000 }).catch(() => leads.push(`${what}, ${href}: ${page.url()}`));
+  }, options)));
+};
+await leadsTo('1000 wide', { viewport: { width: 1000, height: 800 } });
+await leadsTo('590 high', { viewport: { width: 1280, height: 590 } });
+await leadsTo('touch', { hasTouch: true, isMobile: true });
+await leadsTo('scripts off', { javaScriptEnabled: false });
+await leadsTo('loading fails', {}, (page) => page.route('**/*', (route) => (route.request().resourceType() === 'fetch' ? route.abort() : route.continue())));
+await leadsTo('the server says no', {}, (page) => page.route('**/*', (route) => (route.request().resourceType() === 'fetch' ? route.fulfill({ status: 500, body: '<main><h1>Error</h1></main>' }) : route.continue())));
+await Promise.all([{ modifiers: ['ControlOrMeta'] }, { modifiers: ['Shift'] }, { button: 'middle' }].flatMap((how) => ['.builds a', '.series', '.more'].map((link) => withFront(async (page, state, own) => {
+  const one = page.locator(link).first(), href = await one.getAttribute('href');
+  const [other] = await Promise.all([own.waitForEvent('page', { timeout: 3000 }).catch(() => null), one.click(how)]);
+  await other?.waitForURL(origin + href, { timeout: 3000 }).catch(() => {});
+  if (other?.url() !== origin + href || (await state()).open) leads.push(`${JSON.stringify(how)} ${href}: ${other?.url()}`);
+}))));
+await withFront(async (page) => {
+  await page.locator('.idea').first().click();
+  await page.locator('.second').waitFor();
+  await page.locator('.foot a[href="/imprint/"]').click();
+  await page.waitForURL('**/imprint/', { timeout: 3000 }).catch(() => leads.push('the imprint does not open as a page'));
+});
+// the last of two links counts, even if the first one loads longer
+await withFront(async (page, state) => {
+  await page.route('**/related-work/', async (route) => { await new Promise((done) => setTimeout(done, 600)); await route.continue(); });
+  await page.evaluate(() => { document.querySelector('.idea').click(); document.querySelector('.series').click(); });
+  await page.waitForTimeout(1200);
+  if ((await state()).name !== 'Essays') opens.push(`two links, one after the other: ${(await state()).name}`);
+});
+check('second window: every link of the front page to Related work and Essays opens it, at the right entry', opens);
+check('second window: the main window keeps its place and address, and loses its stripes meanwhile', stays);
+check('second window: moves in steps of 6px and stays in reach, also in a smaller browser window', moving);
+check('second window: Escape and the button close it, the focus is back on the link without a jump', closing);
+check('second window: no id twice, contrast, no sideways scrolling, jumps, keys and Tab stay in it, not printed', inside);
+check('second window: small, touch, scripts off, loading fails, new tab or window, imprint: the link leads to the page', leads);
 
 await browser.close();
 await server.stop();
