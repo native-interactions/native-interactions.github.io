@@ -1,5 +1,6 @@
 // The content scrolls inside the window, so the window has to do what browsers do only for a whole page:
 // keep the place, and answer the keys and the wheel wherever the pointer or the focus is.
+import { moves, wait } from '../lib/moves';
 import { inWindow, view } from '../lib/view';
 
 // Reload and the back button return to the same place: each entry of the history knows how far down it was.
@@ -41,3 +42,15 @@ addEventListener('keydown', (event) => {
 addEventListener('wheel', (event) => {
   if (inWindow() && !event.ctrlKey && !view.contains(event.target as Element)) view.scrollTop += event.deltaY;
 }, { passive: true });
+
+// A chosen part in the header blinks twice, then the window jumps there
+if (moves('menuBlink')) {
+  let last: Element;
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('.top nav a')) link.addEventListener('click', async (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    event.preventDefault();
+    last = link;
+    for (let i = 0; i < 4; i++) { link.classList.toggle('blink'); await wait(55); }
+    if (last === link) location.href = link.href;
+  });
+}

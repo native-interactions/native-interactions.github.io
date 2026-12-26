@@ -132,7 +132,7 @@ const counts = [
             <span class="ar"><Icon name="next" size={30} /></span>
             <div>
               <span class="px">It shows its guess</span>
-              <div class="box open"><span class="note">I took that as</span><span class="says">open the window?</span></div>
+              <div class="box open"><span class="note">I took that as</span><span class="says"><span class="first-guess">open the window?</span><span class="next-guess" aria-hidden="true" hidden>open the door</span></span></div>
             </div>
             <span class="ar"><Icon name="next" size={30} /></span>
             <div>
@@ -157,7 +157,7 @@ const counts = [
             <div>
               <div class="frame">
                 <Picture name="panel-door" id="verbs" alt={door} />
-                <div class="blk verbs"><span>Open <mark>door</mark></span><span class="wrap">{['Open', 'Look at', 'Use', 'Push', 'Pull', 'Talk to'].map((verb) => <><span>{verb}</span>{' '}</>)}</span></div>
+                <div class="blk verbs"><span><span class="verb">Open</span> <mark>door</mark></span><span class="wrap">{['Open', 'Look at', 'Use', 'Push', 'Pull', 'Talk to'].map((verb) => <><span>{verb}</span>{' '}</>)}</span></div>
               </div>
               <p class="small"><strong>Verb bar.</strong> <span class="quiet">You pick from the verbs the game offers.</span></p>
             </div>
@@ -248,6 +248,7 @@ const counts = [
   </main>
 </Page>
 
+<script>import '../scripts/pictures';</script>
 <script>
   import { scroller, view, visible } from '../lib/view';
 

@@ -5,6 +5,7 @@ import '../styles/site.css';
 import '../styles/states.css';
 import Icon from '../components/Icon.astro';
 import Out from '../components/Out.astro';
+import { moves } from '../lib/moves';
 
 interface Props {
   title: string;
@@ -64,7 +65,7 @@ const parts = [['theory', 'Theory'], ['related-work', 'Related work'], ['essays'
           {parts.map(([id, label]) => <a class="nv" href={`${base}#${id}`} data-label={label} aria-current={current === id ? 'true' : undefined}>{label}</a>)}
         </nav>
         <button class="nv theme" type="button" data-label="Light" hidden>Dark</button>
-        <script is:inline>
+        <script is:inline define:vars={{ dissolves: moves('themeDissolve') }}>
           (() => {
             const button = document.querySelector('.theme'), root = document.documentElement;
             const device = matchMedia('(prefers-color-scheme: dark)');
@@ -73,10 +74,15 @@ const parts = [['theory', 'Theory'], ['related-work', 'Related work'], ['essays'
               button.textContent = other() === 'dark' ? 'Dark' : 'Light';
               button.setAttribute('aria-label', `Switch to the ${other()} version`);
             };
-            button.addEventListener('click', () => {
+            const change = () => {
               root.dataset.theme = other();
               name();
               try { localStorage.setItem('ni-theme', root.dataset.theme); } catch {} // not kept, but switched
+            };
+            button.addEventListener('click', () => {
+              // through a pixel raster, see "dissolve" in states.css
+              if (dissolves && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(change);
+              else change();
             });
             device.addEventListener('change', name);
             addEventListener('pageshow', name);
