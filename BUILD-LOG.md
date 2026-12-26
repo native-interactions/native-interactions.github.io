@@ -258,6 +258,19 @@ Two commits: the window, the checks. On the front page every link to Related wor
 
 Not tested: Firefox, Safari itself, a real touch device (only emulated), a screen reader.
 
+## Changes, round 10 (`changes-10.md`, 2026-12-26): stronger contrast
+
+Colours of text and lines only. Running text, descriptions, pixel labels, tags and the words in the strip of counts stand in ink; the quiet green and the hairlines are darker (`tokens.css`). The second window takes the same styles.
+
+**Where the file was open**
+- The part numbers of essays ("1", "Part I") are in the pixel font but not `.px`: they stay quiet, because they stand beside the title.
+- "in your words" and "I took that as" in claim 4 stay quiet: they stand beside what is said.
+- The line above "Back to the top" keeps the old quiet `#45564D`, written into `site.css`: the footer stays as it is.
+
+**Checks**: the contrast check asks 8 to 1 of quiet text; new: ink and quiet by colour, on all four pages, light and dark. Build and `npm run check` pass. Four pages at 1280 and 390 and the second window at 1280 (it does not open below 1024), light and dark, by eye: pass.
+
+Not tested: Firefox, Safari, a real phone or screen.
+
 ## For Felix, by hand
 
 1. Look at the points for Safari, Firefox and the phone in the reports of rounds 8 and 9, then push.
