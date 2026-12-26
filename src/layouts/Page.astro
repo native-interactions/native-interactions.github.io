@@ -9,7 +9,7 @@ import Out from '../components/Out.astro';
 interface Props {
   title: string;
   description: string;
-  /** the part of the top row this page belongs to */
+  /** the part in the header this page belongs to */
   current?: string;
 }
 const { title, description, current } = Astro.props;
@@ -55,56 +55,67 @@ const parts = [['theory', 'Theory'], ['related-work', 'Related work'], ['essays'
     <link rel="preload" href="/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/dm-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
   </head>
-  <body id="top">
-    <header class="top">
-      <a class="home" href={front ? '#top' : '/'}><Icon name="mark" size={24} /><span class="name">Native Interactions</span></a>
-      <nav aria-label="On this page">
-        {parts.map(([id, label]) => <a class="nv" href={`${base}#${id}`} data-label={label} aria-current={current === id ? 'true' : undefined}>{label}</a>)}
-      </nav>
-      <button class="nv theme" type="button" data-label="Light" hidden>Dark</button>
-      <script is:inline>
-        (() => {
-          const button = document.querySelector('.theme'), root = document.documentElement;
-          const device = matchMedia('(prefers-color-scheme: dark)');
-          const other = () => ((root.dataset.theme ?? (device.matches ? 'dark' : 'light')) === 'dark' ? 'light' : 'dark');
-          const name = () => {
-            button.textContent = other() === 'dark' ? 'Dark' : 'Light';
-            button.setAttribute('aria-label', `Switch to the ${other()} version`);
-          };
-          button.addEventListener('click', () => {
-            root.dataset.theme = other();
+  <body>
+    <div class="window">
+      <header class="top">
+        <a class="home" href={front ? '#top' : '/'}><Icon name="mark" size={24} /><span class="name">Native Interactions</span></a>
+        <Out class="by" href="https://portfolio.kalkuhl.net">by Felix Kalkuhl</Out>
+        <nav aria-label="On this page">
+          {parts.map(([id, label]) => <a class="nv" href={`${base}#${id}`} data-label={label} aria-current={current === id ? 'true' : undefined}>{label}</a>)}
+        </nav>
+        <button class="nv theme" type="button" data-label="Light" hidden>Dark</button>
+        <script is:inline>
+          (() => {
+            const button = document.querySelector('.theme'), root = document.documentElement;
+            const device = matchMedia('(prefers-color-scheme: dark)');
+            const other = () => ((root.dataset.theme ?? (device.matches ? 'dark' : 'light')) === 'dark' ? 'light' : 'dark');
+            const name = () => {
+              button.textContent = other() === 'dark' ? 'Dark' : 'Light';
+              button.setAttribute('aria-label', `Switch to the ${other()} version`);
+            };
+            button.addEventListener('click', () => {
+              root.dataset.theme = other();
+              name();
+              try { localStorage.setItem('ni-theme', root.dataset.theme); } catch {} // not kept, but switched
+            });
+            device.addEventListener('change', name);
+            addEventListener('pageshow', name);
             name();
-            try { localStorage.setItem('ni-theme', root.dataset.theme); } catch {} // not kept, but switched
-          });
-          device.addEventListener('change', name);
-          addEventListener('pageshow', name);
-          name();
-          button.hidden = false;
-        })();
-      </script>
-    </header>
-    <slot />
-    <footer class="foot">
-      <div class="wrap cols">
-        <div>
-          <span class="home"><Icon name="mark" size={24} />Native Interactions</span>
-          <span class="claimline">The system should do the translating, not the person.</span>
-        </div>
-        <div>
-          <span class="px">{front ? 'On this page' : 'Front page'}</span>
-          {parts.map(([id, label]) => <a href={`${base}#${id}`}>{label}</a>)}
-        </div>
-        <div>
-          <span class="px">Elsewhere</span>
-          <Out href="https://nativeui.substack.com">Substack&nbsp;<span aria-hidden="true">↗</span></Out>
-          <Out href="https://github.com/native-interactions">GitHub&nbsp;<span aria-hidden="true">↗</span></Out>
-        </div>
-        <div>
-          <span class="px">About</span>
-          <a href="/imprint/">Imprint</a>
-        </div>
+            button.hidden = false;
+          })();
+        </script>
+      </header>
+      <div class="view">
+        <div id="top"></div>
+        <slot />
+        <footer class="foot">
+          <div class="wrap cols">
+            <div>
+              <span class="home"><Icon name="mark" size={24} />Native Interactions</span>
+              <span class="claimline">The system should do the translating, not the person.</span>
+            </div>
+            <div>
+              <span class="px">{front ? 'On this page' : 'Front page'}</span>
+              {parts.map(([id, label]) => <a href={`${base}#${id}`}>{label}</a>)}
+            </div>
+            <div>
+              <span class="px">Elsewhere</span>
+              <Out href="https://nativeui.substack.com">Substack&nbsp;<span aria-hidden="true">↗</span></Out>
+              <Out href="https://github.com/native-interactions">GitHub&nbsp;<span aria-hidden="true">↗</span></Out>
+            </div>
+            <div>
+              <span class="px">About</span>
+              <a href="/imprint/">Imprint</a>
+            </div>
+          </div>
+          <div class="wrap end"><span>© 2026 <Out href="https://portfolio.kalkuhl.net">Felix Kalkuhl</Out>. Exploratory research, formerly Native UI. Last reviewed December 2026.</span><a href="#top">Back to the top&nbsp;<span aria-hidden="true">↑</span></a></div>
+        </footer>
       </div>
-      <div class="wrap end"><span>© 2026 <Out href="https://portfolio.kalkuhl.net">Felix Kalkuhl</Out>. Exploratory research, formerly Native UI. Last reviewed December 2026.</span><a href="#top">Back to the top&nbsp;<span aria-hidden="true">↑</span></a></div>
-    </footer>
+    </div>
+    <script is:inline>
+      // Reload and back: the place in the window, before the first paint. Kept by src/scripts/window.ts.
+      if (typeof history.state?.y === 'number') document.querySelector('.view').scrollTop = history.state.y;
+    </script>
+    <script>import '../scripts/window';</script>
   </body>
 </html>

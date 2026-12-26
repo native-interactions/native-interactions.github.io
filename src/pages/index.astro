@@ -249,12 +249,14 @@ const counts = [
 </Page>
 
 <script>
-  // Marks the part you are in in the top row. Nothing depends on it.
+  import { scroller, view, visible } from '../lib/view';
+
+  // Marks the part you are in in the header. Nothing depends on it.
   const parts = [...document.querySelectorAll<HTMLElement>('.part')];
   const links = document.querySelectorAll('.nv');
   const partOf = (hash: string) => parts.find((part) => `#${part.id}` === hash);
-  // A part someone chose keeps the bar until they scroll on themselves: a short part near the end
-  // of the page cannot reach the top, so its place alone would give the bar to a neighbour.
+  // A part someone chose stays marked until they scroll on themselves: a short part near the end
+  // of the page cannot reach the top, so its place alone would mark a neighbour.
   let chosen = partOf(location.hash);
   const show = (now?: HTMLElement) => {
     for (const link of links) {
@@ -264,9 +266,11 @@ const counts = [
   };
   const mark = () => {
     const box = chosen?.getBoundingClientRect();
-    if (box && box.top < innerHeight && box.bottom > 0) return show(chosen);
-    const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
-    show(atEnd ? parts.at(-1) : parts.findLast((part) => part.getBoundingClientRect().top <= innerHeight * 0.4));
+    const { top, height } = visible();
+    if (box && box.top < top + height && box.bottom > top) return show(chosen);
+    const all = scroller();
+    const atEnd = all.scrollTop + all.clientHeight >= all.scrollHeight - 2;
+    show(atEnd ? parts.at(-1) : parts.findLast((part) => part.getBoundingClientRect().top - top <= height * 0.4));
   };
   for (const input of ['wheel', 'touchmove', 'pointerdown', 'keydown']) addEventListener(input, () => { chosen = undefined; }, { passive: true });
   addEventListener('click', (event) => {
@@ -275,7 +279,7 @@ const counts = [
     chosen = partOf(link.getAttribute('href') ?? '');
     if (chosen) show(chosen);
   });
-  addEventListener('scroll', mark, { passive: true });
+  for (const each of [window, view]) each.addEventListener('scroll', mark, { passive: true });
   addEventListener('resize', mark);
   addEventListener('load', mark);
   if (chosen) show(chosen);

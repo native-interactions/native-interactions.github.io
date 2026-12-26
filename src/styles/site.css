@@ -1,9 +1,9 @@
 /* Layout of the four pages. Values come from the boards; colours, lines and dots from tokens.css. */
-:root { color-scheme: light dark; --pad: var(--ni-page-pad); --part-pad: 48px 56px 64px; }
+:root { color-scheme: light dark; --pad: var(--ni-page-pad); }
 [data-theme="light"] { color-scheme: light; }
 [data-theme="dark"] { color-scheme: dark; }
-html { scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--ni-paper); color: var(--ni-ink); font: 400 16px/1.5 var(--ni-font); -webkit-font-smoothing: antialiased; overflow-wrap: break-word; }
+html { scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; padding: 10px 16px 16px 10px; background: var(--ni-paper); color: var(--ni-ink); font: 400 16px/1.5 var(--ni-font); -webkit-font-smoothing: antialiased; overflow-wrap: break-word; }
 h1, h2, h3, p, blockquote, address { margin: 0; font-style: normal; }
 a { color: inherit; }
 strong { font-weight: 600; }
@@ -38,24 +38,33 @@ strong { font-weight: 600; }
 .builds a, .who a, .tries a { display: inline-block; padding: 2px 0; }
 .who { margin: -2px 0; }
 
-/* top row */
-.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 0 32px; padding: 16px var(--pad); background: var(--ni-paper); border-bottom: var(--ni-hairline); }
-.home { display: flex; align-items: center; gap: 8px; padding: 10px 0; font-weight: 600; text-decoration: none; }
-.top nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 0 28px; }
-.nv { padding: 12px 0; }
-.nv::after { content: attr(data-label); display: block; height: 0; overflow: hidden; visibility: hidden; font-weight: 600; } /* holds the bold width, so nothing moves */
-.theme { flex: none; margin: 0; padding: 12px 0 12px 28px; border: 0; border-radius: 0; background: linear-gradient(var(--ni-line), var(--ni-line)) 0 50% / 1px 24px no-repeat; font: inherit; text-align: left; cursor: pointer; }
+/* The window: one for the whole site. Here as on a phone: the page scrolls, the header sticks, frame and
+   pattern are thin edges. On a larger screen (end of this file) the content scrolls inside it instead. */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--ni-desk); } /* an element of its own: iOS does not hold a fixed background still */
+.window { box-shadow: 5px 5px 0 var(--ni-drop); }
+.view { position: relative; border: var(--ni-rule); border-top: 0; background: var(--ni-paper); }
+
+/* its header: stripes, 2px ink and 4px paper, with paper fields on them */
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; padding: 8px 50px 8px 33px; border: var(--ni-rule); line-height: 24px;
+  background: repeating-linear-gradient(var(--ni-ink) 0 2px, var(--ni-paper) 2px 6px) 0 8px / 100% 38px no-repeat, var(--ni-paper); }
+.home { display: flex; align-items: center; gap: 8px; font-weight: 600; text-decoration: none; }
+.top .home { padding: 7px 10px 7px 14px; background: var(--ni-paper); }
+.by { display: none; padding: 7px 14px 7px 4px; background: var(--ni-paper); color: var(--ni-quiet); font-size: 14px; text-underline-offset: 3px; white-space: nowrap; }
+.top nav { display: flex; margin: 0 14px 0 auto; }
+.nv { padding: 7px 13px; background: var(--ni-paper); white-space: nowrap; }
+.theme { flex: none; margin: 0; border: 0; border-radius: 0; font: inherit; text-align: left; cursor: pointer; }
+.theme::after { content: attr(data-label); display: block; height: 0; overflow: hidden; visibility: hidden; } /* holds the width of the longer word, so nothing moves */
 
 /* opening */
-.opening { display: flex; flex-wrap: wrap; align-items: center; gap: 48px 64px; padding: 64px var(--pad); }
+.opening { display: flex; flex-wrap: wrap; align-items: center; gap: 48px 64px; padding: 40px var(--pad) 44px; }
 .opening > div:first-child { flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
-.opening h1 { font: var(--ni-text-display); letter-spacing: -0.035em; }
+.opening h1 { font: var(--ni-text-display); letter-spacing: -0.035em; text-wrap: balance; }
 .lead { max-width: 520px; font: var(--ni-text-lead); }
 .opening .wrap { align-items: center; gap: 12px 24px; }
 .opening .frame { flex: 0 1 400px; min-width: 0; }
 
 /* strip of counts */
-.strip { display: flex; border-top: var(--ni-rule); }
+.strip { display: flex; border-top: var(--ni-rule); border-bottom: var(--ni-hairline); }
 .dp { flex: 1 1 200px; min-width: 0; display: flex; align-items: baseline; gap: 10px; padding: 20px 24px; text-decoration: none; }
 .dp:first-child { padding-left: var(--pad); }
 .dp + .dp { border-left: var(--ni-hairline); }
@@ -64,8 +73,10 @@ strong { font-weight: 600; }
 .dp .l { min-width: 0; line-height: 1.4; color: var(--ni-quiet); }
 .dp .l span { color: var(--ni-ink); }
 
-/* parts of the front page */
-.part { display: flex; flex-direction: column; gap: 32px; padding: var(--part-pad); border-top: var(--ni-rule); }
+/* parts of the front page, set apart by space alone */
+.part { display: flex; flex-direction: column; gap: 32px; padding: 112px var(--pad) 0; }
+.part:first-of-type { padding-top: 56px; }
+.part:last-of-type { padding-bottom: 72px; }
 .part > header { display: flex; flex-direction: column; gap: 8px; }
 .part h2, .page h1 { font: var(--ni-text-part); letter-spacing: -0.025em; }
 blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); font-size: 24px; line-height: 1.45; letter-spacing: -0.01em; }
@@ -160,7 +171,7 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
 .entry > :nth-child(3) { flex: 2 1 320px; min-width: 0; color: var(--ni-quiet); }
 .entry h3 { font-size: 18px; line-height: 1.35; font-weight: 600; }
 .entry h3 a { display: inline-block; text-decoration: none; }
-/* arriving at an entry: scroll-padding on html clears the top row, this adds air; a line marks the entry */
+/* arriving at an entry: this adds air above it; a line marks the entry */
 .entry, .groups section { scroll-margin-top: 12px; }
 .entry:target::before { content: ""; position: absolute; inset: 0 auto 0 -14px; border-left: var(--ni-rule); }
 /* the title's link covers the whole row; the author links sit above it */
@@ -195,8 +206,12 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
 .end a { color: var(--ni-mint); text-decoration: underline; }
 .end span a { color: inherit; }
 
-/* side by side, the three panels end on one line */
-@media (min-width: 1041px) { .blk { height: 116px; } }
+@media (min-width: 1041px) {
+  .by { display: block; }
+  /* side by side the panels are narrow: three lines have to fit the strip */
+  .blk { padding: 10px 16px; gap: 2px; font-size: 16px; line-height: 1.35; }
+  .blk.verbs { padding: 10px 16px; gap: 6px; }
+}
 
 /* sequences stack before their arrows would wrap */
 @media (max-width: 1040px) {
@@ -205,22 +220,28 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
   .panels .ar { align-self: flex-start; margin: 0 0 0 155px; transform: rotate(90deg); }
 }
 
+/* no room for the name beside the parts: the mark stands alone */
+@media (max-width: 799px) {
+  .top .name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
 /* phone */
 @media (max-width: 719px) {
-  :root { --pad: 20px; --part-pad: 40px 20px 48px; }
-  html { scroll-padding-top: 72px; }
-  .top { padding: 4px var(--pad); gap: 0 12px; }
-  .top .name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .top nav { gap: 0 16px; }
-  .theme { padding-left: 12px; }
-  .opening { padding: 40px 20px 48px; }
-  .opening h1 { font-size: 40px; line-height: 1.05; }
+  :root { --pad: 18px; }
+  .top { padding: 8px 6px; font-size: 14px; }
+  .top .home, .nv { padding-left: 5px; padding-right: 5px; }
+  .top nav { margin-right: 5px; }
+  .opening { padding: 28px var(--pad) 32px; }
+  .opening h1 { font-size: 36px; }
   .strip { flex-wrap: wrap; }
-  .dp, .dp:first-child { flex: 0 0 50%; box-sizing: border-box; padding: 16px 20px; }
+  .dp, .dp:first-child { flex: 0 0 50%; box-sizing: border-box; padding: 16px var(--pad); }
   .dp:nth-child(odd) { border-left: 0; }
   .dp:nth-child(n + 3) { border-top: var(--ni-hairline); }
   .dp b { font-size: 30px; }
-  .part h2, .page h1 { font-size: 30px; line-height: 1.15; }
+  .part { padding-top: 72px; }
+  .part:first-of-type { padding-top: 44px; }
+  .part:last-of-type { padding-bottom: 36px; }
+  .part h2, .page h1 { font-size: 32px; }
   blockquote { font-size: 20px; }
   .claim { gap: 12px; }
   .num { flex-basis: 32px; height: 32px; }
@@ -237,7 +258,7 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
   .guess .ar, .panels .ar { align-self: center; margin: 0; transform: rotate(90deg); }
   .idea > :first-child { flex: 1 1 100%; }
   .unbuilt { padding: 20px; }
-  .page { padding: 40px 20px 48px; }
+  .page { padding: 40px var(--pad) 48px; }
   .back, .jump a { padding: 10px 0; }
   .entry > :nth-child(1) { flex: 0 0 100%; }
   .start { padding: 16px; }
@@ -245,14 +266,32 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
   .facts h2 { flex-basis: 100%; }
   .foot a { padding: 10px 0; }
 }
-/* the switch needs room: smaller labels, and on the narrowest screens the parts get a line of their own */
-@media (max-width: 429px) {
-  .top { gap: 0 10px; font-size: 14px; }
-  .top nav { gap: 0 clamp(8px, (100vw - 332px) / 4, 14px); }
-  .theme { padding-left: 10px; }
-}
+/* on the narrowest screens the mark makes room for the parts and the switch */
 @media (max-width: 359px) {
-  html { scroll-padding-top: 116px; }
-  .top { flex-wrap: wrap; }
-  .top nav { order: 1; flex-basis: 100%; justify-content: space-between; }
+  .top .home { display: none; }
+  .nv { padding-left: 4px; padding-right: 4px; }
+}
+
+/* The window stands still and its content scrolls inside it. The same limits are in src/lib/view.ts. */
+@media screen and (min-width: 720px) and (min-height: 500px) {
+  html { height: 100%; overflow: hidden; }
+  /* fills the screen up to 1280 wide, centred above that */
+  body { box-sizing: border-box; height: 100dvh; padding: 28px max(48px, 50vw - 640px) 58px max(44px, 50vw - 640px); }
+  .window { display: flex; flex-direction: column; height: 100%; box-shadow: 8px 8px 0 var(--ni-drop); }
+  .top { position: static; flex: none; }
+  .view { flex: 1; min-height: 0; overflow: auto; }
+  .view::-webkit-scrollbar { width: 19px; }
+  .view::-webkit-scrollbar-track { border-left: var(--ni-rule); background: var(--ni-track); }
+  .view::-webkit-scrollbar-thumb { border: var(--ni-rule); border-right: 0; background: var(--ni-paper); }
+}
+/* only without the rules above: in Chrome this one would switch them off */
+@supports not selector(::-webkit-scrollbar) { .view { scrollbar-color: var(--ni-ink) var(--ni-paper); } }
+
+/* on paper: the text, without the window */
+@media print {
+  body { padding: 0; }
+  body::before, .top { display: none; }
+  .window { box-shadow: none; }
+  .view { border: 0; }
+  .bar i, .blk { print-color-adjust: exact; } /* their fill carries the meaning */
 }
