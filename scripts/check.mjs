@@ -136,7 +136,7 @@ await Promise.all(LOOKED.map(async (path) => {
   for (let i = 0; i < facts.hrefs.length + 1; i++) {
     await page.keyboard.press('Tab');
     const seen = await page.evaluate(() => {
-      const a = document.activeElement, s = getComputedStyle(a, a.matches('.entry h3 a, .series h3 a, .essay h3 a') ? '::after' : null), r = a.getBoundingClientRect();
+      const a = document.activeElement, s = getComputedStyle(a, a.matches('.entry h3 a, .series h3 a, .essay h3 a, .first h3 a, .start h2 a') ? '::after' : null), r = a.getBoundingClientRect();
       const view = document.querySelector('.view').getBoundingClientRect();
       return { index: [...document.querySelectorAll('a, button')].indexOf(a), ring: `${s.outlineStyle} ${s.outlineWidth}`, hidden: !a.closest('.top') && (r.bottom <= view.top || r.top >= view.bottom), text: a.textContent.trim() };
     });
@@ -626,7 +626,7 @@ await withFront(async (page, state) => {
   const count = await page.locator('.second a').count();
   for (let i = 0; i < count; i++) {
     await page.keyboard.press('Tab');
-    const seen = await page.evaluate(() => { const a = document.activeElement, s = getComputedStyle(a, a.matches('.entry h3 a, .series h3 a, .essay h3 a') ? '::after' : null); return [[...document.querySelectorAll('.second a')].indexOf(a), s.outlineStyle, s.outlineWidth].join(' '); });
+    const seen = await page.evaluate(() => { const a = document.activeElement, s = getComputedStyle(a, a.matches('.entry h3 a, .series h3 a, .essay h3 a, .first h3 a, .start h2 a') ? '::after' : null); return [[...document.querySelectorAll('.second a')].indexOf(a), s.outlineStyle, s.outlineWidth].join(' '); });
     if (seen !== `${i} solid 2px`) inside.push(`Tab ${i}: ${seen}`);
   }
   await page.locator('.second .jump a').first().click({ modifiers: ['ControlOrMeta'] });

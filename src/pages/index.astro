@@ -7,7 +7,7 @@ import Tag from '../components/Tag.astro';
 import Bar from '../components/Bar.astro';
 import Icon from '../components/Icon.astro';
 import Picture from '../components/Picture.astro';
-import { claims, claimsOf } from '../data/claims';
+import { allClaims, claims, claimsOf } from '../data/claims';
 import related from '../data/related-work.json';
 import essays from '../data/essays.json';
 
@@ -202,15 +202,15 @@ const counts = [
         <p class="body">The essays live on Substack. If you read one, read the first.</p>
       </header>
       <div class="halves library">
-        <Out class="row first" href={essays.start_here.url}>
+        <div class="row first">
           <span class="frame pic"><img src="/pictures/cover-question.svg" width="520" height="270" alt="A question mark on a dotted field." /></span>
           <div>
             <span class="px">Start here. December 2026</span>
-            <h3 class="t24"><span class="t">{essays.start_here.title}</span>&nbsp;<span aria-hidden="true">↗</span></h3>
+            <h3 class="t24"><Out href={essays.start_here.url}><span class="t">{essays.start_here.title}</span>&nbsp;<span aria-hidden="true">↗</span></Out></h3>
             <span class="body">The essay that sets out the idea as it stands: what native means, why the whole loop counts, and why a system that guesses has to let you correct it.</span>
-            <span class="note">Sets out all five claims</span>
+            <span class="note">Sets out <a class="tx" href="#theory">{allClaims}</a></span>
           </div>
-        </Out>
+        </div>
         <div>
           <p class="px" style="margin-bottom: 8px">Earlier series</p>
           {seriesRows.map((series) => (

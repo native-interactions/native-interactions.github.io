@@ -59,3 +59,8 @@ export const essaysOf = (n: number) => all.filter((each) => each.numbers.include
 // these two stop the build
 for (const { essay, numbers } of all) for (const n of numbers) if (!claims[n - 1]) throw new Error(`${essay.url} names claim ${n}, which does not exist`);
 claims.forEach((claim, i) => { if (!essaysOf(i + 1).length) throw new Error(`No essay explores claim ${i + 1}, ${claim.id}`); });
+
+/** "all five claims", for the first essay, which sets out every one of them */
+const word = ['two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][claims.length - 2];
+if (!word) throw new Error(`No word for ${claims.length} claims`);
+export const allClaims = `all ${word} claims`;

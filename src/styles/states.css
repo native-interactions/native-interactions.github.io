@@ -27,10 +27,10 @@ footer a:focus-visible { outline-color: var(--ni-mint); } /* the footer is dark 
 
 /* title of an entry: its link covers the row, so the ring goes around the row */
 .entry h3 a:focus-visible, .idea:focus-visible .t { text-decoration: underline; text-underline-offset: 4px; }
-:is(.entry, .series, .essay) h3 a:focus-visible { outline: none; }
-:is(.entry, .series, .essay) h3 a:focus-visible::after { outline: 2px solid var(--ni-ink); outline-offset: 6px; }
+:is(.entry, .series, .essay, .first, .start) :is(h2, h3) a:focus-visible { outline: none; }
+:is(.entry, .series, .essay, .first, .start) :is(h2, h3) a:focus-visible::after { outline: 2px solid var(--ni-ink); outline-offset: 6px; }
 
-/* row with a picture: one link */
+/* a row that is one link */
 .row:focus-visible { outline-offset: 6px; }
 
 /* under the pointer: only for a real pointer, so a tap on a touch screen leaves nothing behind */
@@ -41,7 +41,7 @@ footer a:focus-visible { outline-color: var(--ni-mint); } /* the footer is dark 
   .shut:hover { background: var(--ni-ink); color: var(--ni-paper); }
   .by:hover { color: var(--ni-ink); }
   .tx:hover { text-decoration-thickness: 3px; }
-  .dp:hover .l, a.row:hover .t, :is(.entry, .series, .essay) h3 a:hover, .back:hover, .jump a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .dp:hover .l, a.row:hover .t, :is(.first, .start) a:hover .t, :is(.entry, .series, .essay) h3 a:hover, .back:hover, .jump a:hover { text-decoration: underline; text-underline-offset: 4px; }
   .win:hover:not(:focus-visible) { outline: 3px solid var(--ni-ink); outline-offset: 4px; }
   .foot a:hover { color: var(--ni-mint); text-decoration: underline; }
 }

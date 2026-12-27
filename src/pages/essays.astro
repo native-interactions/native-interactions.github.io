@@ -2,7 +2,7 @@
 import Page from '../layouts/Page.astro';
 import Out from '../components/Out.astro';
 import ClaimLinks from '../components/ClaimLinks.astro';
-import { claims, claimsOf, essayId } from '../data/claims';
+import { allClaims, claims, claimsOf, essayId } from '../data/claims';
 import essays from '../data/essays.json';
 
 const { start_here: start, series } = essays;
@@ -21,14 +21,15 @@ const split = (title: string, i: number) => {
       <h1>Essays</h1>
       <p class="body">{intro}</p>
     </header>
-    <Out class="row start" id="start-here" href={start.url}>
+    <div class="row start" id="start-here">
       <span class="frame"><img src="/pictures/cover-question.svg" width="520" height="270" alt="A question mark on a dotted field." /></span>
       <div>
         <span class="px">Start here. December 2026</span>
-        <h2 class="t24 t">{start.title}&nbsp;<span aria-hidden="true">↗</span></h2>
+        <h2 class="t24"><Out href={start.url}><span class="t">{start.title}&nbsp;<span aria-hidden="true">↗</span></span></Out></h2>
         <span class="body">{start.line}</span>
+        <span class="note">Sets out <a class="tx" href="/#theory">{allClaims}</a></span>
       </div>
-    </Out>
+    </div>
     <p class="body" style="font-size: 16px">The {earlier} earlier essays are the exploration that led there. They use an older name, Native UI, and some terms have changed since.</p>
     {series.map((s) => (
       <section class="wrap group" id={s.id} data-claim={claims.findIndex((claim) => claim.series === s.id) + 1 || undefined}>

@@ -312,3 +312,9 @@ After round 11 (2026-12-26): on a tall screen the footer of the 404 page now sit
 - Series and essay rows are built like a Related work entry. Claim links in the second window close it and go to the claim. No arrow on links inside a line.
 - The adventure games essays are marked for `/essays/#adventure-games` whoever leads there to the Essays page itself: the address cannot tell claim 5 from the series row. In the second window the series row still marks the series.
 - **Checks.** `.series` is now its title link; the ring is read from the title's cover; a claim link expects exactly its essays marked, the first at the top and focused; new: Essays page marking and a claim link from the window. Build and `npm run check` pass, both build stops tried by hand. Front page and Essays page at 1280 and 390, light and dark, by eye; every new link clicked at both widths. Not tested: Firefox, Safari, a real phone.
+
+## Changes, round 14 (2026-12-27): the first essay links to the theory
+
+- "Sets out all five claims" on the front page, with "all five claims" leading to `#theory`; the same line, new, on the "Start here" card of the Essays page. The number is `claims.length` as a word (`allClaims` in `claims.ts`); the build stops if it has no word (two to ten).
+- Both cards are built like the series and essay rows: the title is the link and covers the card, the claim link lies above it. In the second window the existing rule for claim links closes it; `second.ts` is unchanged.
+- **Checks.** The two ring lookups in `check.mjs` also name the card titles. Build and `npm run check` pass. Both cards at 1280 and 390, light and dark, by eye; the claim link clicked on both pages and in the second window, and the card beside it, opens the essay in a new tab. Not tested: Firefox, Safari, a real phone.
