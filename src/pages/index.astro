@@ -21,11 +21,14 @@ const entryOf = (label: string) => {
   if (!entry) throw new Error(`No entry for ${label}`);
   return entry;
 };
+// Raise this when a new probe goes live. The status line and the count follow.
+const builds: number = 1;
+const status = `Exploratory research, in essays and ${builds === 1 ? 'a first build' : 'small builds'}.`;
 const counts = [
   [claims.length, 'claims', 'theory'],
   [ideaCount, 'related ideas', 'related-work'],
   [essayCount, 'essays', 'essays'],
-  [1, 'build to try', 'lab'],
+  [builds, `${builds === 1 ? 'build' : 'builds'} to try`, 'lab'],
 ];
 ---
 <Page title="Native Interactions" description={lead}>
@@ -36,7 +39,7 @@ const counts = [
         <p class="lead">{lead}</p>
         <div class="wrap">
           <Out class="btn" href={essays.start_here.url}>Read the first essay <span aria-hidden="true">↗</span></Out>
-          <span class="small quiet">Exploratory research, not yet tested with people.</span>
+          <span class="small quiet">{status}</span>
         </div>
       </div>
       <div class="frame"><Picture name="door" alt={door} /></div>
@@ -66,7 +69,7 @@ const counts = [
 
       <div>
         <Claim id="for-someone">
-          <Fragment slot="evidence"><Tag>Definition</Tag>Chosen and not proven.</Fragment>
+          <Fragment slot="evidence"><Tag>Definition</Tag>My starting point.</Fragment>
           <p class="body">A keyboard shortcut is native for an editor in the middle of a cut and opaque to someone opening the program for the first time. Most of what feels native is learned.</p>
           <div class="stack" style="gap: 12px">
             <div class="stack pics" style="gap: 12px">
@@ -103,11 +106,11 @@ const counts = [
               </div>
             ))}
           </div>
-          <p class="body">The more of the three you can do in your own terms, the more native the interaction. It is a matter of degree, with one floor: correction (claim 4).</p>
+          <p class="body">The more of the three you can do in your own terms, the more native the interaction. It is a matter of degree, with one minimum: you can correct the outcome (claim 4).</p>
         </Claim>
 
         <Claim id="translation-load">
-          <Fragment slot="evidence"><Tag open>My working idea</Tag>Nobody has measured it this way yet.</Fragment>
+          <Fragment slot="evidence"><Tag open>My working idea</Tag>How to measure it is still open.</Fragment>
           <p class="body">Translation load is the work you do to turn what you mean into something the system accepts, and to turn its answer back into your own terms. Repairs count too. The lower the load, the more native the interaction.</p>
           <div class="wrap pics pair">
             <div>
@@ -175,7 +178,7 @@ const counts = [
       <header>
         <span class="px">02 of 04</span>
         <h2>Related work</h2>
-        <p class="body">Ideas by other people that this builds on, differs from or sits near.</p>
+        <p class="body">Ideas by other people that this research builds on, differs from or sits near.</p>
       </header>
       <div>
         {[
@@ -225,19 +228,19 @@ const counts = [
       <header>
         <span class="px">04 of 04</span>
         <h2>Lab</h2>
-        <p class="body">Where the ideas get tried in small builds you can use.</p>
+        <p class="body">Small builds that put the ideas to use.</p>
       </header>
       <div class="halves probe">
         <div>
           <Out class="win pic" href={probe} aria-label="Probe 1: Steering (opens in a new tab)" aria-describedby="probe1-picture">
             <span class="title"><span>Probe 1: Steering</span></span>
-            <img id="probe1-picture" src="/pictures/lab-thumb-probe-1.svg" width="160" height="90" alt="A drawn picture of Probe 1: film tiles on a canvas, one in the middle." />
+            <img id="probe1-picture" src="/pictures/lab-thumb-probe-1.svg" width="160" height="90" alt="A drawn picture of Probe 1: movie tiles on a canvas, one in the middle." />
           </Out>
         </div>
         <div class="about">
           <span class="px">Exploratory proof of concept</span>
           <h3 class="t24">Probe 1: Steering</h3>
-          <p class="body">A film search for when you only half know what you want. You steer it by dragging and by typing.</p>
+          <p class="body">A movie search for when you only half know what you want. You steer it by dragging and typing.</p>
           <p class="small tries">Tries <a class="tx" href="#three-places">claim 2<span aria-hidden="true">&nbsp;↓</span></a> and <a class="tx" href="#correct-the-guess">claim 4<span aria-hidden="true">&nbsp;↓</span></a></p>
           <Out class="btn" href={probe}>Open Probe 1 <span aria-hidden="true">↗</span></Out>
           <p class="note">It needs a wide screen. Open it on a computer.</p>

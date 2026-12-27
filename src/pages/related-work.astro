@@ -5,10 +5,10 @@ import Tag from '../components/Tag.astro';
 import groups from '../data/related-work.json';
 import { linkNames } from '../lib/who';
 
-const intro = 'Everything here came before this programme. I use these ideas and credit them, and I never present them as new. Each entry says how it relates.';
+const intro = 'Ideas by other people that this research builds on, differs from or sits near. Each entry says how it relates.';
 const legend = [
-  ['Builds on', 'The page rests on it, and an essay says how.'],
-  ['Differs from', 'The page separates itself from it.'],
+  ['Builds on', 'The claims rest on it, and an essay says how.'],
+  ['Differs from', 'The claims take a different position.'],
   ['Nearby', 'Related work that no essay has taken up yet.'],
 ] as const;
 const count = (tag: string) => groups.flatMap((group) => group.entries).filter((entry) => entry.tag === tag).length;

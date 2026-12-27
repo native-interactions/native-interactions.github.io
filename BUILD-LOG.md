@@ -4,6 +4,10 @@ Built on 2026-12-23 from the handoff in the research folder (`site/build-handoff
 
 Commands: `npm install`, `npm run build`, `npm run preview`, `npm run check` (needs Google Chrome).
 
+## When a new probe goes live
+
+Raise `builds` in `src/pages/index.astro`. The status line and the count follow.
+
 ## Steps, one commit each
 
 1. Trial commit: `git status` was clean, a git name and email are set, the commit went through.
@@ -294,3 +298,9 @@ After round 11 (2026-12-26): on a tall screen the footer of the 404 page now sit
 2. Paste the address into a messenger after the push and look at the new share picture. Services keep the old one for a while.
 3. Try the Open Library links again in a day or two, then put the two back or choose other addresses.
 4. Have the imprint text checked if you want legal certainty. It is used as given.
+
+## Changes, round 12 (2026-12-27): copy
+
+- The copy changes Felix approved, on the front page, Related work (page and three sentences in the data) and the imprint. The data file now differs from the handoff's in those three sentences.
+- The line beside "Read the first essay" and the fourth count both follow `builds` in `index.astro`. It is typed as `number`: without that the type check stops the build at 2.
+- **Checks.** Build and `npm run check` pass, no check quoted an old sentence. With `builds` at 2 for a moment the line and the count read right. Front page at 1280 and 390, light and dark, by eye; at 1280 the line stands beside the button on one line, at 390 it takes two lines below it.
