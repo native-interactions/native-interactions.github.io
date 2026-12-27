@@ -1,0 +1,7 @@
+---
+// "claim 2 and claim 4", each leading to its claim. Kept on one line: a break would add a space.
+import { claims } from '../data/claims';
+interface Props { numbers: number[]; base?: string }
+const { numbers, base = '/#' } = Astro.props;
+---
+{numbers.map((n, i) => <>{i > 0 && (i === numbers.length - 1 ? ' and ' : ', ')}<a class="tx" href={base + claims[n - 1]!.id}>claim {n}</a></>)}

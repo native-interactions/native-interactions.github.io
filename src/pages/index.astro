@@ -2,11 +2,12 @@
 import Page from '../layouts/Page.astro';
 import Out from '../components/Out.astro';
 import Claim from '../components/Claim.astro';
+import ClaimLinks from '../components/ClaimLinks.astro';
 import Tag from '../components/Tag.astro';
 import Bar from '../components/Bar.astro';
 import Icon from '../components/Icon.astro';
 import Picture from '../components/Picture.astro';
-import { claims } from '../data/claims';
+import { claims, claimsOf } from '../data/claims';
 import related from '../data/related-work.json';
 import essays from '../data/essays.json';
 
@@ -21,6 +22,8 @@ const entryOf = (label: string) => {
   if (!entry) throw new Error(`No entry for ${label}`);
   return entry;
 };
+const tried = claims.flatMap((claim, i) => (claim.tried ? [i + 1] : []));
+const seriesRows = essays.series.map((series) => ({ ...series, claims: [...new Set(series.essays.flatMap((essay) => claimsOf(series.id, essay)))].sort() }));
 // Raise this when a new probe goes live. The status line and the count follow.
 const builds: number = 1;
 const status = `Exploratory research, in essays and ${builds === 1 ? 'a first build' : 'small builds'}.`;
@@ -90,7 +93,7 @@ const counts = [
         </Claim>
 
         <Claim id="three-places">
-          <Fragment slot="evidence"><Tag open>My working idea</Tag>The three parts come from established research.</Fragment>
+          <Fragment slot="evidence"><Tag open>My working idea</Tag>Each part has roots in earlier research. Putting them together is mine.</Fragment>
           <div class="tiles">
             {[
               ['express', 'Express.', 'You say what you want in the form it already has for you.'],
@@ -205,19 +208,22 @@ const counts = [
             <span class="px">Start here. December 2026</span>
             <h3 class="t24"><span class="t">{essays.start_here.title}</span>&nbsp;<span aria-hidden="true">↗</span></h3>
             <span class="body">The essay that sets out the idea as it stands: what native means, why the whole loop counts, and why a system that guesses has to let you correct it.</span>
+            <span class="note">Sets out all five claims</span>
           </div>
         </Out>
         <div>
           <p class="px" style="margin-bottom: 8px">Earlier series</p>
-          {essays.series.map((series) => (
-            <a class="row series" href={`/essays/#${series.id}`}>
+          {seriesRows.map((series) => (
+            <div class="row series">
               <span class="frame cover"><img src={`/pictures/cover-${series.id}.svg`} width="132" height="88" alt="" /></span>
               <div>
-                <h3 class="t">{series.series}&nbsp;<span aria-hidden="true">→</span></h3>
+                <h3 class="t"><a href={`/essays/#${series.id}`}>{series.series}&nbsp;<span aria-hidden="true">→</span></a></h3>
                 <span class="small">{series.line}</span>
-                <span class="note">{series.count}</span>
+                <span class="note">{series.claims.length
+                  ? <>Explores <ClaimLinks numbers={series.claims} base="#" /></>
+                  : <>Works towards <a class="tx" href="#definition">the definition</a></>}</span>
               </div>
-            </a>
+            </div>
           ))}
           <div class="last"><a class="more" href="/essays/">All {essayCount} essays<span aria-hidden="true"> →</span></a></div>
         </div>
@@ -241,7 +247,7 @@ const counts = [
           <span class="px">Exploratory proof of concept</span>
           <h3 class="t24">Probe 1: Steering</h3>
           <p class="body">A movie search for when you only half know what you want. You steer it by dragging and typing.</p>
-          <p class="small tries">Tries <a class="tx" href="#three-places">claim 2<span aria-hidden="true">&nbsp;↓</span></a> and <a class="tx" href="#correct-the-guess">claim 4<span aria-hidden="true">&nbsp;↓</span></a></p>
+          <p class="small tries">Tries <ClaimLinks numbers={tried} base="#" /></p>
           <Out class="btn" href={probe}>Open Probe 1 <span aria-hidden="true">↗</span></Out>
           <p class="note">It needs a wide screen. Open it on a computer.</p>
         </div>

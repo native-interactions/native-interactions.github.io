@@ -1,6 +1,8 @@
 ---
 import Page from '../layouts/Page.astro';
 import Out from '../components/Out.astro';
+import ClaimLinks from '../components/ClaimLinks.astro';
+import { claims, claimsOf, essayId } from '../data/claims';
 import essays from '../data/essays.json';
 
 const { start_here: start, series } = essays;
@@ -29,7 +31,7 @@ const split = (title: string, i: number) => {
     </Out>
     <p class="body" style="font-size: 16px">The {earlier} earlier essays are the exploration that led there. They use an older name, Native UI, and some terms have changed since.</p>
     {series.map((s) => (
-      <section class="wrap group" id={s.id}>
+      <section class="wrap group" id={s.id} data-claim={claims.findIndex((claim) => claim.series === s.id) + 1 || undefined}>
         <div>
           <span class="frame cover"><img src={`/pictures/cover-${s.id}.svg`} width="132" height="88" alt="" /></span>
           <h2 class="t24">{s.series}</h2>
@@ -40,14 +42,15 @@ const split = (title: string, i: number) => {
           {s.essays.map((essay, i) => {
             const [part, title] = split(essay.title, i);
             return (
-              <Out class="row essay" id={new URL(essay.url).pathname.split('/').pop()} href={essay.url}>
+              <article class="row essay" id={essayId(essay.url)} data-claims={claimsOf(s.id, essay).join(' ') || undefined}>
                 <span>{part}</span>
                 <div>
-                  <h3 class="t">{title}&nbsp;<span aria-hidden="true">↗</span></h3>
+                  <h3 class="t"><Out href={essay.url}>{title}&nbsp;<span aria-hidden="true">↗</span></Out></h3>
                   <span class="small">{essay.line}</span>
+                  {'on' in essay && <span class="note">On <ClaimLinks numbers={claimsOf(s.id, essay)} />: {essay.on}</span>}
                   <span class="note">{essay.date}</span>
                 </div>
-              </Out>
+              </article>
             );
           })}
         </div>
@@ -55,3 +58,11 @@ const split = (title: string, i: number) => {
     ))}
   </main>
 </Page>
+
+<script>
+  import { mark } from '../lib/mark';
+  // Arriving for a claim (?claim=N, or the series that is one): its essays get the line.
+  const claim = new URLSearchParams(location.search).get('claim')
+    ?? document.getElementById(location.hash.slice(1))?.dataset.claim;
+  if (claim) mark(document, claim);
+</script>

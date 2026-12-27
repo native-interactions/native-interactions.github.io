@@ -136,7 +136,7 @@ await Promise.all(LOOKED.map(async (path) => {
   for (let i = 0; i < facts.hrefs.length + 1; i++) {
     await page.keyboard.press('Tab');
     const seen = await page.evaluate(() => {
-      const a = document.activeElement, s = getComputedStyle(a, a.matches('.entry h3 a') ? '::after' : null), r = a.getBoundingClientRect();
+      const a = document.activeElement, s = getComputedStyle(a, a.matches('.entry h3 a, .series h3 a, .essay h3 a') ? '::after' : null), r = a.getBoundingClientRect();
       const view = document.querySelector('.view').getBoundingClientRect();
       return { index: [...document.querySelectorAll('a, button')].indexOf(a), ring: `${s.outlineStyle} ${s.outlineWidth}`, hidden: !a.closest('.top') && (r.bottom <= view.top || r.top >= view.bottom), text: a.textContent.trim() };
     });
@@ -538,6 +538,9 @@ const withFront = async (act, options) => {
   await act(page, state, own);
   await own.close();
 };
+// the essays of each claim, read from the data: claim 5 has the adventure games series
+const data = JSON.parse(readFileSync('src/data/essays.json', 'utf8'));
+const essaysOfClaim = (n) => data.series.flatMap((s) => s.essays.filter((e) => (n === 5 ? s.id === 'adventure-games' : e.claims?.includes(n)))).map((e) => e.url.split('/').pop());
 const wanted = {};
 for (const [path, name] of [['/related-work/', 'Related work'], ['/essays/', 'Essays']]) {
   const page = await browser.newPage();
@@ -549,17 +552,20 @@ for (const [path, name] of [['/related-work/', 'Related work'], ['/essays/', 'Es
 // every link opens the right content at the right entry; the main window keeps its place; Escape and the button give the focus back
 await withFront(async (page, state) => {
   const links = page.locator(FRONT), n = await links.count();
-  const kinds = await links.evaluateAll((all) => ['.builds a', '.idea', '.series', '.more'].map((q) => all.filter((a) => a.matches(q)).length));
+  const kinds = await links.evaluateAll((all) => ['.builds a', '.explored a', '.idea', '.series h3 a', '.more'].map((q) => all.filter((a) => a.matches(q)).length));
   if (kinds.some((k) => !k) || kinds.reduce((a, b) => a + b) !== n) opens.push(`kinds of links: ${kinds} of ${n}`);
   for (let i = 0; i < n; i++) {
-    const link = links.nth(i), href = await link.getAttribute('href'), [path, id] = href.split('#');
+    const link = links.nth(i), href = await link.getAttribute('href'), [address, hash] = href.split('#'), path = address.split('?')[0];
+    const claim = await link.evaluate((a) => (a.closest('.explored') ? [...document.querySelectorAll('.claim')].indexOf(a.closest('.claim')) + 1 : 0));
+    const marked = claim ? essaysOfClaim(claim) : hash ? [hash] : [], id = marked[0];
     await link.scrollIntoViewIfNeeded();
     const before = await state();
     await link.click();
     await page.locator('.second').waitFor();
     const got = await state(), { name, text } = wanted[path];
     if (got.name !== name || got.text !== text || got.role !== 'dialog' || got.modal) opens.push(`${href}: ${got.name}, ${got.role}, same text ${got.text === text}`);
-    if (got.lines !== (id ? `${id} 24` : '') || got.focus !== (id ?? 'content') || (!id && got.scroll)) opens.push(`${href}: line at "${got.lines}", focus on ${got.focus}, scrolled ${got.scroll}`);
+    const lines = got.lines ? got.lines.split(',').map((l) => l.split(' ')) : [];
+    if (`${lines.map((l) => l[0])}` !== `${marked}` || (id && lines[0]?.[1] !== '24') || got.focus !== (id ?? 'content') || (!id && got.scroll)) opens.push(`${href}: line at "${got.lines}", focus on ${got.focus}, scrolled ${got.scroll}`);
     if (got.twice.length) inside.push(`${href}: ids used twice: ${got.twice}`);
     if (got.wide > 0) inside.push(`${href}: ${got.wide} too wide`);
     if (got.path !== '/' || got.main !== before.main || got.stripes || !before.stripes) stays.push(`${href}: ${got.path}, from ${before.main} to ${got.main}, stripes ${before.stripes} then ${got.stripes}`);
@@ -590,7 +596,7 @@ await withFront(async (page, state) => {
   await page.mouse.up();
   const first = await state();
   if (first.x === 318 || first.x % 6 || first.y % 6) moving.push(`dragged to ${first.x}, ${first.y}`);
-  await page.locator('.series').first().evaluate((a) => a.click()); // wherever it is
+  await page.locator('.series h3 a').first().evaluate((a) => a.click()); // wherever it is
   await page.waitForFunction(() => document.querySelector('#second-title').textContent === 'Essays');
   const next = await state();
   if (next.x !== first.x || next.y !== first.y || await page.locator('.second').count() !== 1) opens.push(`a second link moves the window: ${first.x},${first.y} to ${next.x},${next.y}`);
@@ -620,7 +626,7 @@ await withFront(async (page, state) => {
   const count = await page.locator('.second a').count();
   for (let i = 0; i < count; i++) {
     await page.keyboard.press('Tab');
-    const seen = await page.evaluate(() => { const a = document.activeElement, s = getComputedStyle(a, a.matches('.entry h3 a') ? '::after' : null); return [[...document.querySelectorAll('.second a')].indexOf(a), s.outlineStyle, s.outlineWidth].join(' '); });
+    const seen = await page.evaluate(() => { const a = document.activeElement, s = getComputedStyle(a, a.matches('.entry h3 a, .series h3 a, .essay h3 a') ? '::after' : null); return [[...document.querySelectorAll('.second a')].indexOf(a), s.outlineStyle, s.outlineWidth].join(' '); });
     if (seen !== `${i} solid 2px`) inside.push(`Tab ${i}: ${seen}`);
   }
   await page.locator('.second .jump a').first().click({ modifiers: ['ControlOrMeta'] });
@@ -634,7 +640,7 @@ await withFront(async (page, state) => {
 
 // contrast, in both versions and with both contents
 for (const colorScheme of ['light', 'dark']) await withFront(async (page) => {
-  for (const link of ['.idea', '.series']) {
+  for (const link of ['.idea', '.series h3 a']) {
     await page.locator(link).first().click();
     await page.locator('.second').waitFor();
     await page.locator('.shut').hover();
@@ -685,7 +691,7 @@ await withFront(async (page, state) => {
 
 // where the same links lead to the page
 const leadsTo = async (what, options, prepare = () => {}) => {
-  await Promise.all(['.builds a', '.idea', '.series', '.more[href="/related-work/"]', '.more[href="/essays/"]'].map((link) => withFront(async (page) => {
+  await Promise.all(['.builds a', '.idea', '.series h3 a', '.more[href="/related-work/"]', '.more[href="/essays/"]'].map((link) => withFront(async (page) => {
     await prepare(page);
     const one = page.locator(link).first(), href = await one.getAttribute('href');
     await (options?.hasTouch ? one.tap() : one.click());
@@ -698,7 +704,7 @@ await leadsTo('touch', { hasTouch: true, isMobile: true });
 await leadsTo('scripts off', { javaScriptEnabled: false });
 await leadsTo('loading fails', {}, (page) => page.route('**/*', (route) => (route.request().resourceType() === 'fetch' ? route.abort() : route.continue())));
 await leadsTo('the server says no', {}, (page) => page.route('**/*', (route) => (route.request().resourceType() === 'fetch' ? route.fulfill({ status: 500, body: '<main><h1>Error</h1></main>' }) : route.continue())));
-await Promise.all([{ modifiers: ['ControlOrMeta'] }, { modifiers: ['Shift'] }, { button: 'middle' }].flatMap((how) => ['.builds a', '.series', '.more'].map((link) => withFront(async (page, state, own) => {
+await Promise.all([{ modifiers: ['ControlOrMeta'] }, { modifiers: ['Shift'] }, { button: 'middle' }].flatMap((how) => ['.builds a', '.series h3 a', '.more'].map((link) => withFront(async (page, state, own) => {
   const one = page.locator(link).first(), href = await one.getAttribute('href');
   const [other] = await Promise.all([own.waitForEvent('page', { timeout: 3000 }).catch(() => null), one.click(how)]);
   await other?.waitForURL(origin + href, { timeout: 3000 }).catch(() => {});
@@ -713,7 +719,7 @@ await withFront(async (page) => {
 // the last of two links counts, even if the first one loads longer
 await withFront(async (page, state) => {
   await page.route('**/related-work/', async (route) => { await new Promise((done) => setTimeout(done, 600)); await route.continue(); });
-  await page.evaluate(() => { document.querySelector('.idea').click(); document.querySelector('.series').click(); });
+  await page.evaluate(() => { document.querySelector('.idea').click(); document.querySelector('.series h3 a').click(); });
   await page.waitForTimeout(1200);
   if ((await state()).name !== 'Essays') opens.push(`two links, one after the other: ${(await state()).name}`);
 });
@@ -723,6 +729,30 @@ check('second window: moves in steps of 6px and stays in reach, also in a smalle
 check('second window: Escape and the button close it, the focus is back on the link without a jump', closing);
 check('second window: no id twice, contrast, no sideways scrolling, jumps, keys and Tab stay in it, not printed', inside);
 check('second window: small, touch, scripts off, loading fails, new tab or window, imprint: the link leads to the page', leads);
+
+// claim links: the Essays page marks the same essays; from the window a claim link closes it and goes to the claim
+const claimed = [];
+await withFront(async (page) => {
+  const hrefs = await page.locator('.explored a').evaluateAll((all) => all.map((a) => a.getAttribute('href')));
+  if (hrefs.length !== 5) claimed.push(`${hrefs.length} links under the claims`);
+  for (const [i, href] of hrefs.entries()) {
+    const own = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await own.goto(origin + href, { waitUntil: 'networkidle' });
+    const got = await own.locator('.essay[data-hit]').evaluateAll((all) => all.map((e) => e.id));
+    if (`${got}` !== `${essaysOfClaim(i + 1)}`) claimed.push(`${href}: marked ${got}`);
+    await own.close();
+  }
+});
+await withFront(async (page, state) => {
+  await page.locator('.explored a').first().click();
+  await page.locator('.second').waitFor();
+  await page.locator('.second .essay .tx[href="/#translation-load"]').first().click();
+  await page.waitForTimeout(300);
+  const got = await state();
+  const air = (await page.locator('#translation-load').boundingBox()).y - (await page.locator('.top').boundingBox()).y - (await page.locator('.top').boundingBox()).height;
+  if (got.open || got.path !== '/#translation-load' || air < -4 || air > 60) claimed.push(`claim link in the window: open ${got.open}, ${got.path}, ${air} below the header`);
+});
+check('claim links: the Essays page marks their essays, and from the window they lead to the claim', claimed);
 
 await browser.close();
 await server.stop();

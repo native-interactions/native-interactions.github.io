@@ -1,5 +1,6 @@
 // The second window: Related work and Essays open beside the text of the front page, not over it.
 // It is made here, so without scripts there is nothing of it and every link leads to its page.
+import { mark } from '../lib/mark';
 import { moves } from '../lib/moves';
 
 const PAGES = ['/related-work/', '/essays/'];
@@ -59,7 +60,10 @@ if (moves('secondWindow')) {
     if (placed) place(x, y);
     else place(innerWidth - box.offsetWidth - 96, 84);
     const id = decodeURIComponent(link.hash.slice(1));
-    const entry = id ? content.querySelector<HTMLElement>(`[data-id="${CSS.escape(id)}"]`) : null;
+    // a link under a claim marks all its essays and starts at the first
+    const { claim } = link.dataset;
+    const entry = claim ? mark(content, claim)[0]
+      : id ? content.querySelector<HTMLElement>(`[data-id="${CSS.escape(id)}"]`) : null;
     content.scrollTop = 0;
     if (entry) {
       content.scrollTop = entry.getBoundingClientRect().top - content.getBoundingClientRect().top - 24;
@@ -78,6 +82,12 @@ if (moves('secondWindow')) {
   document.addEventListener('click', (event) => {
     const link = (event.target as Element).closest('a');
     if (!link || !room.matches || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    // a claim link in it: close, and let the front page go to the claim, which the window would cover
+    if (box.contains(link) && link.origin === location.origin && link.pathname === location.pathname && link.hash) {
+      latest++;
+      box.hidden = true;
+      return;
+    }
     if (link.origin !== location.origin || !PAGES.includes(link.pathname)) return;
     event.preventDefault();
     void open(link);

@@ -304,3 +304,11 @@ After round 11 (2026-12-26): on a tall screen the footer of the 404 page now sit
 - The copy changes Felix approved, on the front page, Related work (page and three sentences in the data) and the imprint. The data file now differs from the handoff's in those three sentences.
 - The line beside "Read the first essay" and the fourth count both follow `builds` in `index.astro`. It is typed as `number`: without that the type check stops the build at 2.
 - **Checks.** Build and `npm run check` pass, no check quoted an old sentence. With `builds` at 2 for a moment the line and the count read right. Front page at 1280 and 390, light and dark, by eye; at 1280 the line stands beside the button on one line, at 390 it takes two lines below it.
+
+## Changes, round 13 (2026-12-27): claims, essays and the Lab linked
+
+- Claims: "Explored in N essays" under each, "Tried in Probe 1" under 2 and 4. Two corrections (claim 2's evidence line; Mankoff et al. in place of Kerly and Bull on claim 4).
+- Which essays explore which claim: `claims` and `on` in `essays.json`, `series` in `claims.ts` for claim 5. `tried` there serves both the claim line and the Lab line. The build stops on a claim that does not exist and on a claim without an essay.
+- Series and essay rows are built like a Related work entry. Claim links in the second window close it and go to the claim. No arrow on links inside a line.
+- The adventure games essays are marked for `/essays/#adventure-games` whoever leads there to the Essays page itself: the address cannot tell claim 5 from the series row. In the second window the series row still marks the series.
+- **Checks.** `.series` is now its title link; the ring is read from the title's cover; a claim link expects exactly its essays marked, the first at the top and focused; new: Essays page marking and a claim link from the window. Build and `npm run check` pass, both build stops tried by hand. Front page and Essays page at 1280 and 390, light and dark, by eye; every new link clicked at both widths. Not tested: Firefox, Safari, a real phone.

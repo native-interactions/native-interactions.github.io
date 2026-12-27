@@ -1,9 +1,12 @@
 ---
-import { claims } from '../data/claims';
+import { claims, essayId, essaysOf } from '../data/claims';
 interface Props { id: string }
 const index = claims.findIndex((c) => c.id === Astro.props.id);
 const claim = claims[index];
 if (!claim) throw new Error(`No claim with the id ${Astro.props.id}`);
+const n = index + 1;
+const explored = essaysOf(n);
+const toEssays = claim.series ? `/essays/#${claim.series}` : `/essays/?claim=${n}#${essayId(explored[0]!.url)}`;
 ---
 <article class="claim" id={claim.id}>
   <span class="num" aria-hidden="true">{index + 1}</span>
@@ -13,6 +16,10 @@ if (!claim) throw new Error(`No claim with the id ${Astro.props.id}`);
       <p class="small quiet"><slot name="evidence" /></p>
     </header>
     <slot />
-    <p class="note builds">Builds on {claim.buildsOn.map(([label, entry], i) => <>{i > 0 && ', '}<a class="tx" href={`/related-work/#${entry}`}>{label}</a></>)}</p>
+    <div>
+      <p class="note builds">Builds on {claim.buildsOn.map(([label, entry], i) => <>{i > 0 && ', '}<a class="tx" href={`/related-work/#${entry}`}>{label}</a></>)}</p>
+      <p class="note explored">Explored in <a class="tx" href={toEssays} data-claim={n}>{explored.length} essays</a></p>
+      {claim.tried && <p class="note tried">Tried in <a class="tx" href="#lab">Probe 1</a></p>}
+    </div>
   </div>
 </article>

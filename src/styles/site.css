@@ -34,9 +34,10 @@ strong { font-weight: 600; }
 .btn { padding: 13px 22px; }
 .more { padding: 11px 20px; }
 
-/* names under a claim or an entry: at least 24px high to tap */
-.builds a, .who a, .tries a { display: inline-block; padding: 2px 0; }
+/* names under a claim or an entry, and claim links: at least 24px high to tap */
+.builds a, .explored a, .tried a, .who a, .tries a, .series .tx, .essay .tx { display: inline-block; padding: 2px 0; }
 .who { margin: -2px 0; }
+.essay .tx { margin: -2px 0; } /* in running text the line keeps its height */
 
 /* The window: one for the whole site. Here as on a phone: the page scrolls, the header sticks, frame and
    pattern are thin edges. On a larger screen (end of this file) the content scrolls inside it instead. */
@@ -139,6 +140,7 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
 /* the big picture of Essays and the kit window of Lab: one width rule, so both are always equally wide */
 .pic { max-width: 520px; }
 .first > :nth-child(2) { display: flex; flex-direction: column; gap: 8px; }
+.series, .essay { position: relative; }
 .series { display: flex; align-items: flex-start; gap: 20px; padding: 16px 0; border-top: var(--ni-hairline); }
 .series > :last-child { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .series h3 { font-size: 18px; line-height: 1.35; font-weight: 600; }
@@ -171,13 +173,13 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
 .entry > :nth-child(2) { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .entry > :nth-child(3) { flex: 2 1 320px; min-width: 0; }
 .entry h3 { font-size: 18px; line-height: 1.35; font-weight: 600; }
-.entry h3 a { display: inline-block; text-decoration: none; }
+:is(.entry, .series, .essay) h3 a { display: inline-block; max-width: 100%; text-decoration: none; } /* max-width: a long word still breaks */
 /* arriving at an entry: this adds air above it; a line marks the entry */
-.entry, .groups section { scroll-margin-top: 12px; }
-.entry:target::before, .second :is(.entry, .group)[data-hit]::before { content: ""; position: absolute; inset: 0 auto 0 -14px; border-left: var(--ni-rule); }
-/* the title's link covers the whole row; the author links sit above it */
-.entry h3 a::after { content: ""; position: absolute; inset: 0; }
-.entry .who a { position: relative; z-index: 1; }
+.entry, .essay, .groups section { scroll-margin-top: 12px; }
+.entry:target::before, .essay[data-hit]::before, .second :is(.entry, .group)[data-hit]::before { content: ""; position: absolute; inset: 0 auto 0 -14px; border-left: var(--ni-rule); }
+/* the title's link covers the whole row; the author and claim links sit above it */
+:is(.entry, .series, .essay) h3 a::after { content: ""; position: absolute; inset: 0; }
+.entry .who a, .series .tx, .essay .tx { position: relative; z-index: 1; }
 .start { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; padding: 24px; border: var(--ni-rule); }
 .start .frame { flex: 0 1 280px; min-width: 0; }
 .start > :nth-child(2) { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -246,8 +248,9 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
   blockquote { font-size: 20px; }
   .claim { gap: 12px; }
   .num { flex-basis: 32px; height: 32px; }
-  .builds a, .who a, .tries a { padding: 6px 0; }
+  .builds a, .explored a, .tried a, .who a, .tries a, .series .tx, .essay .tx { padding: 6px 0; }
   .who { margin: -6px 0; }
+  .essay .tx { margin: -6px 0; }
   .tiles { flex-direction: column; gap: 16px; }
   .tiles > div { flex: none; flex-direction: row; align-items: center; gap: 16px; }
   .tiles .frame { flex: 0 0 112px; }

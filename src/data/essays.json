@@ -98,48 +98,64 @@
      "title": "Part I: Strategy Games",
      "date": "February 27, 2026",
      "line": "From moving every unit, to stating intent, to indirect control, and what each costs in translation.",
+     "claims": [3],
+     "on": "how much translating is left to you changes with the kind of control.",
      "url": "https://nativeui.substack.com/p/a-deep-dive-into-other-genres"
     },
     {
      "title": "Part II: Shooter: Intent Under Pressure",
      "date": "March 5, 2026",
      "line": "Aim assist interprets what you probably meant. Tuned well, the shot still feels like yours.",
+     "claims": [3, 4],
+     "on": "translating has to cost almost nothing, and aim assist is the exception, a guess you never need to see.",
      "url": "https://nativeui.substack.com/p/shooter-intent-under-pressure"
     },
     {
      "title": "Part III: RPG: Intent Over Time",
      "date": "March 10, 2026",
      "line": "Intent that stretches over many hours, and how skill trees make future choices visible.",
+     "claims": [1],
+     "on": "colors and character types read at a glance once you know the genre.",
      "url": "https://nativeui.substack.com/p/rpg-intent-over-time"
     },
     {
      "title": "Part IV: Construction and Management Sims",
      "date": "March 13, 2026",
      "line": "Handing work to the system: how much of it you can still see, and where delegation ends.",
+     "claims": [2, 4],
+     "on": "you see what your people are doing, and fix a problem by changing zones and priorities.",
      "url": "https://nativeui.substack.com/p/construction-and-management-sims"
     },
     {
      "title": "Part V: Automation Sims",
      "date": "April 1, 2026",
      "line": "Every rule is fixed and visible, so the interpreting moves to the player and flexibility drops.",
+     "claims": [4],
+     "on": "a system that never guesses, so being exact is up to you.",
      "url": "https://nativeui.substack.com/p/automation-sims-encoding-intent-into"
     },
     {
      "title": "Part VI: Puzzle Games",
      "date": "April 2, 2026",
      "line": "Puzzles work when you can read the rules from the world.",
+     "claims": [1],
+     "on": "how strange rules become readable by playing with them.",
      "url": "https://nativeui.substack.com/p/puzzle-games-mechanics-of-reasoning"
     },
     {
      "title": "Part VII: Multiplayer Games",
      "date": "April 10, 2026",
      "line": "Typing is too slow in play, so a ping carries the message from where you are looking.",
+     "claims": [2],
+     "on": "with a ping, you say it by pointing.",
      "url": "https://nativeui.substack.com/p/multiplayer-games-negotiating-shared"
     },
     {
      "title": "Part VIII: Immersive Sims",
      "date": "April 20, 2026",
      "line": "The world as the interface, often beside quests and story. It holds only while you can predict what will happen.",
+     "claims": [2],
+     "on": "no fixed verbs, you act with what you know about the real world.",
      "url": "https://nativeui.substack.com/p/immersive-sims-intent-vs-the-game"
     }
    ],
@@ -155,24 +171,32 @@
      "title": "Part I: Flow Theory",
      "date": "April 21, 2026",
      "line": "Why an empty prompt field breaks the conditions for flow.",
+     "claims": [1],
+     "on": "the same software overwhelms a newcomer and holds an expert back.",
      "url": "https://nativeui.substack.com/p/flow-theory-the-psychology-of-frictionless"
     },
     {
      "title": "Part II: Teaching Without Telling",
      "date": "April 24, 2026",
      "line": "How games teach without a manual: a safe place to try, one thing at a time, failure you learn from.",
+     "claims": [1],
+     "on": "how fluency is learned while playing.",
      "url": "https://nativeui.substack.com/p/teaching-without-telling-the-architecture"
     },
     {
      "title": "Part III: Game Theory",
      "date": "April 28, 2026",
      "line": "Trust as a rational choice: it depends on incentives, on what you can see and on what failure costs.",
+     "claims": [4],
+     "on": "you can read and change the rules your companions act on.",
      "url": "https://nativeui.substack.com/p/game-theory-the-architecture-of-trust"
     },
     {
      "title": "Part IV: Embodiment and Juice",
      "date": "April 30, 2026",
      "line": "How games make an action feel finished, and what the body has to do with it.",
+     "claims": [3],
+     "on": "a short way in, and an answer you feel at once.",
      "url": "https://nativeui.substack.com/p/embodiment-and-juice-the-sensory"
     }
    ],
