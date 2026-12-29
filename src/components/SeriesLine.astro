@@ -1,0 +1,13 @@
+---
+// What a series works on, in its row on the front page and its header on the Essays page.
+import ClaimLinks from './ClaimLinks.astro';
+import { claimsOf } from '../data/claims';
+import essays from '../data/essays.json';
+
+interface Props { series: (typeof essays.series)[number]; base?: string; class?: string }
+const { series, base = '/#', class: more } = Astro.props;
+const numbers = [...new Set(series.essays.flatMap((essay) => claimsOf(series.id, essay)))].sort();
+---
+<span class:list={['note', more]}>{numbers.length
+  ? <>Explores <ClaimLinks numbers={numbers} base={base} /></>
+  : <>Works towards <a class="tx" href={`${base}definition`}>the definition</a></>}</span>

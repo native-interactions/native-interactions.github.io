@@ -257,10 +257,11 @@ await Promise.all(['light', 'dark'].flatMap((device) => LOOKED.map(async (path) 
     await page.waitForFunction(() => seen.length >= 10);
     const got = await page.evaluate(() => {
       const button = document.querySelector('.theme');
-      return { now: getComputedStyle(document.body).backgroundColor, frames: [...new Set(seen)].join(), text: button.textContent, name: button.ariaLabel, hidden: button.hidden, cookies: document.cookie, keys: Object.keys(localStorage).join() };
+      const shown = [...button.querySelectorAll('svg')].filter((svg) => svg.getClientRects().length).map((svg) => svg.dataset.icon).join();
+      return { now: getComputedStyle(document.body).backgroundColor, frames: [...new Set(seen)].join(), drawing: shown, words: button.textContent.trim(), tip: button.title, name: button.ariaLabel, hidden: button.hidden, cookies: document.cookie, keys: Object.keys(localStorage).join() };
     });
     const other = version === 'dark' ? 'light' : 'dark';
-    const want = { now: paper[version], frames: when.startsWith('switched') ? got.frames : paper[version], text: other === 'dark' ? 'Dark' : 'Light', name: `Switch to the ${other} version`, hidden: false, cookies: '', keys };
+    const want = { now: paper[version], frames: when.startsWith('switched') ? got.frames : paper[version], drawing: other === 'dark' ? 'moon' : 'sun', words: '', tip: other === 'dark' ? 'Dark' : 'Light', name: `Switch to the ${other} version`, hidden: false, cookies: '', keys };
     if (JSON.stringify(got) !== JSON.stringify(want)) theme.push(`device ${device}, ${path} ${when}: ${JSON.stringify(got)}`);
   };
   await page.goto(origin + path);

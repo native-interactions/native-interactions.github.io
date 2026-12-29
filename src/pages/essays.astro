@@ -2,6 +2,7 @@
 import Page from '../layouts/Page.astro';
 import Out from '../components/Out.astro';
 import ClaimLinks from '../components/ClaimLinks.astro';
+import SeriesLine from '../components/SeriesLine.astro';
 import { allClaims, claims, claimsOf, essayId } from '../data/claims';
 import essays from '../data/essays.json';
 
@@ -37,6 +38,7 @@ const split = (title: string, i: number) => {
           <span class="frame cover"><img src={`/pictures/cover-${s.id}.svg`} width="132" height="88" alt="" /></span>
           <h2 class="t24">{s.series}</h2>
           <p class="small">{s.line}</p>
+          {!s.essays.some((essay) => 'on' in essay) && <SeriesLine series={s} class="works" />}
           <p class="note">{s.count}</p>
         </div>
         <div>

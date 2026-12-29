@@ -7,7 +7,8 @@ import Tag from '../components/Tag.astro';
 import Bar from '../components/Bar.astro';
 import Icon from '../components/Icon.astro';
 import Picture from '../components/Picture.astro';
-import { allClaims, claims, claimsOf } from '../data/claims';
+import SeriesLine from '../components/SeriesLine.astro';
+import { allClaims, claims } from '../data/claims';
 import related from '../data/related-work.json';
 import essays from '../data/essays.json';
 
@@ -23,7 +24,6 @@ const entryOf = (label: string) => {
   return entry;
 };
 const tried = claims.flatMap((claim, i) => (claim.tried ? [i + 1] : []));
-const seriesRows = essays.series.map((series) => ({ ...series, claims: [...new Set(series.essays.flatMap((essay) => claimsOf(series.id, essay)))].sort() }));
 // Raise this when a new probe goes live. The status line and the count follow.
 const builds: number = 1;
 const status = `Exploratory research, in essays and ${builds === 1 ? 'a first build' : 'small builds'}.`;
@@ -213,15 +213,13 @@ const counts = [
         </div>
         <div>
           <p class="px" style="margin-bottom: 8px">Earlier series</p>
-          {seriesRows.map((series) => (
+          {essays.series.map((series) => (
             <div class="row series">
               <span class="frame cover"><img src={`/pictures/cover-${series.id}.svg`} width="132" height="88" alt="" /></span>
               <div>
                 <h3 class="t"><a href={`/essays/#${series.id}`}>{series.series}&nbsp;<span aria-hidden="true">→</span></a></h3>
                 <span class="small">{series.line}</span>
-                <span class="note">{series.claims.length
-                  ? <>Explores <ClaimLinks numbers={series.claims} base="#" /></>
-                  : <>Works towards <a class="tx" href="#definition">the definition</a></>}</span>
+                <SeriesLine series={series} base="#" />
               </div>
             </div>
           ))}
@@ -247,6 +245,7 @@ const counts = [
           <span class="px">Exploratory proof of concept</span>
           <h3 class="t24">Probe 1: Steering</h3>
           <p class="body">A movie search for when you only half know what you want. You steer it by dragging and typing.</p>
+          <p class="small">Its two directions, funnier and more action, are fixed only because this is a proof of concept. The idea is for them to change with what you are looking for.</p>
           <p class="small tries">Tries <ClaimLinks numbers={tried} base="#" /></p>
           <Out class="btn" href={probe}>Open Probe 1 <span aria-hidden="true">↗</span></Out>
           <p class="note">It needs a wide screen. Open it on a computer.</p>

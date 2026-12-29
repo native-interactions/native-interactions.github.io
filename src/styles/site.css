@@ -35,9 +35,9 @@ strong { font-weight: 600; }
 .more { padding: 11px 20px; }
 
 /* names under a claim or an entry, and claim links: at least 24px high to tap */
-.builds a, .explored a, .tried a, .who a, .tries a, .series .tx, .essay .tx, .first .tx, .start .tx { display: inline-block; padding: 2px 0; }
+.builds a, .explored a, .tried a, .who a, .tries a, .series .tx, .works .tx, .essay .tx, .first .tx, .start .tx { display: inline-block; padding: 2px 0; }
 .who { margin: -2px 0; }
-.essay .tx, .first .tx, .start .tx { margin: -2px 0; } /* in running text the line keeps its height */
+.works .tx, .essay .tx, .first .tx, .start .tx { margin: -2px 0; } /* in running text the line keeps its height */
 
 /* The window: one for the whole site. Here as on a phone: the page scrolls, the header sticks, frame and
    pattern are thin edges. On a larger screen (end of this file) the content scrolls inside it instead. */
@@ -54,7 +54,8 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 .top nav { display: flex; margin: 0 14px 0 auto; }
 .nv { padding: 7px 13px; background: var(--ni-paper); white-space: nowrap; }
 .theme { flex: none; margin: 0; border: 0; border-radius: 0; font: inherit; text-align: left; cursor: pointer; }
-.theme::after { content: attr(data-label); display: block; height: 0; overflow: hidden; visibility: hidden; } /* holds the width of the longer word, so nothing moves */
+.theme svg { display: none; }
+.theme[title="Dark"] [data-icon="moon"], .theme[title="Light"] [data-icon="sun"] { display: block; }
 
 /* opening */
 .opening { display: flex; flex-wrap: wrap; align-items: center; gap: 48px 64px; padding: 40px var(--pad) 44px; }
@@ -249,9 +250,9 @@ blockquote { max-width: 720px; padding-left: 24px; border-left: var(--ni-rule); 
   blockquote { font-size: 20px; }
   .claim { gap: 12px; }
   .num { flex-basis: 32px; height: 32px; }
-  .builds a, .explored a, .tried a, .who a, .tries a, .series .tx, .essay .tx, .first .tx, .start .tx { padding: 6px 0; }
+  .builds a, .explored a, .tried a, .who a, .tries a, .series .tx, .works .tx, .essay .tx, .first .tx, .start .tx { padding: 6px 0; }
   .who { margin: -6px 0; }
-  .essay .tx, .first .tx, .start .tx { margin: -6px 0; }
+  .works .tx, .essay .tx, .first .tx, .start .tx { margin: -6px 0; }
   .tiles { flex-direction: column; gap: 16px; }
   .tiles > div { flex: none; flex-direction: row; align-items: center; gap: 16px; }
   .tiles .frame { flex: 0 0 112px; }

@@ -318,3 +318,10 @@ After round 11 (2026-12-26): on a tall screen the footer of the 404 page now sit
 - "Sets out all five claims" on the front page, with "all five claims" leading to `#theory`; the same line, new, on the "Start here" card of the Essays page. The number is `claims.length` as a word (`allClaims` in `claims.ts`); the build stops if it has no word (two to ten).
 - Both cards are built like the series and essay rows: the title is the link and covers the card, the claim link lies above it. In the second window the existing rule for claim links closes it; `second.ts` is unchanged.
 - **Checks.** The two ring lookups in `check.mjs` also name the card titles. Build and `npm run check` pass. Both cards at 1280 and 390, light and dark, by eye; the claim link clicked on both pages and in the second window, and the card beside it, opens the essay in a new tab. Not tested: Firefox, Safari, a real phone.
+
+## Changes, round 15 (2026-12-29): Probe 1 text, series lines on Essays, drawings on the switch
+
+- Probe 1: a second, small paragraph on the two fixed directions.
+- A series header on the Essays page says what the series works on, where no essay in it has `on`. The line is `SeriesLine.astro`, used by the front page too. Its links are as high to tap as the other claim links and the header line keeps its height; the rows on the front page are as before.
+- The switch shows a moon or a sun (`Icon.astro`), with `title` "Dark" or "Light". The rule that held the width of the longer word is gone; the pointer gets a 3px line at the lower edge.
+- **Checks.** The switch check reads which drawing is visible, the tooltip and that no word is left. Build and `npm run check` pass. Lab part, both series headers and the header row at 1280 and 390, light and dark, by eye; both new links clicked on the Essays page at both widths and in the second window at 1280. Not tested: Firefox, Safari, a real phone, a screen reader.
