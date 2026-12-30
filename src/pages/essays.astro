@@ -7,7 +7,7 @@ import { allClaims, claims, claimsOf, essayId } from '../data/claims';
 import essays from '../data/essays.json';
 
 const { start_here: start, series } = essays;
-const intro = 'All essays, in the order they were written. Each one opens on Substack.';
+const intro = 'Start with the newest. The earlier essays follow in the order they were written. Each one opens on Substack.';
 const earlier = series.reduce((n, s) => n + s.essays.length, 0);
 /** "Part I: Flow Theory" becomes its part and its title; an essay without a part gets its number. */
 const split = (title: string, i: number) => {

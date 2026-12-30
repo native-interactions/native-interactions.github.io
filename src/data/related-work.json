@@ -8,7 +8,7 @@
     "name": "Do What I Mean",
     "who": "Teitelman; Steele & Gabriel",
     "tag": "Nearby",
-    "sentence": "The earliest version of the system carrying the translation. Its lesson: a guess is judged by whose meaning it encodes.",
+    "sentence": "The earliest version of a system that does the translating. Its lesson: what counts is whose meaning the guess follows.",
     "sources": [
      {
       "label": "Teitelman (1972)",
@@ -24,10 +24,10 @@
    },
    {
     "id": "speak-the-users-language",
-    "name": "Speak the users' language",
+    "name": "Speak the users’ language",
     "who": "Nielsen & Molich; Nielsen 1994",
     "tag": "Nearby",
-    "sentence": "The closest ancestor in usability practice. I extend it from vocabulary to the whole act of expressing intent.",
+    "sentence": "The closest relative in usability practice. It asks for the users’ own words. I extend that to everything people do to express what they want.",
     "sources": [
      {
       "label": "Nielsen & Molich (1990)",
@@ -46,7 +46,7 @@
     "name": "Direct manipulation",
     "who": "Shneiderman 1983",
     "tag": "Builds on",
-    "sentence": "The precursor and the contrast: you act on the thing itself instead of describing it.",
+    "sentence": "A forerunner and a contrast: you act on the thing itself instead of describing what you want.",
     "sources": [
      {
       "label": "Shneiderman (1983)",
@@ -63,7 +63,7 @@
     "name": "Directness and the gulfs",
     "who": "Hutchins, Hollan & Norman; Norman 1986",
     "tag": "Builds on",
-    "sentence": "The backbone of translation load. They already speak of interfaces as languages.",
+    "sentence": "The main root of translation load. The authors already speak of interfaces as languages.",
     "sources": [
      {
       "label": "Hutchins, Hollan & Norman (1985)",
@@ -85,7 +85,7 @@
     "name": "The invisible computer",
     "who": "Weiser; Norman 1998",
     "tag": "Nearby",
-    "sentence": "Weiser's tools you use without thinking are close to what people mean by \"I don't have to think about it\".",
+    "sentence": "Weiser’s tools that you use without thinking are close to what people mean by “I don’t have to think about it”.",
     "sources": [
      {
       "label": "Weiser (1991)",
@@ -104,7 +104,7 @@
     "name": "Calm technology",
     "who": "Weiser & Brown; Case",
     "tag": "Nearby",
-    "sentence": "A neighbor: it is about attention, not about expressing intent.",
+    "sentence": "A neighbor of this research. It is about how much attention technology asks for, not about expressing what you mean.",
     "sources": [
      {
       "label": "Weiser & Brown (1997)",
@@ -127,7 +127,7 @@
     "name": "Zero UI, No UI",
     "who": "Goodman; Krishna",
     "tag": "Nearby",
-    "sentence": "A warning: a name built on absence is easy to turn into hype.",
+    "sentence": "A warning: a name that only says what is missing easily turns into hype.",
     "sources": [
      {
       "label": "Goodman, via Brownlee (2015)",
@@ -146,7 +146,7 @@
     "name": "Agents versus direct manipulation",
     "who": "Shneiderman & Maes",
     "tag": "Nearby",
-    "sentence": "I take from both sides.",
+    "sentence": "Should a system act for you, or should you act on things yourself? I take something from both sides.",
     "sources": [
      {
       "label": "Shneiderman & Maes (1997)",
@@ -161,7 +161,7 @@
     "name": "Situated action and breakdown",
     "who": "Winograd & Flores; Suchman",
     "tag": "Builds on",
-    "sentence": "The counterweight. A system does not share our situation, so its translation has to stay visible and open to correction.",
+    "sentence": "A counterweight. A system does not share our situation, so we have to be able to see its translation and correct it.",
     "sources": [
      {
       "label": "Winograd & Flores (1986)",
@@ -178,7 +178,7 @@
     "name": "Intent-based outcome specification, the articulation barrier",
     "who": "Nielsen 2023",
     "tag": "Builds on",
-    "sentence": "A direct precursor. It also shows that natural language is not the same as native expression.",
+    "sentence": "A direct forerunner: you say which result you want, and the system works out how to get there. It also shows that everyday language is not the same as native expression.",
     "sources": [
      {
       "label": "Nielsen (2023a)",
@@ -199,7 +199,7 @@
     "name": "The gulf of envisioning",
     "who": "Subramonyam et al.",
     "tag": "Builds on",
-    "sentence": "The expression side, before you can even ask: knowing what to ask for.",
+    "sentence": "The difficulty that comes before you can even ask: knowing what to ask for.",
     "sources": [
      {
       "label": "Subramonyam et al. (2024)",
@@ -222,7 +222,7 @@
     "name": "Natural user interfaces",
     "who": "Wigdor & Wixon",
     "tag": "Builds on",
-    "sentence": "A precursor: \"natural\" sits in the person's experience, not in the device.",
+    "sentence": "A forerunner: “natural” describes what a person experiences, not the device.",
     "sources": [
      {
       "label": "Wigdor & Wixon (2011)",
@@ -239,7 +239,7 @@
     "name": "Natural language of interaction, graded by task",
     "who": "Buxton 1990",
     "tag": "Builds on",
-    "sentence": "A language is natural for a task when the person is its native speaker. \"Native\" as graded and relative starts here.",
+    "sentence": "A way of interacting is natural for a task when the person already speaks it like a native language. The idea that “native” comes in degrees and depends on the person starts here.",
     "sources": [
      {
       "label": "Buxton (1990)",
@@ -253,10 +253,10 @@
    },
    {
     "id": "the-critique-of-natural",
-    "name": "The critique of \"natural\"",
+    "name": "The critique of “natural”",
     "who": "Norman 2010; Norman & Nielsen, Malizia & Bellucci",
     "tag": "Differs from",
-    "sentence": "The objection any claim about \"native\" has to answer. I accept it.",
+    "sentence": "The objection that any claim about “native” has to answer. I accept it.",
     "sources": [
      {
       "label": "Norman (2010)",
@@ -281,7 +281,7 @@
     "name": "Intuitive means familiar",
     "who": "Raskin",
     "tag": "Builds on",
-    "sentence": "Grounds the learned side of nativeness.",
+    "sentence": "What feels intuitive is what you already know. This supports the claim that most of what feels native is learned.",
     "sources": [
      {
       "label": "Raskin (1994)",
@@ -299,7 +299,7 @@
     "name": "Reality-based interaction",
     "who": "Jacob et al.",
     "tag": "Builds on",
-    "sentence": "The bodily, environmental and social sides, and its trade-off between realism and power.",
+    "sentence": "Interfaces can draw on what people know about their bodies, their surroundings and each other. Being realistic then has to be weighed against being powerful.",
     "sources": [
      {
       "label": "Jacob et al. (2008)",
@@ -316,7 +316,7 @@
     "name": "The continuum of knowledge behind intuitive use",
     "who": "Naumann, Hurtienne et al.; Hurtienne & Blessing",
     "tag": "Builds on",
-    "sentence": "Where fluency comes from. The dimensions I use are a reading of this continuum.",
+    "sentence": "Explains where fluency comes from, from what we are born with to what experts learn. My dimensions of nativeness are a reading of this range.",
     "sources": [
      {
       "label": "Naumann, Hurtienne et al. (2007)",
@@ -337,7 +337,7 @@
     "name": "Intuitive use as transfer of prior knowledge",
     "who": "Blackler and colleagues",
     "tag": "Builds on",
-    "sentence": "The same question from the Australian and German traditions.",
+    "sentence": "Researchers in Australia and Germany ask the same question: how does what you already know help you use something new?",
     "sources": [
      {
       "label": "Blackler, Popovic & Mahar (2003)",
@@ -362,7 +362,7 @@
     "name": "Image schemas",
     "who": "Hurtienne & Israel; Lakoff & Johnson",
     "tag": "Nearby",
-    "sentence": "Mappings like up-is-more and the container.",
+    "sentence": "Basic patterns that people carry over to interfaces, such as “up is more” or the container that things go into.",
     "sources": [
      {
       "label": "Hurtienne & Israel (2007)",
@@ -398,7 +398,7 @@
     "name": "Embodied interaction",
     "who": "Dourish",
     "tag": "Builds on",
-    "sentence": "The embodied side of nativeness.",
+    "sentence": "The part the body plays in what feels native.",
     "sources": [
      {
       "label": "Dourish (2001)",
@@ -413,15 +413,15 @@
   ]
  },
  {
-  "group": "\"Native\" itself",
+  "group": "“Native” itself",
   "id": "native-itself",
   "entries": [
    {
     "id": "native-for-platforms-agents-and-products",
-    "name": "\"Native\" for platforms, agents and products",
+    "name": "“Native” for platforms, agents and products",
     "who": "Qin et al.; Cao et al.; Johnson",
     "tag": "Differs from",
-    "sentence": "The contrast. In these uses \"native\" describes the model or the product. Here it describes how an interaction fits a person.",
+    "sentence": "In these uses, “native” describes the model or the product. Here it describes how well an interaction fits a person.",
     "sources": [
      {
       "label": "Qin et al. (2025)",
@@ -446,7 +446,7 @@
     "name": "Ink-native interaction",
     "who": "Payandeh, Vogel & Zhao",
     "tag": "Differs from",
-    "sentence": "A sibling sense: native to a medium.",
+    "sentence": "“Native” in a related sense: native to a medium, in this case ink.",
     "sources": [
      {
       "label": "Payandeh, Vogel & Zhao (2026)",
@@ -463,7 +463,7 @@
     "name": "The critique of the native speaker",
     "who": "Paikeday, Holliday; Davies",
     "tag": "Builds on",
-    "sentence": "Why \"native\" here describes a way of expressing yourself and never a kind of person.",
+    "sentence": "The reason why “native” here describes a way of expressing yourself and never a kind of person.",
     "sources": [
      {
       "label": "Paikeday (1985)",
@@ -488,7 +488,7 @@
     "name": "The digital-natives myth",
     "who": "Prensky and its critics",
     "tag": "Differs from",
-    "sentence": "The same warning from education: generation is not fluency.",
+    "sentence": "The same warning from education: growing up with technology does not make you fluent in it.",
     "sources": [
      {
       "label": "Prensky (2001)",
@@ -513,7 +513,7 @@
     "name": "Vernacular interaction design",
     "who": "van Amstel",
     "tag": "Nearby",
-    "sentence": "Related vocabulary, with a lingua franca as its contrast.",
+    "sentence": "Works with related words: the vernacular, and a lingua franca as its opposite.",
     "sources": [
      {
       "label": "van Amstel (2012)",
@@ -525,10 +525,10 @@
    },
    {
     "id": "wireframes-as-designers-native-language",
-    "name": "Wireframes as designers' native language",
+    "name": "Wireframes as designers’ native language",
     "who": "Yuan et al.",
     "tag": "Nearby",
-    "sentence": "Designers in an interview study called wireframes their native language for telling an AI tool what they want. Novices, the authors note, need a different one.",
+    "sentence": "In an interview study, designers called wireframes their native language for telling an AI tool what they want. The authors note that novices need a different one.",
     "sources": [
      {
       "label": "Yuan et al. (2024)",
@@ -549,7 +549,7 @@
     "name": "Activity theory",
     "who": "Kaptelinin & Nardi",
     "tag": "Nearby",
-    "sentence": "Explains how fluency grows with long use.",
+    "sentence": "Explains how people become fluent with a tool by using it for a long time.",
     "sources": [],
     "claims": [],
     "long_name": "Activity theory: internalisation and mediation"
@@ -559,7 +559,7 @@
     "name": "Instrumental interaction",
     "who": "Beaudouin-Lafon",
     "tag": "Nearby",
-    "sentence": "Instruments that act on the things in a task.",
+    "sentence": "Describes interfaces as instruments that act on the things you are working on.",
     "sources": [
      {
       "label": "Beaudouin-Lafon (2000)",
@@ -574,7 +574,7 @@
     "name": "Ecological interface design",
     "who": "Vicente & Rasmussen",
     "tag": "Nearby",
-    "sentence": "Makes the activity side something you can analyze.",
+    "sentence": "A way to analyze the activity that an interface is made for.",
     "sources": [
      {
       "label": "Vicente & Rasmussen (1992)",
@@ -589,7 +589,7 @@
     "name": "Ready-to-hand and breakdown",
     "who": "Winograd & Flores, after Heidegger",
     "tag": "Builds on",
-    "sentence": "Tools disappear in practice and reappear when they break. With systems that guess, breakdown is routine.",
+    "sentence": "A tool you know well goes unnoticed while you work, until it breaks. With systems that guess, such breaks are routine.",
     "sources": [
      {
       "label": "Winograd & Flores (1986)",
@@ -612,7 +612,7 @@
     "name": "Action grammars, Command Language Grammar",
     "who": "Reisner; Moran; Shneiderman 1982",
     "tag": "Nearby",
-    "sentence": "The lineage of \"interaction grammar\".",
+    "sentence": "Where the idea of an “interaction grammar” comes from.",
     "sources": [
      {
       "label": "Reisner (1981)",
@@ -635,7 +635,7 @@
     "name": "Levels of an interface language",
     "who": "Foley & van Dam; Buxton 1983",
     "tag": "Nearby",
-    "sentence": "Where the split into lexicon, syntax and pragmatics comes from.",
+    "sentence": "Where the division of an interface language into vocabulary, grammar and use comes from.",
     "sources": [
      {
       "label": "Foley & van Dam (1982)",
@@ -654,7 +654,7 @@
     "name": "Task-Action Grammar",
     "who": "Payne & Green; Howes & Payne",
     "tag": "Nearby",
-    "sentence": "The reason I do not coin an \"intent-action grammar\".",
+    "sentence": "The reason I do not coin a term like “intent-action grammar”: this one is already very close.",
     "sources": [
      {
       "label": "Payne & Green (1986)",
@@ -673,7 +673,7 @@
     "name": "GOMS and the keystroke-level model",
     "who": "Card, Moran & Newell",
     "tag": "Nearby",
-    "sentence": "The classic way to count effort, and a baseline for translation load.",
+    "sentence": "The classic way to count the effort a task takes, and a baseline for measuring translation load.",
     "sources": [
      {
       "label": "Card, Moran & Newell (1980)",
@@ -692,7 +692,7 @@
     "name": "Pattern languages",
     "who": "Alexander et al.; Borchers; Tidwell",
     "tag": "Nearby",
-    "sentence": "The fallback if \"grammar\" turns out to claim too much.",
+    "sentence": "The term I would fall back on if “grammar” turns out to claim too much.",
     "sources": [
      {
       "label": "Alexander, Ishikawa & Silverstein (1977)",
@@ -715,7 +715,7 @@
     "name": "Player intent languages",
     "who": "Martens & Hammer; Kreminski et al.",
     "tag": "Nearby",
-    "sentence": "Direct prior work in games. I extend it to systems that estimate what you meant.",
+    "sentence": "Direct earlier work in games, on languages for what players intend. I extend the idea to systems that have to estimate what you meant.",
     "sources": [
      {
       "label": "Martens & Hammer (2017)",
@@ -734,7 +734,7 @@
     "name": "A grammar of gameplay",
     "who": "Koster",
     "tag": "Nearby",
-    "sentence": "The same idea from design practice.",
+    "sentence": "The idea of a grammar again, this time from people who design games.",
     "sources": [
      {
       "label": "Koster (2005)",
@@ -749,7 +749,7 @@
     "name": "Adventure-game interfaces as levels of abstraction",
     "who": "Fernández-Vara",
     "tag": "Builds on",
-    "sentence": "The closest earlier reading of game history along the axis the first essay follows.",
+    "sentence": "Of the earlier readings of game history, this one comes closest to the line the first essay follows.",
     "sources": [
      {
       "label": "Fernández-Vara (2011)",
@@ -766,7 +766,7 @@
     "name": "Games as a place to study people and AI",
     "who": "Zhu et al.",
     "tag": "Builds on",
-    "sentence": "They study AI inside games. I read games for how their interfaces are built.",
+    "sentence": "They study AI inside games. I look at how the interfaces of games are built.",
     "sources": [
      {
       "label": "Zhu et al. (2021)",
@@ -789,7 +789,7 @@
     "name": "Mediating ambiguous input",
     "who": "Mankoff, Hudson & Abowd; Hudson & Newell",
     "tag": "Builds on",
-    "sentence": "The lineage from before generative AI.",
+    "sentence": "How systems dealt with unclear input before generative AI.",
     "sources": [
      {
       "label": "Hudson & Newell (1992)",
@@ -810,7 +810,7 @@
     "name": "Uncertain input",
     "who": "Schwarz et al.",
     "tag": "Nearby",
-    "sentence": "The precedent for scaling friction to stakes and uncertainty.",
+    "sentence": "An earlier model for slowing things down when more is at stake or the system is less sure.",
     "sources": [
      {
       "label": "Schwarz et al. (2010)",
@@ -833,7 +833,7 @@
     "name": "Feedback that shows growing likelihood",
     "who": "Williamson & Murray-Smith",
     "tag": "Nearby",
-    "sentence": "The precedent for feedback that tracks confidence.",
+    "sentence": "An earlier model for feedback that shows how sure the system is.",
     "sources": [
      {
       "label": "Williamson & Murray-Smith (2004)",
@@ -848,7 +848,7 @@
     "name": "Mixed initiative",
     "who": "Horvitz",
     "tag": "Nearby",
-    "sentence": "The decision-theoretic core of when a system should act on a guess.",
+    "sentence": "When should a system act on a guess, when should it ask, and when should it wait?",
     "sources": [
      {
       "label": "Horvitz (1999)",
@@ -863,7 +863,7 @@
     "name": "Guidelines for human-AI interaction",
     "who": "Amershi et al.",
     "tag": "Nearby",
-    "sentence": "Showing what the system can do; making correction cheap.",
+    "sentence": "Two points matter most here: showing what the system can do, and making it easy to correct.",
     "sources": [
      {
       "label": "Amershi et al. (2019)",
@@ -878,7 +878,7 @@
     "name": "Why AI is hard to design for",
     "who": "Yang et al.",
     "tag": "Nearby",
-    "sentence": "Uncertain capability and open-ended output.",
+    "sentence": "Two reasons: it is hard to know what the system can do, and its output is open-ended.",
     "sources": [
      {
       "label": "Yang et al. (2020)",
@@ -893,7 +893,7 @@
     "name": "Seeing and correcting what the system believes about you",
     "who": "Bellotti & Edwards, Kay & Kummerfeld, Bull & Pain, Dimitrova, Kerly & Bull; Kerly 2009, SOVITE, ShapeTalk",
     "tag": "Builds on",
-    "sentence": "The lineage of correction. What the first essay adds is narrow: it makes correction in your own terms a floor, a condition for calling an interaction native at all.",
+    "sentence": "Where the idea of correcting the system comes from. The first essay adds one narrow point: an interaction cannot be called native at all unless you can correct it in your own terms.",
     "sources": [
      {
       "label": "Bellotti & Edwards (2001)",
@@ -938,7 +938,7 @@
     "name": "Your own categories as well as your own words",
     "who": "PUMICE; Kerly 2009; Zhang et al.",
     "tag": "Nearby",
-    "sentence": "Others built for this or argued for it first: people teach a system their own concepts, or define their own notations. Here the idea becomes part of that floor.",
+    "sentence": "Others have built this or argued for it before: people teach a system their own concepts, or define their own notations. Here it becomes part of the minimum that makes an interaction native.",
     "sources": [
      {
       "label": "PUMICE, Li et al. (2019)",
@@ -961,7 +961,7 @@
     "name": "Output you can shape instead of re-prompting",
     "who": "Masson et al.; Suh et al.",
     "tag": "Nearby",
-    "sentence": "Individual designs: direct manipulation of model output, and structured exploration of options.",
+    "sentence": "Individual designs in which you work directly on what a model has produced, or explore options in a structured way.",
     "sources": [
      {
       "label": "Masson et al. (2024)",
@@ -986,7 +986,7 @@
     "name": "QUESI",
     "who": "Naumann & Hurtienne",
     "tag": "Nearby",
-    "sentence": "A self-report measure of intuitive use.",
+    "sentence": "A questionnaire in which people rate how intuitive something was to use.",
     "sources": [
      {
       "label": "Naumann & Hurtienne (2010)",
@@ -1001,7 +1001,7 @@
     "name": "INTUI",
     "who": "Ullrich & Diefenbach",
     "tag": "Nearby",
-    "sentence": "How effortless and how \"magical\" an interaction feels.",
+    "sentence": "A questionnaire about how effortless and how “magical” an interaction feels.",
     "sources": [
      {
       "label": "Ullrich & Diefenbach (2010)",
@@ -1016,7 +1016,7 @@
     "name": "NASA-TLX",
     "who": "Hart & Staveland",
     "tag": "Nearby",
-    "sentence": "Workload.",
+    "sentence": "Measures how demanding a task feels.",
     "sources": [
      {
       "label": "Hart & Staveland (1988)",
@@ -1031,7 +1031,7 @@
     "name": "Sense of agency",
     "who": "Limerick et al.; Haggard et al.",
     "tag": "Nearby",
-    "sentence": "Whether people feel they caused the outcome.",
+    "sentence": "Whether people feel that they caused the outcome.",
     "sources": [
      {
       "label": "Limerick, Coyle & Moore (2014)",
@@ -1050,7 +1050,7 @@
     "name": "Fluency between people and machines",
     "who": "Hoffman",
     "tag": "Nearby",
-    "sentence": "Useful as an outcome measure. I keep \"fluent\" out of the names I use.",
+    "sentence": "Useful for measuring outcomes. I keep “fluent” out of the names I use.",
     "sources": [
      {
       "label": "Hoffman (2019)",
@@ -1065,7 +1065,7 @@
     "name": "Counting repair",
     "who": "practice in studies of language models",
     "tag": "Nearby",
-    "sentence": "The core of how translation load could be measured.",
+    "sentence": "Counts how often people rephrase, undo or regenerate, and how long an acceptable result takes. This is the core of how translation load could be measured.",
     "sources": [],
     "claims": [],
     "long_name": "Counting repair: reformulations, undo and regenerate, time to an acceptable result"

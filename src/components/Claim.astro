@@ -12,7 +12,7 @@ const toEssays = claim.series ? `/essays/#${claim.series}` : `/essays/?claim=${n
   <span class="num" aria-hidden="true">{index + 1}</span>
   <div>
     <header>
-      <h3>{claim.title}</h3>
+      <h3><span class="sr">Claim {n}: </span>{claim.title}</h3>
       <p class="small quiet"><slot name="evidence" /></p>
     </header>
     <slot />

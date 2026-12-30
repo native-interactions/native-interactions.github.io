@@ -325,3 +325,12 @@ After round 11 (2026-12-26): on a tall screen the footer of the 404 page now sit
 - A series header on the Essays page says what the series works on, where no essay in it has `on`. The line is `SeriesLine.astro`, used by the front page too. Its links are as high to tap as the other claim links and the header line keeps its height; the rows on the front page are as before.
 - The switch shows a moon or a sun (`Icon.astro`), with `title` "Dark" or "Light". The rule that held the width of the longer word is gone; the pointer gets a 3px line at the lower edge.
 - **Checks.** The switch check reads which drawing is visible, the tooltip and that no word is left. Build and `npm run check` pass. Lab part, both series headers and the header row at 1280 and 390, light and dark, by eye; both new links clicked on the Essays page at both widths and in the second window at 1280. Not tested: Firefox, Safari, a real phone, a screen reader.
+
+## Changes, round 16 (2026-12-30): proofreading
+
+- Claim 5 is called "Games have moved the translating before"; its id stays `games`.
+- Each claim heading starts with "Claim n: " for screen readers only, since links speak of "claim 4". The visible number is as it was.
+- "Works toward"; "One genre per essay"; a new intro on the Essays page (also its description); the sentence on GitHub's logs in the imprint.
+- Curly quotation marks and apostrophes in all text a visitor can read. In the data that is `group`, `name` and `sentence`; ids, `who`, `sources`, `long_name` (not shown) and code keep straight ones.
+- Related work: a new `sentence` for all 55 entries. The one for `learned-idioms` reads as before. The data file now differs from the handoff's in every sentence.
+- **Checks.** Build and `npm run check` pass, no check quoted an old wording. A one-off search of the five built pages (text, `alt`, `title`, `aria-label`, `meta`) found no straight quote or apostrophe. Claim 5 at 1280 and 390, light and dark, and Related work at both widths in part of each version, by eye. Not tested: Firefox, Safari, a real phone, a screen reader.

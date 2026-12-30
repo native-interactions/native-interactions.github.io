@@ -41,7 +41,7 @@ export const claims: Claim[] = [
   },
   {
     id: 'games',
-    title: 'It has been done before, in games',
+    title: 'Games have moved the translating before',
     series: 'adventure-games',
     buildsOn: [['Fernández-Vara (2011)', 'adventure-game-interfaces-as-levels-of-abstraction']],
   },
